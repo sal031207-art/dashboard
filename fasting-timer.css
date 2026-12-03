@@ -137,3 +137,25 @@ html[data-phone-fasting] #fasting-timer .ft-fields {
 #fasting-timer .ft-day[aria-pressed="true"] { color: var(--ft-bg); background: var(--ft-fill); }
 #fasting-timer .ft-day small { color: inherit; font-size: .69rem; white-space: nowrap; }
 #ft-date-title { margin-top: 14px !important; }
+
+/* Override the dashboard-wide dark teal button fill inside the fasting calendar only. */
+html[data-d2-theme="dark"] body #fasting-timer .ft-history {
+  background-color: #242424;
+  border-color: #424242;
+}
+html[data-d2-theme="dark"] body #fasting-timer .ft-history :is(.ft-day, .ft-cal-head button) {
+  background: #1c1c1c !important;
+  color: #eeeeee !important;
+  border-color: transparent !important;
+}
+html[data-d2-theme="dark"] body #fasting-timer .ft-calendar .ft-day[aria-current="date"] {
+  border-color: #a9a9a9 !important;
+}
+html[data-d2-theme="dark"] body #fasting-timer .ft-calendar .ft-day[aria-pressed="true"] {
+  background: #4b4b4b !important;
+  color: #ffffff !important;
+}
+html[data-d2-theme="dark"] body #fasting-timer .ft-history :is(.ft-day, .ft-cal-head button):focus-visible {
+  outline: 2px solid #d6d6d6;
+  outline-offset: -2px;
+}
