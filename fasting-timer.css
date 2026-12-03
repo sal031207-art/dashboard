@@ -101,3 +101,39 @@ html[data-phone-fasting] #fasting-timer .ft-fields {
 }
 #ft-long-note[hidden] { display: none !important; }
 #ft-feedback:empty { display: none; }
+#fasting-timer .ft-cal-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+#fasting-timer .ft-cal-head h4 { margin: 0; text-align: center; }
+#fasting-timer .ft-cal-head button { min-width: 44px; padding: 3px; font-size: 1.35rem; }
+#fasting-timer .ft-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+#fasting-timer .ft-cal-days { margin-bottom: 5px; color: var(--ft-sub); font-size: .84rem; }
+#fasting-timer .ft-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px 0;
+  gap: 1px;
+  line-height: 1.06;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--ft-well);
+  color: var(--ft-text);
+  font-variant-numeric: tabular-nums;
+}
+#fasting-timer .ft-day[aria-current="date"] { border-color: var(--ft-sub); }
+#fasting-timer .ft-day[aria-pressed="true"] { color: var(--ft-bg); background: var(--ft-fill); }
+#fasting-timer .ft-day small { color: inherit; font-size: .69rem; white-space: nowrap; }
+#ft-date-title { margin-top: 14px !important; }
