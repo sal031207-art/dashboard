@@ -54,12 +54,10 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer :is(.ft-fields label, .ft-edit-label) { display: grid; min-width: 0; flex: 1 1 9em; gap: 5px; }
 #fasting-timer label[hidden], #fasting-timer button[hidden] { display: none !important; }
 #fasting-timer :is(.ft-fields input, .ft-edit-label input, select) { min-width: 0; width: 100%; font-size: 16px; }
-#fasting-timer .ft-metrics label { flex-basis: 6.5em; }
 #fasting-timer .ft-actions, #fasting-timer .ft-stats { display: flex; flex-wrap: wrap; gap: 10px; }
 #fasting-timer .ft-actions button, #fasting-timer button { min-height: 44px; }
 #fasting-timer .ft-stats > div { flex: 1 1 8em; background: var(--ft-well); padding: 12px; border-radius: 12px; }
 #fasting-timer .ft-stats dd { margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; }
-#fasting-timer .ft-week h4 { margin-top: 18px; }
 #fasting-timer .ft-history { grid-column: 1 / -1; }
 #ft-records { list-style: none; margin: 0; padding: 0; }
 #ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
@@ -70,17 +68,36 @@ html[data-d2-theme="dark"] #fasting-timer {
 @media (max-width: 760px) {
   #fasting-timer .ft-grid { grid-template-columns: minmax(0, 1fr); }
 }
-#ft-weight-chart { width: 100%; height: 82px; color: var(--ft-text); background: var(--ft-well); border-radius: 12px; }
-#ft-weight-chart[hidden] { display: none; }
-#ft-weight-chart polyline { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-#ft-weight-range:empty, #ft-feedback:empty { display: none; }
+#ft-feedback:empty { display: none; }
 
 /* Keep all five bottom navigation items on one row. */
 @media (max-width: 980px) {
-  html body .d2-mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
-  html body .d2-mobile-nav .d2-nav { min-width: 0; padding-inline: 2px; }
-  html body .d2-mobile-nav .d2-nav > span { white-space: nowrap; }
+  html[data-phone-fasting] body .d2-mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  html[data-phone-fasting] body .d2-mobile-nav .d2-nav { min-width: 0; padding-inline: 2px; }
+  html[data-phone-fasting] body .d2-mobile-nav .d2-nav > span { white-space: nowrap; }
 }
 html[data-d2-theme="dark"] body .d2-mobile-nav .d2-nav[data-d2-route="fasting"][aria-current="page"] :is(span, svg) {
   color: #fff !important;
 }
+
+/* iOS date controls have an intrinsic minimum width. Stack and constrain them. */
+html[data-phone-fasting] #fasting-timer .ft-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#fasting-timer :is(.ft-fields label, .ft-edit-label, input[type="datetime-local"]) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#fasting-timer input[type="datetime-local"] {
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#fasting-timer input[type="datetime-local"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: start;
+}
+#ft-long-note[hidden] { display: none !important; }
+#ft-feedback:empty { display: none; }

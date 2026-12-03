@@ -1,8 +1,9 @@
 const KEY = "dashboard:fasting-timer:v1";
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
-const PLANS = [12, 14, 16, 18, 20, 21];
-const empty = () => ({ plan: 14, active: null, records: [], metrics: {} });
+const PLANS = [12, 14, 16, 18, 20, 21, 23, 48, 72, 96];
+const planLabel = hours => hours < 24 ? hours + ":" + (24 - hours) : hours + " 小時";
+const empty = () => ({ plan: 14, active: null, records: [] });
 const formatDate = new Intl.DateTimeFormat("zh-HK", {
   month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 });
@@ -25,7 +26,6 @@ export function initFastingTimer(root, signal) {
   const $ = id => root.querySelector("#ft-" + id);
   const listen = (target, name, handler) => target.addEventListener(name, handler, { signal });
   let state = empty();
-  let day = "";
   let storageError = "";
   let shownPhase = "";
   let editing = null;
@@ -38,7 +38,6 @@ export function initFastingTimer(root, signal) {
       } else {
         const parsed = JSON.parse(raw);
         if (!parsed || !PLANS.includes(parsed.plan) || !Array.isArray(parsed.records) ||
-            !parsed.metrics || typeof parsed.metrics !== "object" || Array.isArray(parsed.metrics) ||
             !(parsed.active === null || (Number.isFinite(parsed.active?.start) && PLANS.includes(parsed.active?.plan))) ||
             parsed.records.some(r => !Number.isFinite(r?.start) || !Number.isFinite(r?.end) ||
               r.end < r.start || !PLANS.includes(r.plan))) throw new Error("invalid store");
@@ -79,53 +78,14 @@ export function initFastingTimer(root, signal) {
     $("progress").value = active ? Math.max(0, Math.min(100, (now - active.start) / (goalHours * HOUR) * 100)) : 0;
     $("window").textContent = active
       ? "開始 " + formatDate.format(active.start) + "　·　目標 " + formatDate.format(goal)
-      : goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段";
-    if (day !== localDay()) renderMetrics();
-  }
-  function renderWeightChart(readings) {
-    const canvas = $("weight-chart");
-    const entries = readings.filter(([, m]) => Number.isFinite(m.weight)).reverse();
-    canvas.hidden = entries.length < 2;
-    canvas.replaceChildren();
-    if (canvas.hidden) return;
-    const low = Math.min(...entries.map(([, m]) => m.weight));
-    const high = Math.max(...entries.map(([, m]) => m.weight));
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-    line.setAttribute("points", entries.map(([, m], i) => {
-      const y = high === low ? 41 : 68 - (m.weight - low) / (high - low) * 54;
-      return (12 + i * 216 / (entries.length - 1)) + "," + y;
-    }).join(" "));
-    const summary = entries.map(([date, m]) => date.slice(5) + " " + m.weight + " kg").join("，");
-    canvas.setAttribute("aria-label", "近七日體重：" + summary);
-    $("weight-range").textContent = entries[0][1].weight + " → " + entries.at(-1)[1].weight + " kg";
-    canvas.append(line);
-  }
-  function renderMetrics() {
-    day = localDay();
-    $("metrics-day").textContent = day;
-    const metrics = state.metrics[day] || {};
-    for (const field of ["weight", "water", "steps"]) $(field).value = metrics[field] ?? "";
-    const keys = new Set(Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(); d.setDate(d.getDate() - i); return localDay(d);
-    }));
-    const readings = Object.entries(state.metrics).filter(([date]) => keys.has(date)).sort(([a], [b]) => b.localeCompare(a));
-    const avg = field => {
-      const values = readings.map(([, m]) => m[field]).filter(Number.isFinite);
-      return values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length).toLocaleString("zh-HK") : null;
-    };
-    $("weight-range").textContent = "";
-    renderWeightChart(readings);
-    const weights = readings.map(([, m]) => m.weight).filter(Number.isFinite);
-    const water = avg("water"), steps = avg("steps");
-    $("metrics-week").textContent = [
-      weights.length ? "最近體重 " + weights[0] + " kg" : "",
-      water !== null ? "平均飲水 " + water + " mL" : "",
-      steps !== null ? "平均步數 " + steps + " 步" : ""
-    ].filter(Boolean).join(" · ") || "近七日暫無健康紀錄。";
+      : goalHours < 24 ? goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段"
+      : "目標 " + planLabel(goalHours);
+    $("long-note").hidden = goalHours < 48;
   }
   function render() {
     $("plan").value = state.plan;
     $("plan").disabled = !!state.active;
+    $("start").disabled = false;
     $("start").hidden = !!state.active;
     $("start-time-label").hidden = !!state.active;
     $("edit").hidden = !state.active;
@@ -140,7 +100,7 @@ export function initFastingTimer(root, signal) {
       const row = document.createElement("li");
       const text = document.createElement("div");
       const title = document.createElement("strong");
-      title.textContent = duration(r.end - r.start) + " · " + r.plan + ":" + (24 - r.plan);
+      title.textContent = duration(r.end - r.start) + " · " + planLabel(r.plan);
       const dates = document.createElement("small");
       dates.textContent = formatDate.format(r.start) + " → " + formatDate.format(r.end);
       text.append(title, dates);
@@ -155,7 +115,6 @@ export function initFastingTimer(root, signal) {
       return row;
     }));
     $("empty").hidden = !!state.records.length;
-    renderMetrics();
     tick();
   }
   function startTimestamp(value) {
@@ -214,28 +173,14 @@ export function initFastingTimer(root, signal) {
     if (change(current => ({ ...current, records: current.records.filter(r =>
       r.end !== Number(button.dataset.remove) || r.start !== Number(button.dataset.started)) }), "已刪除紀錄。")) $("history-title").focus();
   });
-  listen($("metrics-form"), "submit", e => {
-    e.preventDefault();
-    const metrics = {};
-    for (const field of ["weight", "water", "steps"]) {
-      if ($(field).value !== "") metrics[field] = $(field).valueAsNumber;
-    }
-    const date = day;
-    change(current => {
-      const days = { ...current.metrics };
-      if (Object.keys(metrics).length) days[date] = metrics;
-      else delete days[date];
-      return { ...current, metrics: days };
-    }, "已更新 " + date + " 嘅本機健康紀錄。");
-  });
   listen($("reset"), "click", () => {
-    if (!window.confirm("清除呢部裝置嘅所有斷食同健康紀錄？此操作無法復原。")) return;
+    if (!window.confirm("清除呢部手機嘅所有斷食紀錄？此操作無法復原。")) return;
     try {
       localStorage.removeItem(KEY);
       state = empty();
       storageError = "";
       render();
-      status("已清除呢部裝置嘅斷食同健康紀錄。");
+      status("已清除呢部手機嘅斷食紀錄。");
     } catch { status("瀏覽器未能清除紀錄。"); }
   });
   listen(window, "storage", event => {
