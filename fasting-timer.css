@@ -1,0 +1,76 @@
+#fasting-timer {
+  --ft-bg: #ffffff;
+  --ft-well: #f5f5f7;
+  --ft-text: #1d1d1f;
+  --ft-sub: #5f5f66;
+  --ft-edge: #dedee3;
+  --ft-fill: #252529;
+  color: var(--ft-text);
+}
+html[data-d2-theme="dark"] #fasting-timer {
+  --ft-bg: #242426;
+  --ft-well: #19191b;
+  --ft-text: #f5f5f7;
+  --ft-sub: #b8b8be;
+  --ft-edge: #46464b;
+  --ft-fill: #dcdce1;
+}
+#fasting-timer .ft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+}
+#fasting-timer .ft-card {
+  min-width: 0;
+  background: var(--ft-bg);
+  border: 1px solid var(--ft-edge);
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 26px);
+}
+#fasting-timer :is(h3,h4) { margin: 0 0 10px; color: var(--ft-text); }
+#fasting-timer :is(p,small,dt) { color: var(--ft-sub); }
+#fasting-timer .ft-card p { margin: 8px 0; }
+#fasting-timer .ft-dial {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+  padding: 16px 8px;
+  margin: 12px 0;
+  border-radius: 16px;
+  background: var(--ft-well);
+  color: var(--ft-sub);
+}
+#ft-time {
+  color: var(--ft-text);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+#ft-progress { width: min(84%, 320px); accent-color: var(--ft-fill); margin: 6px 0; }
+#fasting-timer .ft-fields { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+#fasting-timer label { display: grid; min-width: 0; flex: 1 1 9em; gap: 5px; }
+#fasting-timer label[hidden], #fasting-timer button[hidden] { display: none !important; }
+#fasting-timer input, #fasting-timer select { min-width: 0; width: 100%; font-size: 16px; }
+#fasting-timer .ft-metrics label { flex-basis: 6.5em; }
+#fasting-timer .ft-actions, #fasting-timer .ft-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+#fasting-timer .ft-actions button, #fasting-timer button { min-height: 44px; }
+#fasting-timer .ft-stats > div { flex: 1 1 8em; background: var(--ft-well); padding: 12px; border-radius: 12px; }
+#fasting-timer .ft-stats dd { margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; }
+#fasting-timer .ft-week h4 { margin-top: 18px; }
+#fasting-timer .ft-history { grid-column: 1 / -1; }
+#ft-records { list-style: none; margin: 0; padding: 0; }
+#ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
+#ft-records small { display: block; }
+#fasting-timer details { margin-top: 14px; font-size: .9rem; }
+#fasting-timer summary { cursor: pointer; padding: 7px 0; }
+#ft-edit-time { margin-bottom: 8px; }
+@media (max-width: 760px) {
+  #fasting-timer .ft-grid { grid-template-columns: minmax(0, 1fr); }
+}
+#ft-weight-chart { width: 100%; height: 82px; color: var(--ft-text); background: var(--ft-well); border-radius: 12px; }
+#ft-weight-chart[hidden] { display: none; }
+#ft-weight-chart polyline { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+#ft-weight-range:empty, #ft-feedback:empty { display: none; }
