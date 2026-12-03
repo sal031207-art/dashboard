@@ -1,7 +1,7 @@
 const KEY = "dashboard:fasting-timer:v1";
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
-const PLANS = [12, 14, 16, 18, 20, 21, 23, 48, 72, 96];
+const PLANS = [12, 14, 16, 18, 20, 21, 23, 48, 72, 96, 120];
 const planLabel = hours => hours < 24 ? hours + ":" + (24 - hours) : hours + " 小時";
 const empty = () => ({ plan: 14, active: null, records: [] });
 const formatDate = new Intl.DateTimeFormat("zh-HK", {
