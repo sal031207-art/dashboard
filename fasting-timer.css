@@ -51,9 +51,9 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 #ft-progress { width: min(84%, 320px); accent-color: var(--ft-fill); margin: 6px 0; }
 #fasting-timer .ft-fields { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
-#fasting-timer label { display: grid; min-width: 0; flex: 1 1 9em; gap: 5px; }
+#fasting-timer :is(.ft-fields label, .ft-edit-label) { display: grid; min-width: 0; flex: 1 1 9em; gap: 5px; }
 #fasting-timer label[hidden], #fasting-timer button[hidden] { display: none !important; }
-#fasting-timer input, #fasting-timer select { min-width: 0; width: 100%; font-size: 16px; }
+#fasting-timer :is(.ft-fields input, .ft-edit-label input, select) { min-width: 0; width: 100%; font-size: 16px; }
 #fasting-timer .ft-metrics label { flex-basis: 6.5em; }
 #fasting-timer .ft-actions, #fasting-timer .ft-stats { display: flex; flex-wrap: wrap; gap: 10px; }
 #fasting-timer .ft-actions button, #fasting-timer button { min-height: 44px; }
@@ -74,3 +74,13 @@ html[data-d2-theme="dark"] #fasting-timer {
 #ft-weight-chart[hidden] { display: none; }
 #ft-weight-chart polyline { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 #ft-weight-range:empty, #ft-feedback:empty { display: none; }
+
+/* Keep all five bottom navigation items on one row. */
+@media (max-width: 980px) {
+  html body .d2-mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  html body .d2-mobile-nav .d2-nav { min-width: 0; padding-inline: 2px; }
+  html body .d2-mobile-nav .d2-nav > span { white-space: nowrap; }
+}
+html[data-d2-theme="dark"] body .d2-mobile-nav .d2-nav[data-d2-route="fasting"][aria-current="page"] :is(span, svg) {
+  color: #fff !important;
+}
