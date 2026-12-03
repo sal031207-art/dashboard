@@ -29,6 +29,8 @@ export function initFastingTimer(root, signal) {
   let storageError = "";
   let shownPhase = "";
   let editing = null;
+  let calendarMonth;
+  let selectedDate;
 
   function read() {
     try {
@@ -96,7 +98,60 @@ export function initFastingTimer(root, signal) {
     $("total").textContent = recent.length + " 次";
     $("average").textContent = recent.length
       ? duration(recent.reduce((sum, r) => sum + r.end - r.start, 0) / recent.length) : "—";
-    $("records").replaceChildren(...state.records.slice().sort((a, b) => b.end - a.end).map(r => {
+    renderCalendar();
+    tick();
+  }
+  function showDate(d) {
+    selectedDate = localDay(d);
+    calendarMonth = new Date(d.getFullYear(), d.getMonth(), 1, 12);
+  }
+  function renderCalendar() {
+    if (!calendarMonth) {
+      const latest = state.records.reduce((max, r) => Math.max(max, r.end), 0);
+      showDate(latest ? new Date(latest) : new Date());
+    }
+    const year = calendarMonth.getFullYear(), month = calendarMonth.getMonth();
+    const monthLabel = year + " 年 " + (month + 1) + " 月";
+    if ($("month").textContent !== monthLabel) $("month").textContent = monthLabel;
+    $("next-month").disabled = localDay(calendarMonth).slice(0, 7) >= localDay().slice(0, 7);
+    const byDate = new Map();
+    for (const record of state.records) {
+      const date = localDay(new Date(record.end));
+      if (!byDate.has(date)) byDate.set(date, []);
+      byDate.get(date).push(record);
+    }
+    const days = document.createDocumentFragment();
+    for (let i = 0; i < calendarMonth.getDay(); i++) {
+      const blank = document.createElement("span");
+      blank.setAttribute("aria-hidden", "true");
+      days.append(blank);
+    }
+    const today = localDay(), maxDay = new Date(year, month + 1, 0, 12).getDate();
+    for (let day = 1; day <= maxDay; day++) {
+      const date = localDay(new Date(year, month, day, 12)), rows = byDate.get(date) || [];
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "ft-day";
+      cell.dataset.day = date;
+      cell.setAttribute("aria-pressed", String(date === selectedDate));
+      cell.setAttribute("aria-label", date + "，" + (rows.length ? rows.length + " 筆斷食紀錄" : "沒有斷食紀錄"));
+      if (date === today) cell.setAttribute("aria-current", "date");
+      const number = document.createElement("span");
+      number.textContent = day;
+      cell.append(number);
+      if (rows.length) {
+        const marker = document.createElement("small");
+        const hours = Math.floor((rows[0].end - rows[0].start) / HOUR);
+        marker.textContent = rows.length === 1 ? (hours ? hours + "時" : "<1時") : rows.length + "筆";
+        marker.setAttribute("aria-hidden", "true");
+        cell.append(marker);
+      }
+      days.append(cell);
+    }
+    $("calendar").replaceChildren(days);
+    const selectedRecords = (byDate.get(selectedDate) || []).slice().sort((a, b) => b.end - a.end);
+    $("date-title").textContent = selectedDate + " 紀錄";
+    $("records").replaceChildren(...selectedRecords.map(r => {
       const row = document.createElement("li");
       const text = document.createElement("div");
       const title = document.createElement("strong");
@@ -114,9 +169,26 @@ export function initFastingTimer(root, signal) {
       row.append(text, remove);
       return row;
     }));
-    $("empty").hidden = !!state.records.length;
-    tick();
+    $("empty").hidden = !!selectedRecords.length;
   }
+  function changeMonth(offset) {
+    const d = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + offset, 1, 12);
+    const month = localDay(d).slice(0, 7);
+    if (month > localDay().slice(0, 7)) return;
+    const latest = state.records.reduce((max, r) =>
+      localDay(new Date(r.end)).startsWith(month) ? Math.max(max, r.end) : max, 0);
+    showDate(latest ? new Date(latest) : (month === localDay().slice(0, 7) ? new Date() : d));
+    renderCalendar();
+  }
+  listen($("prev-month"), "click", () => changeMonth(-1));
+  listen($("next-month"), "click", () => changeMonth(1));
+  listen($("calendar"), "click", event => {
+    const button = event.target.closest("[data-day]");
+    if (!button) return;
+    selectedDate = button.dataset.day;
+    renderCalendar();
+    $("calendar").querySelector('[data-day="' + selectedDate + '"]')?.focus({ preventScroll: true });
+  });
   function startTimestamp(value) {
     if (!value) return Date.now();
     const timestamp = new Date(value).getTime(), now = Date.now();
@@ -160,7 +232,11 @@ export function initFastingTimer(root, signal) {
     if (end < active.start) { status("裝置時間早過開始時間，請先修正開始時間。"); return; }
     if (change(current => current.active?.start === active.start ? {
       ...current, active: null, records: [{ ...active, end }, ...current.records]
-    } : null, "已結束並儲存本機紀錄。")) $("start").focus();
+    } : null, "已結束並儲存本機紀錄。")) {
+      showDate(new Date(end));
+      renderCalendar();
+      $("start").focus();
+    }
   });
   listen($("discard"), "click", () => {
     const active = state.active;
@@ -171,13 +247,14 @@ export function initFastingTimer(root, signal) {
     const button = e.target.closest("[data-remove]");
     if (!button || !window.confirm("刪除呢筆斷食紀錄？")) return;
     if (change(current => ({ ...current, records: current.records.filter(r =>
-      r.end !== Number(button.dataset.remove) || r.start !== Number(button.dataset.started)) }), "已刪除紀錄。")) $("history-title").focus();
+      r.end !== Number(button.dataset.remove) || r.start !== Number(button.dataset.started)) }), "已刪除紀錄。")) $("date-title").focus();
   });
   listen($("reset"), "click", () => {
     if (!window.confirm("清除呢部手機嘅所有斷食紀錄？此操作無法復原。")) return;
     try {
       localStorage.removeItem(KEY);
       state = empty();
+      showDate(new Date());
       storageError = "";
       render();
       status("已清除呢部手機嘅斷食紀錄。");
