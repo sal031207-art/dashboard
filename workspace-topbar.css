@@ -13,6 +13,9 @@
   min-width: 0;
   gap: 8px !important;
 }
+.workspace-topbar .workspace-context { flex: 0 0 auto; }
+.workspace-topbar #workspaceHeaderContext[hidden] { display: none !important; }
+.workspace-topbar .workspace-date-label { display: flex; gap: 6px; }
 .workspace-topbar .workspace-actions { margin-inline-start: auto; flex: 0 0 auto; }
 .workspace-topbar .workspace-header-control {
   display: inline-flex;
@@ -31,7 +34,7 @@
 }
 .workspace-topbar .workspace-header-control:hover { background: var(--paper); }
 .workspace-topbar .workspace-header-control .icon { width: 19px; height: 19px; flex: none; }
-.workspace-topbar #liveClock { margin: 0; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
+.workspace-topbar #liveClock { margin: 0; padding: 0; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
 .workspace-topbar #shortTodayDate { display: none; }
 .workspace-topbar #headerContext { display: block; padding: 0; border: 0; color: var(--muted); font-size: .8rem; white-space: nowrap; }
 .workspace-topbar #topWeatherTemp { font-variant-numeric: tabular-nums; font-size: .9rem; }
@@ -55,18 +58,36 @@
 @media (max-width: 1279px) {
   .workspace-topbar #d2PageTitle { display: none; }
 }
-@media (max-width: 760px) {
-  .d2-topbar.workspace-topbar { gap: 6px !important; padding-inline: 8px !important; }
-  .workspace-topbar .workspace-context, .workspace-topbar .workspace-actions { gap: 5px !important; }
-  .workspace-topbar .workspace-header-control { padding: 4px 6px; font-size: 12px; }
-  .workspace-topbar .workspace-date { flex-direction: column; gap: 0; line-height: 1.35; }
+@media (min-width: 761px) and (max-width: 980px) {
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
   .workspace-topbar #shortTodayDate { display: inline; }
-  .workspace-topbar #liveClock { font-size: .8em; }
-  .workspace-topbar #headerContext { font-size: 10px; }
+  .workspace-topbar .workspace-date { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .d2-topbar.workspace-topbar {
+    height: calc(88px + env(safe-area-inset-top)) !important;
+    gap: 6px !important;
+    padding-inline: 12px !important;
+  }
+  .dashboard-shell > #mainContent { padding-top: calc(104px + env(safe-area-inset-top)) !important; }
+  html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); }
+  .workspace-topbar .workspace-actions { gap: 5px !important; }
+  .workspace-topbar .workspace-context { gap: 8px !important; }
+  .workspace-topbar .workspace-header-control { padding: 4px 6px; font-size: 12px; }
+  .workspace-topbar .workspace-date {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-height: 62px;
+    padding: 4px 8px;
+    text-align: left;
+  }
+  .workspace-topbar :is(.workspace-date-label,#liveClock,#headerContext) { font-size: 12px; line-height: 1.35; }
+  .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
+  .workspace-topbar #shortTodayDate { display: inline; }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
-  .workspace-topbar .workspace-actions .themed-select { width: 75px; }
+  .workspace-topbar .workspace-actions .themed-select { width: 68px; }
   .workspace-topbar .workspace-actions .themed-select-trigger { padding-inline: 5px; font-size: 11px; }
   .workspace-topbar .workspace-actions #d2Logout { width: 40px !important; min-width: 40px !important; justify-content: center; }
   .workspace-topbar #d2Logout > span { display: none; }
@@ -74,7 +95,4 @@
   html[data-phone-fasting] body .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   #hkoWeatherDialog #d2Forecast { margin-inline: 14px; }
   #hkoWeatherDialog .d2-forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 380px) {
-  .workspace-topbar #headerContext { display: none; }
 }
