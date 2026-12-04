@@ -83,7 +83,7 @@
     text-align: left;
   }
   .workspace-topbar :is(.workspace-date-label,#liveClock,#headerContext) { font-size: 12px; line-height: 1.35; }
-  .workspace-topbar #liveClock { font-weight: 700; }
+  .workspace-topbar #liveClock { font-weight: 700; color: inherit; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
   .workspace-topbar #shortTodayDate { display: inline; }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
