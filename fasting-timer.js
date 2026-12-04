@@ -16,10 +16,9 @@ const hms = seconds => [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 6
   .map(n => String(n).padStart(2, "0")).join(":");
 const duration = ms => {
   const minutes = Math.floor(ms / 60000);
-  return minutes < 1 ? "未滿1分" : [
-    minutes >= 60 ? Math.floor(minutes / 60) + "時" : "",
-    minutes % 60 ? minutes % 60 + "分" : ""
-  ].join("");
+  const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+  const remainder = String(minutes % 60).padStart(2, "0");
+  return hours + "小時" + remainder + "分鐘";
 };
 
 export function initFastingTimer(root, signal) {
@@ -101,23 +100,26 @@ export function initFastingTimer(root, signal) {
     const units = Array.from(value).reduce((sum, ch) =>
       sum + (/[0-9]/.test(ch) ? .64 : ch === " " ? .34 : 1.04), .12);
     node.textContent = value;
-    node.style.setProperty("--ft-fit-units", units.toFixed(2));
+    return units.toFixed(2);
   }
   function renderMonthStats(year, month) {
     const now = Date.now();
     const from = new Date(year, month, 1).getTime();
     const until = new Date(year, month + 1, 1).getTime();
     const recent = state.records.filter(r => r.end >= from && r.end < until && r.end <= now);
-    setStatValue($("total"), recent.length + " 次");
+    const countUnits = setStatValue($("total"), recent.length + " 次");
     const average = $("average");
+    let averageText = "—";
     if (recent.length) {
       const minutes = Math.floor(recent.reduce((sum, r) => sum + r.end - r.start, 0) / recent.length / 60000);
       const hoursText = String(Math.floor(minutes / 60)).padStart(2, "0");
       const minutesText = String(minutes % 60).padStart(2, "0");
-      setStatValue(average, hoursText + "小時" + minutesText + "分鐘");
-    } else {
-      setStatValue(average, "—");
+      averageText = hoursText + "小時" + minutesText + "分鐘";
     }
+    const averageUnits = setStatValue(average, averageText);
+    const stats = average.closest(".ft-stats");
+    stats.style.setProperty("--ft-count-units", countUnits);
+    stats.style.setProperty("--ft-average-units", averageUnits);
   }
   function showDate(d) {
     selectedDate = localDay(d);
@@ -181,11 +183,10 @@ export function initFastingTimer(root, signal) {
       text.className = "ft-record-content";
       const title = document.createElement("strong");
       title.textContent = duration(r.end - r.start);
-      const plan = document.createElement("small");
-      plan.textContent = planLabel(r.plan);
       const summary = document.createElement("div");
-      summary.append(title, plan);
+      summary.append(title);
       const dates = document.createElement("div");
+      dates.className = "ft-record-times";
       const from = formatDate.format(r.start), to = formatDate.format(r.end);
       const start = document.createElement("small"), end = document.createElement("small");
       start.textContent = "開始 " + from;
