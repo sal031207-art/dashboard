@@ -2602,26 +2602,6 @@
     }
 
     /* Footer and dialogs */
-    .footer {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px;
-      margin-top: 60px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .72rem;
-      line-height: 1.65;
-    }
-
-    .footer strong {
-      color: var(--ink-2);
-    }
-
-    .footer-meta {
-      text-align: right;
-    }
-
     .toast-region {
       position: fixed;
       right: max(18px, env(safe-area-inset-right));
@@ -3072,13 +3052,6 @@
         min-height: 210px;
       }
 
-      .footer {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-meta {
-        text-align: left;
-      }
     }
 
     @media (max-width: 520px) {
@@ -4134,11 +4107,6 @@
       border-color: #b6d4ce;
       border-radius: 9px;
       background: #e8f5f1;
-    }
-
-    .footer {
-      margin-top: 34px;
-      border-color: #c8d7d5;
     }
 
     /* Market workspace */
@@ -5770,7 +5738,7 @@ html[data-d2-theme=dark] body button:is(.stock-delete,.stock-remove-button[data-
 @media(max-width:1279px){#marketSelected{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#marketSelected{grid-template-columns:1fr}.y-range{min-height:36px;font-size:12px}.stock-delete{width:44px;height:44px}#exchange .mini-rates{grid-template-columns:1fr}.section-display-toggle{min-height:36px;margin-left:0}#currencyManagerList{grid-template-columns:repeat(2,minmax(0,1fr))}.currency-manager-actions{padding:0 16px 16px}.y-bottom{font-size:11px}}
 #mainContent .section-collapsible-body[hidden]{display:none!important}
-</style><style>#mainContent>.footer{grid-column:1/-1;width:100%;min-width:0;display:flex;justify-content:flex-end}</style><style id="responsive-stock-grid">#marketSelected{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,calc((100% - 42px)/4))),1fr));gap:14px}</style><style id="always-visible-overview">#mainContent>#home{display:block;width:100%;max-width:none;grid-column:1/-1;align-self:stretch}#mainContent>#home>.top-summary{width:100%;max-width:none;box-sizing:border-box;margin:0}</style><style>.common-indices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}.common-indices>span{font-size:12px;color:var(--muted)}</style><style id="custom-entry-contained-actions">
+</style><style id="responsive-stock-grid">#marketSelected{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,calc((100% - 42px)/4))),1fr));gap:14px}</style><style id="always-visible-overview">#mainContent>#home{display:block;width:100%;max-width:none;grid-column:1/-1;align-self:stretch}#mainContent>#home>.top-summary{width:100%;max-width:none;box-sizing:border-box;margin:0}</style><style>.common-indices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}.common-indices>span{font-size:12px;color:var(--muted)}</style><style id="custom-entry-contained-actions">
 #mainContent #school .custom-school-wrap{display:flex;flex-direction:column;gap:14px;min-width:0;height:100%;overflow:hidden}
 #school .custom-entry-link{display:flex;flex-direction:column;gap:14px;flex:1;min-width:0;color:inherit;text-decoration:none;position:relative;z-index:1}
 #school .custom-entry-link h3,#school .custom-entry-link p{margin:0}
@@ -6154,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=21">
+  <link rel="stylesheet" href="./fasting-timer.css?v=22">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6822,11 +6790,6 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
             </form>
           </dialog>
         </section>
-
-        <footer class="footer">
-          
-          <div class="footer-meta">香港繁體中文<br>手機及桌面版</div>
-        </footer>
       </main>
     </div>
 

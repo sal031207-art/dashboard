@@ -114,11 +114,12 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-stats { container-type: inline-size; display: grid; --ft-stats-gap: 8px; --ft-stat-padding: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ft-stats-gap); margin: 0; }
 #fasting-timer .ft-stats > div { display: flex; flex-direction: column; justify-content: space-between; text-align: center; background: var(--ft-well); padding: 6px var(--ft-stat-padding); border-radius: 10px; }
 #fasting-timer .ft-stats dt { font-size: .875rem; line-height: 1.3; }
+/* Reserve room for full values even when the current month has no records. */
 #fasting-timer .ft-stats dd { margin: 2px 0 0; font-size: 1.25rem; font-size: min(
     2.5rem,
-    calc(((100cqi - var(--ft-stats-gap)) / 3 - 2 * var(--ft-stat-padding)) / var(--ft-count-units, 2.14)),
-    calc(((100cqi - var(--ft-stats-gap)) / 3 * 2 - 2 * var(--ft-stat-padding)) / var(--ft-average-units, 6.84))
-  ); line-height: 1.1; font-weight: 700; white-space: nowrap; }
+    calc(((100cqi - var(--ft-stats-gap)) / 3 - 2 * var(--ft-stat-padding)) / max(3.42, var(--ft-count-units, 0))),
+    calc(((100cqi - var(--ft-stats-gap)) / 3 * 2 - 2 * var(--ft-stat-padding)) / max(7.48, var(--ft-average-units, 0)))
+  ); line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #fasting-timer .ft-history { grid-column: 1 / -1; }
 #fasting-timer .ft-history-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 #fasting-timer .ft-history-head h3 { margin: 0; }
