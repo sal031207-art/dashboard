@@ -6759,6 +6759,18 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
               </details>
             </article>
           </div>
+          <dialog class="d2-dialog" id="ft-delete-dialog" aria-labelledby="ft-delete-title" aria-describedby="ft-delete-record ft-delete-note">
+            <form id="ft-delete-form">
+              <h3 id="ft-delete-title">刪除斷食紀錄？</h3>
+              <p id="ft-delete-record"></p>
+              <p id="ft-delete-note">刪除後無法復原。</p>
+              <p id="ft-delete-error" role="alert" hidden></p>
+              <div class="ft-actions">
+                <button class="btn btn-secondary" id="ft-delete-cancel" type="button" autofocus>取消</button>
+                <button class="btn btn-primary" type="submit">確認刪除</button>
+              </div>
+            </form>
+          </dialog>
           <dialog class="d2-dialog" id="ft-edit-dialog" aria-labelledby="ft-edit-title">
             <form id="ft-edit-form">
               <h3 id="ft-edit-title">修正開始時間</h3>
@@ -14699,7 +14711,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=13').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=14').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }

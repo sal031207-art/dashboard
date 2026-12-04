@@ -28,6 +28,7 @@ export function initFastingTimer(root, signal) {
   let storageError = "";
   let shownPhase = "";
   let editing = null;
+  let pendingRemoval = null;
   let calendarMonth;
   let selectedDate;
 
@@ -279,9 +280,37 @@ export function initFastingTimer(root, signal) {
   });
   listen($("records"), "click", e => {
     const button = e.target.closest("[data-remove]");
-    if (!button || !window.confirm("刪除呢筆斷食紀錄？")) return;
-    if (change(current => ({ ...current, records: current.records.filter(r =>
-      r.end !== Number(button.dataset.remove) || r.start !== Number(button.dataset.started)) }), "已刪除紀錄。")) $("date-title").focus();
+    const dialog = $("delete-dialog");
+    if (!button || dialog.open) return;
+    const start = Number(button.dataset.started), end = Number(button.dataset.remove);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+    pendingRemoval = { start, end };
+    $("delete-record").textContent = formatDate.format(start) + " → " + formatDate.format(end);
+    $("delete-error").hidden = true;
+    $("delete-error").textContent = "";
+    dialog.showModal();
+    $("delete-cancel").focus();
+  });
+  listen($("delete-cancel"), "click", () => $("delete-dialog").close());
+  listen($("delete-dialog"), "close", () => { pendingRemoval = null; });
+  listen($("delete-form"), "submit", event => {
+    event.preventDefault();
+    if (!pendingRemoval || !$("delete-dialog").open) return;
+    const { start, end } = pendingRemoval;
+    if (change(current => {
+      const index = current.records.findIndex(r => r.start === start && r.end === end);
+      if (index < 0) return null;
+      const records = current.records.slice();
+      records.splice(index, 1);
+      return { ...current, records };
+    }, "已刪除紀錄。")) {
+      pendingRemoval = null;
+      $("delete-dialog").close();
+      $("date-title").focus();
+    } else {
+      $("delete-error").textContent = $("feedback").textContent;
+      $("delete-error").hidden = false;
+    }
   });
   listen($("reset"), "click", () => {
     if (!window.confirm("清除呢部手機嘅所有斷食紀錄？此操作無法復原。")) return;
