@@ -14728,7 +14728,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=17').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=18').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }
