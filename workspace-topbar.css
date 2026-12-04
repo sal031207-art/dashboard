@@ -77,20 +77,20 @@
   .workspace-topbar .workspace-date {
     display: grid;
     grid-template-columns: max-content max-content;
-    grid-template-areas: "week date" "clock clock";
+    grid-template-areas: "date week" "clock .";
     align-content: center;
     gap: 1px 6px;
     padding: 3px 6px;
     text-align: left;
   }
   .workspace-topbar :is(.workspace-date-label,#liveClock,#headerContext) { font-size: 12px; line-height: 1.25; }
-  .workspace-topbar .workspace-date-label { grid-area: date; justify-self: end; }
+  .workspace-topbar .workspace-date-label { grid-area: date; justify-content: center; }
   .workspace-topbar #headerContext { grid-area: week; justify-self: start; }
   .workspace-topbar #liveClock {
     grid-area: clock;
     display: flex;
-    justify-content: space-between;
-    gap: 6px;
+    justify-content: center;
+    gap: .25em;
     font-weight: 700;
     color: inherit;
   }
