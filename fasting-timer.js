@@ -95,8 +95,14 @@ export function initFastingTimer(root, signal) {
     $("edit").hidden = !state.active;
     $("end").hidden = !state.active;
     $("discard").hidden = !state.active;
+    renderCalendar();
+    tick();
+  }
+  function renderMonthStats(year, month) {
     const now = Date.now();
-    const recent = state.records.filter(r => r.end > now - 30 * DAY && r.end <= now);
+    const from = new Date(year, month, 1).getTime();
+    const until = new Date(year, month + 1, 1).getTime();
+    const recent = state.records.filter(r => r.end >= from && r.end < until && r.end <= now);
     $("total").textContent = recent.length + " 次";
     const average = $("average");
     if (recent.length) {
@@ -107,8 +113,6 @@ export function initFastingTimer(root, signal) {
     } else {
       average.textContent = "—";
     }
-    renderCalendar();
-    tick();
   }
   function showDate(d) {
     selectedDate = localDay(d);
@@ -116,12 +120,18 @@ export function initFastingTimer(root, signal) {
   }
   function renderCalendar() {
     if (!calendarMonth) {
-      const latest = state.records.reduce((max, r) => Math.max(max, r.end), 0);
-      showDate(latest ? new Date(latest) : new Date());
+      const today = new Date();
+      const start = new Date(today.getFullYear(), today.getMonth(), 1).getTime();
+      const latest = state.records.reduce((max, r) =>
+        r.end >= start && r.end <= today.getTime() ? Math.max(max, r.end) : max, 0);
+      showDate(latest ? new Date(latest) : today);
     }
     const year = calendarMonth.getFullYear(), month = calendarMonth.getMonth();
     const monthLabel = year + " 年 " + (month + 1) + " 月";
     if ($("month").textContent !== monthLabel) $("month").textContent = monthLabel;
+    const overviewLabel = year + "年" + (month + 1) + "月概覽";
+    if ($("overview-title").textContent !== overviewLabel) $("overview-title").textContent = overviewLabel;
+    renderMonthStats(year, month);
     $("next-month").disabled = localDay(calendarMonth).slice(0, 7) >= localDay().slice(0, 7);
     const byDate = new Map();
     for (const record of state.records) {
