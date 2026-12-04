@@ -5734,9 +5734,12 @@ body{background:var(--paper);font-family:"Microsoft JhengHei","PingFang TC","Not
 #markets .dash-stock-card{padding:14px 12px 10px}
 .stock-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
 #markets .stock-card-head h3{margin:0;min-width:0;overflow-wrap:anywhere;font-size:14px}
-.stock-delete{display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;padding:0;border:0;border-radius:7px;background:var(--surface-soft);color:var(--muted);cursor:pointer}
+.stock-delete{display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;padding:0;border:0;border-radius:7px;cursor:pointer}
 .stock-delete .icon{width:18px;height:18px}
-.stock-delete:hover,.stock-delete:focus-visible{color:var(--danger);background:var(--surface-soft)}
+button:is(.stock-delete,.stock-remove-button[data-remove-stock]){background-color:#efefef;color:#5b5b5b;border-color:#d7d7d7}
+button:is(.stock-delete,.stock-remove-button[data-remove-stock]):is(:hover,:focus-visible){background-color:#e2e2e2;color:var(--danger);border-color:#c6c6c6}
+html[data-d2-theme=dark] body button:is(.stock-delete,.stock-remove-button[data-remove-stock]){background-color:#303030!important;color:#e5e5e5!important;border-color:#505050!important}
+html[data-d2-theme=dark] body button:is(.stock-delete,.stock-remove-button[data-remove-stock]):is(:hover,:focus-visible){background-color:#454545!important;color:#fafafa!important;border-color:#686868!important}
 .y-canvas{height:220px}
 .y-price{font-size:22px}.y-delta{font-size:12px}
 .y-stamp{min-height:32px;margin:4px 0;font-size:11px}
