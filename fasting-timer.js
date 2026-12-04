@@ -97,20 +97,26 @@ export function initFastingTimer(root, signal) {
     renderCalendar();
     tick();
   }
+  function setStatValue(node, value) {
+    const units = Array.from(value).reduce((sum, ch) =>
+      sum + (/[0-9]/.test(ch) ? .64 : ch === " " ? .34 : 1.04), .12);
+    node.textContent = value;
+    node.style.setProperty("--ft-fit-units", units.toFixed(2));
+  }
   function renderMonthStats(year, month) {
     const now = Date.now();
     const from = new Date(year, month, 1).getTime();
     const until = new Date(year, month + 1, 1).getTime();
     const recent = state.records.filter(r => r.end >= from && r.end < until && r.end <= now);
-    $("total").textContent = recent.length + " 次";
+    setStatValue($("total"), recent.length + " 次");
     const average = $("average");
     if (recent.length) {
       const minutes = Math.floor(recent.reduce((sum, r) => sum + r.end - r.start, 0) / recent.length / 60000);
       const hoursText = String(Math.floor(minutes / 60)).padStart(2, "0");
       const minutesText = String(minutes % 60).padStart(2, "0");
-      average.textContent = hoursText + "小時" + minutesText + "分鐘";
+      setStatValue(average, hoursText + "小時" + minutesText + "分鐘");
     } else {
-      average.textContent = "—";
+      setStatValue(average, "—");
     }
   }
   function showDate(d) {
