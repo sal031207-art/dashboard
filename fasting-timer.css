@@ -159,3 +159,46 @@ html[data-d2-theme="dark"] body #fasting-timer .ft-history :is(.ft-day, .ft-cal-
   outline: 2px solid #d6d6d6;
   outline-offset: -2px;
 }
+
+/* The visible border belongs to a constrained wrapper, not iOS's native control. */
+#fasting-timer .ft-date-field {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  overflow: hidden;
+  contain: inline-size;
+  background: var(--ft-well);
+  border: 1px solid var(--ft-edge);
+  border-radius: 12px;
+}
+#fasting-timer .ft-date-field:focus-within {
+  outline: 2px solid var(--ft-fill);
+  outline-offset: -2px;
+}
+html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ft-text) !important;
+  font-size: 16px;
+  box-shadow: none !important;
+}
+#fasting-timer .ft-date-field > input::-webkit-date-and-time-value {
+  min-width: 0;
+  min-height: 1.2em;
+  text-align: start;
+}
+#fasting-timer .ft-edit-label .ft-date-field { margin-bottom: 8px; }

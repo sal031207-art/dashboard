@@ -6150,7 +6150,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=4">
+  <link rel="stylesheet" href="./fasting-timer.css?v=5">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6723,7 +6723,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                   <option value="20">20:4</option><option value="21">21:3</option><option value="23">23:1</option>
                   <option value="48">48 小時</option><option value="72">72 小時</option><option value="96">96 小時</option><option value="120">120 小時</option>
                 </select></label>
-                <label id="ft-start-time-label">開始時間（留空即而家）<input class="input" id="ft-start-time" type="datetime-local"></label>
+                <label id="ft-start-time-label">開始時間（留空即而家）<span class="ft-date-field"><input class="input" id="ft-start-time" type="datetime-local"></span></label>
               </div>
               <p id="ft-long-note" hidden>長時間斷食可能有風險，以上選項只供計時，唔係建議。<a href="https://www.hopkinsmedicine.org/health/expert-qa/intermittent-fasting-what-is-it-and-how-does-it-work" target="_blank" rel="noopener noreferrer">安全資訊</a></p>
               <div class="ft-actions">
@@ -6761,7 +6761,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
           <dialog class="d2-dialog" id="ft-edit-dialog" aria-labelledby="ft-edit-title">
             <form id="ft-edit-form">
               <h3 id="ft-edit-title">修正開始時間</h3>
-              <label class="ft-edit-label">斷食開始時間<input class="input" id="ft-edit-time" type="datetime-local" required></label>
+              <label class="ft-edit-label">斷食開始時間<span class="ft-date-field"><input class="input" id="ft-edit-time" type="datetime-local" required></span></label>
               <p id="ft-edit-error" role="alert"></p>
               <div class="ft-actions">
                 <button class="btn btn-secondary" id="ft-edit-cancel" type="button">取消</button>
