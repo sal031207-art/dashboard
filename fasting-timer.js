@@ -73,10 +73,12 @@ export function initFastingTimer(root, signal) {
     const goalHours = active?.plan ?? state.plan;
     const goal = (active?.start ?? now) + goalHours * HOUR;
     const reached = Boolean(active && now >= goal);
-    const seconds = active ? Math.max(0, Math.ceil((reached ? now - active.start : goal - now) / 1000)) : goalHours * 3600;
-    const phase = reached ? "已到目標 · 已斷食" : active ? "距離目標" : "目標斷食時間";
+    const elapsed = active ? Math.max(0, Math.floor((now - active.start) / 1000)) : 0;
+    const remaining = active ? Math.max(0, Math.ceil((goal - now) / 1000)) : goalHours * 3600;
+    const phase = reached ? "已達目標，計時仍在繼續" : active ? "" : "尚未開始";
     if (phase !== shownPhase) { $("phase").textContent = phase; shownPhase = phase; }
-    $("time").textContent = hms(seconds);
+    $("elapsed").textContent = hms(elapsed);
+    $("time").textContent = hms(remaining);
     $("progress").value = active ? Math.max(0, Math.min(100, (now - active.start) / (goalHours * HOUR) * 100)) : 0;
     $("window").textContent = active
       ? "開始 " + formatDate.format(active.start) + "　·　目標 " + formatDate.format(goal)

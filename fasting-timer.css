@@ -41,10 +41,10 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: var(--ft-well);
   color: var(--ft-sub);
 }
-#ft-time {
+#fasting-timer .ft-clock-value {
   color: var(--ft-text);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-size: clamp(1.25rem, 5vw, 2.25rem);
   font-weight: 720;
   line-height: 1.12;
   letter-spacing: -.045em;
@@ -202,3 +202,15 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   text-align: start;
 }
 #fasting-timer .ft-edit-label .ft-date-field { margin-bottom: 8px; }
+
+#fasting-timer .ft-clocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  gap: 6px;
+}
+#fasting-timer .ft-clock { display: grid; gap: 5px; justify-items: center; min-width: 0; }
+#fasting-timer .ft-clock + .ft-clock { border-inline-start: 1px solid var(--ft-edge); }
+#fasting-timer .ft-clock-value { white-space: nowrap; }
+#ft-phase:empty { display: none; }
