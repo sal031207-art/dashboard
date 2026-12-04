@@ -103,7 +103,7 @@ export function initFastingTimer(root, signal) {
       const minutes = Math.floor(recent.reduce((sum, r) => sum + r.end - r.start, 0) / recent.length / 60000);
       const hoursText = String(Math.floor(minutes / 60)).padStart(2, "0");
       const minutesText = String(minutes % 60).padStart(2, "0");
-      average.textContent = hoursText + "時" + minutesText + "分";
+      average.textContent = hoursText + "小時" + minutesText + "分鐘";
     } else {
       average.textContent = "—";
     }
