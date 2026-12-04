@@ -78,16 +78,16 @@
   .workspace-topbar .workspace-date {
     display: grid;
     grid-template-columns: max-content;
-    grid-template-areas: "date" "clock";
+    grid-template-areas: "clock" "date";
     align-content: center;
     justify-content: center;
     gap: 1px;
     padding: 3px 6px;
     text-align: center;
   }
-  .workspace-topbar .workspace-date-label { grid-area: date; justify-content: center; font-size: 12px; line-height: 1.25; }
+  .workspace-topbar .workspace-date-label { grid-area: date; justify-self: center; justify-content: center; font-size: 12px; line-height: 1.25; }
   .workspace-topbar #headerContext { display: none !important; }
-  .workspace-topbar #liveClock { grid-area: clock; display: flex; justify-content: center; font-size: 11.5px; }
+  .workspace-topbar #liveClock { grid-area: clock; display: flex; justify-self: center; justify-content: center; font-size: 11.5px; }
   .workspace-topbar .workspace-clock-text {
     display: inline-flex;
     flex: 0 0 auto;
