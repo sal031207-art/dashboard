@@ -96,7 +96,7 @@ export function initFastingTimer(root, signal) {
     $("end").hidden = !state.active;
     $("discard").hidden = !state.active;
     const now = Date.now();
-    const recent = state.records.filter(r => r.end > now - 7 * DAY && r.end <= now);
+    const recent = state.records.filter(r => r.end > now - 30 * DAY && r.end <= now);
     $("total").textContent = recent.length + " 次";
     const average = $("average");
     if (recent.length) {
