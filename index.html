@@ -5734,8 +5734,9 @@ body{background:var(--paper);font-family:"Microsoft JhengHei","PingFang TC","Not
 #markets .dash-stock-card{padding:14px 12px 10px}
 .stock-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
 #markets .stock-card-head h3{margin:0;min-width:0;overflow-wrap:anywhere;font-size:14px}
-.stock-delete{border:0;background:var(--surface-soft);color:var(--muted);padding:5px 7px;min-height:30px;white-space:nowrap;cursor:pointer;border-radius:6px;font:inherit;font-size:11px}
-.stock-delete:hover{color:var(--danger);background:#fff0f1}
+.stock-delete{display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;padding:0;border:0;border-radius:7px;background:var(--surface-soft);color:var(--muted);cursor:pointer}
+.stock-delete .icon{width:18px;height:18px}
+.stock-delete:hover,.stock-delete:focus-visible{color:var(--danger);background:var(--surface-soft)}
 .y-canvas{height:220px}
 .y-price{font-size:22px}.y-delta{font-size:12px}
 .y-stamp{min-height:32px;margin:4px 0;font-size:11px}
@@ -5764,7 +5765,7 @@ body{background:var(--paper);font-family:"Microsoft JhengHei","PingFang TC","Not
  #mainContent:has(>#weekly-schedule[hidden])>#school-calendar,#mainContent:has(>#school-calendar[hidden])>#weekly-schedule,#mainContent:has(>#school[hidden])>#exchange,#mainContent:has(>#exchange[hidden])>#school{grid-column:1/-1}
 }
 @media(max-width:1279px){#marketSelected{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){#marketSelected{grid-template-columns:1fr}.y-range{min-height:36px;font-size:12px}.stock-delete{min-height:36px}#exchange .mini-rates{grid-template-columns:1fr}.section-display-toggle{min-height:36px;margin-left:0}#currencyManagerList{grid-template-columns:repeat(2,minmax(0,1fr))}.currency-manager-actions{padding:0 16px 16px}.y-bottom{font-size:11px}}
+@media(max-width:760px){#marketSelected{grid-template-columns:1fr}.y-range{min-height:36px;font-size:12px}.stock-delete{width:44px;height:44px}#exchange .mini-rates{grid-template-columns:1fr}.section-display-toggle{min-height:36px;margin-left:0}#currencyManagerList{grid-template-columns:repeat(2,minmax(0,1fr))}.currency-manager-actions{padding:0 16px 16px}.y-bottom{font-size:11px}}
 #mainContent .section-collapsible-body[hidden]{display:none!important}
 </style><style>#mainContent>.footer{grid-column:1/-1;width:100%;min-width:0;display:flex;justify-content:flex-end}</style><style id="responsive-stock-grid">#marketSelected{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,calc((100% - 42px)/4))),1fr));gap:14px}</style><style id="always-visible-overview">#mainContent>#home{display:block;width:100%;max-width:none;grid-column:1/-1;align-self:stretch}#mainContent>#home>.top-summary{width:100%;max-width:none;box-sizing:border-box;margin:0}</style><style>.common-indices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}.common-indices>span{font-size:12px;color:var(--muted)}</style><style id="custom-entry-contained-actions">
 #mainContent #school .custom-school-wrap{display:flex;flex-direction:column;gap:14px;min-width:0;height:100%;overflow:hidden}
@@ -14555,7 +14556,8 @@ function initPersonalDashboard(){
 
  function removeTracked(symbol){watch=watch.filter(item=>item.symbol!==symbol);save('toolhub:market-all:v2',watch);drawSelected()}
  function chart(item,target){
- const card=el('div',null,'dash-stock-card'),head=el('div',null,'stock-card-head'),title=el('h3',item.name+' · '+yahooSymbol(item.symbol)),remove=el('button','刪去','stock-delete');
+ const card=el('div',null,'dash-stock-card'),head=el('div',null,'stock-card-head'),title=el('h3',item.name+' · '+yahooSymbol(item.symbol)),remove=el('button',null,'stock-delete');
+ remove.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>';
  remove.type='button';remove.setAttribute('aria-label','刪去 '+item.name);remove.onclick=()=>removeTracked(item.symbol);head.append(title,remove);const sortHandle=attachStockSortHandle(card,item,head);card.append(head);target.append(card);mountYahooChart(card,item,el);
  hongKongStockName(item.symbol,item.name).then(name=>{if(!card.isConnected)return;title.textContent=name+' · '+yahooSymbol(item.symbol);sortHandle.setAttribute('aria-label','調整'+name+'的顯示順序');remove.setAttribute('aria-label','刪去 '+name);if(item.name!==name){item.name=name;save('toolhub:market-all:v2',watch)}})
  }
