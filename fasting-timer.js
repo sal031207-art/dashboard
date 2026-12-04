@@ -189,15 +189,23 @@ export function initFastingTimer(root, signal) {
       const dates = document.createElement("div");
       dates.className = "ft-record-times";
       const from = formatDate.format(r.start), to = formatDate.format(r.end);
-      const start = document.createElement("small"), end = document.createElement("small");
-      start.textContent = "開始 " + from;
-      end.textContent = "結束 " + to;
-      dates.append(start, end);
+      for (const value of ["開始", from, "結束", to]) {
+        const item = document.createElement("small");
+        item.textContent = value;
+        dates.append(item);
+      }
       text.append(summary, dates);
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "btn btn-secondary";
-      remove.textContent = "刪除";
+      remove.className = "btn btn-secondary ft-record-delete";
+      const svgNS = "http://www.w3.org/2000/svg";
+      const icon = document.createElementNS(svgNS, "svg");
+      const use = document.createElementNS(svgNS, "use");
+      icon.setAttribute("class", "icon");
+      icon.setAttribute("aria-hidden", "true");
+      use.setAttribute("href", "#i-trash");
+      icon.append(use);
+      remove.append(icon);
       remove.setAttribute("aria-label", "刪除 " + from + " → " + to + " 的紀錄");
       remove.dataset.remove = String(r.end);
       remove.dataset.started = String(r.start);
