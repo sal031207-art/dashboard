@@ -92,8 +92,24 @@
   .workspace-topbar .workspace-actions .themed-select-trigger { padding-inline: 5px; font-size: 11px; }
   .workspace-topbar .workspace-actions #d2Logout { width: 40px !important; min-width: 40px !important; justify-content: center; }
   .workspace-topbar #d2Logout > span { display: none; }
-  .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  html[data-phone-fasting] body .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html[data-phone-fasting] body .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
   #hkoWeatherDialog #d2Forecast { margin-inline: 14px; }
   #hkoWeatherDialog .d2-forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Page-specific layout controls, with shared settings kept apart. */
+#d2LayoutDialog #d2SettingsPages { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 18px; }
+#d2LayoutDialog #d2SettingsPages > .btn { min-height: 44px; padding-inline: 10px; }
+#d2LayoutDialog #d2SettingsPages > .btn[aria-pressed="true"] { border-color: var(--ink) !important; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+#d2LayoutDialog :is(#d2SettingsPageTitle,#d2GlobalSettingsTitle) { font-size: 1rem; margin: 0 0 8px; }
+#d2LayoutDialog .d2-layout-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 6px; }
+#d2LayoutDialog .d2-layout-row > label { min-width: 0; flex-wrap: wrap; }
+#d2LayoutDialog .d2-fixed-card { color: var(--muted); font-size: .72rem; }
+#d2LayoutDialog .d2-settings-global { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  #d2LayoutDialog #d2SettingsPages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-shell .d2-mobile-nav .d2-nav { min-width: 0; padding-inline: 2px; }
+  .dashboard-shell .d2-mobile-nav .d2-nav > span { white-space: nowrap; font-size: clamp(9px,2.8vw,12px); }
 }
