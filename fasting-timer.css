@@ -78,7 +78,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 #ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
 #ft-records .ft-record-content { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 2fr); align-items: center; gap: 6px; overflow-wrap: anywhere; }
 #ft-records button { flex: 0 0 auto; padding-inline: 8px; }
-#ft-records .ft-record-content strong { white-space: nowrap; font-size: clamp(.75rem, 3.5vw, .95rem); }
+#ft-records .ft-record-content strong { white-space: nowrap; font-size: clamp(.9rem, 4.25vw, 1.1rem); }
 #ft-records .ft-record-times { min-width: 0; text-align: right; }
 #ft-records small { display: block; }
 #fasting-timer details { margin-top: 14px; font-size: .9rem; }
