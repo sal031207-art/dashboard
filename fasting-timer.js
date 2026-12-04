@@ -85,6 +85,7 @@ export function initFastingTimer(root, signal) {
     const track = $("progress-track");
     track.style.setProperty("--ft-progress-fraction", String(progress));
     track.toggleAttribute("data-running", Boolean(active && !reached));
+    track.toggleAttribute("data-reached", reached);
     $("window").textContent = active
       ? "開始 " + formatDate.format(active.start) + "　·　目標 " + formatDate.format(goal)
       : goalHours < 24 ? goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段"
