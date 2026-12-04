@@ -202,9 +202,8 @@ export function initFastingTimer(root, signal) {
     const selectedRecords = state.records.filter(record =>
       record.end >= fromTime && record.end < untilTime && record.end <= now.getTime())
       .sort((a, b) => b.end - a.end);
-    const dateTitle = selectedDate ? localDay(fromDate) + " 至 " + selectedDate + " 紀錄" : "最近七日紀錄";
+    const dateTitle = localDay(fromDate) + " 至 " + localDay(anchor);
     if ($("date-title").textContent !== dateTitle) $("date-title").textContent = dateTitle;
-    $("empty").textContent = selectedDate ? "呢七日冇斷食紀錄。" : "最近七日冇斷食紀錄。";
     $("records").replaceChildren(...selectedRecords.map(r => {
       const row = document.createElement("li");
       const text = document.createElement("div");
