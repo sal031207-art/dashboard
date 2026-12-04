@@ -65,25 +65,36 @@
 }
 @media (max-width: 760px) {
   .d2-topbar.workspace-topbar {
-    height: calc(88px + env(safe-area-inset-top)) !important;
+    height: calc(68px + env(safe-area-inset-top)) !important;
     gap: 6px !important;
     padding-inline: 12px !important;
   }
-  .dashboard-shell > #mainContent { padding-top: calc(104px + env(safe-area-inset-top)) !important; }
-  html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); }
+  .dashboard-shell > #mainContent { padding-top: calc(84px + env(safe-area-inset-top)) !important; }
+  html { scroll-padding-top: calc(80px + env(safe-area-inset-top)); }
   .workspace-topbar .workspace-actions { gap: 5px !important; }
   .workspace-topbar .workspace-context { gap: 8px !important; }
   .workspace-topbar .workspace-header-control { padding: 4px 6px; font-size: 12px; }
   .workspace-topbar .workspace-date {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
-    min-height: 62px;
-    padding: 4px 8px;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-areas: "week date" "clock clock";
+    align-content: center;
+    gap: 1px 6px;
+    padding: 3px 6px;
     text-align: left;
   }
-  .workspace-topbar :is(.workspace-date-label,#liveClock,#headerContext) { font-size: 12px; line-height: 1.35; }
-  .workspace-topbar #liveClock { font-weight: 700; color: inherit; }
+  .workspace-topbar :is(.workspace-date-label,#liveClock,#headerContext) { font-size: 12px; line-height: 1.25; }
+  .workspace-topbar .workspace-date-label { grid-area: date; justify-self: end; }
+  .workspace-topbar #headerContext { grid-area: week; justify-self: start; }
+  .workspace-topbar #liveClock {
+    grid-area: clock;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 700;
+    color: inherit;
+  }
+  .workspace-topbar :is(.workspace-date,.workspace-weather) { height: 44px; box-sizing: border-box; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
   .workspace-topbar #shortTodayDate { display: inline; }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
@@ -112,4 +123,10 @@
   #d2LayoutDialog #d2SettingsPages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .dashboard-shell .d2-mobile-nav .d2-nav { min-width: 0; padding-inline: 2px; }
   .dashboard-shell .d2-mobile-nav .d2-nav > span { white-space: nowrap; font-size: clamp(9px,2.8vw,12px); }
+}
+@media (max-width: 360px) {
+  .d2-topbar.workspace-topbar { padding-inline: 8px !important; gap: 4px !important; }
+  .workspace-topbar .workspace-context { gap: 5px !important; }
+  .workspace-topbar .workspace-actions .themed-select { width: 62px; }
+  .workspace-topbar .workspace-actions #d2Logout { width: 36px !important; min-width: 36px !important; }
 }
