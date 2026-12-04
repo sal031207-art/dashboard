@@ -98,8 +98,17 @@ export function initFastingTimer(root, signal) {
     const now = Date.now();
     const recent = state.records.filter(r => r.end > now - 7 * DAY && r.end <= now);
     $("total").textContent = recent.length + " 次";
-    $("average").textContent = recent.length
-      ? duration(recent.reduce((sum, r) => sum + r.end - r.start, 0) / recent.length) : "—";
+    const average = $("average");
+    if (recent.length) {
+      const minutes = Math.floor(recent.reduce((sum, r) => sum + r.end - r.start, 0) / recent.length / 60000);
+      average.replaceChildren(
+        Math.floor(minutes / 60) + " 小時",
+        document.createElement("br"),
+        minutes % 60 + " 分鐘"
+      );
+    } else {
+      average.textContent = "—";
+    }
     renderCalendar();
     tick();
   }
