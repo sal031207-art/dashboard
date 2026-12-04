@@ -6150,7 +6150,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=8">
+  <link rel="stylesheet" href="./fasting-timer.css?v=9">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6728,7 +6728,6 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                 </select></label>
                 <label id="ft-start-time-label">開始時間（留空即而家）<span class="ft-date-field"><input class="input" id="ft-start-time" type="datetime-local"></span></label>
               </div>
-              <p id="ft-long-note" hidden>長時間斷食可能有風險，以上選項只供計時，唔係建議。<a href="https://www.hopkinsmedicine.org/health/expert-qa/intermittent-fasting-what-is-it-and-how-does-it-work" target="_blank" rel="noopener noreferrer">安全資訊</a></p>
               <div class="ft-actions">
                 <button class="btn btn-primary" id="ft-start" disabled type="button">開始計時</button>
                 <button class="btn btn-primary" id="ft-end" type="button" hidden>結束並儲存</button>
@@ -6744,7 +6743,6 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
             </article>
             <article class="ft-card ft-history" aria-labelledby="ft-history-title">
               <h3 id="ft-history-title" tabindex="-1">斷食紀錄</h3>
-              <p>按每次結束日期顯示。撳日期睇開始、結束時間同總時長。</p>
               <div class="ft-cal-head">
                 <button class="btn btn-secondary" id="ft-prev-month" type="button" aria-label="上個月">‹</button>
                 <h4 id="ft-month" aria-live="polite"></h4>
@@ -14701,7 +14699,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=8').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=9').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }

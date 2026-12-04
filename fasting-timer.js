@@ -84,7 +84,6 @@ export function initFastingTimer(root, signal) {
       ? "開始 " + formatDate.format(active.start) + "　·　目標 " + formatDate.format(goal)
       : goalHours < 24 ? goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段"
       : "目標 " + planLabel(goalHours);
-    $("long-note").hidden = goalHours < 48;
   }
   function render() {
     $("plan").value = state.plan;
