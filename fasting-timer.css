@@ -124,6 +124,10 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-history-head h3 { margin: 0; }
 #fasting-timer #ft-add-record { display: grid; place-items: center; flex: 0 0 44px; width: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
 #fasting-timer #ft-add-form .ft-edit-label { display: block; min-width: 0; }
+#fasting-timer .ft-records-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-top: 8px; }
+#fasting-timer .ft-records-head h4 { margin: 0; }
+#fasting-timer .ft-records-head button { padding-inline: 8px; font-size: .8125rem; }
+#fasting-timer #ft-recent-records[hidden] { display: none; }
 #ft-records { list-style: none; margin: 0; padding: 0; }
 #ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
 #ft-records .ft-record-content { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 2fr); align-items: center; gap: 4px; overflow-wrap: anywhere; }
