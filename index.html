@@ -6150,7 +6150,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=15">
+  <link rel="stylesheet" href="./fasting-timer.css?v=16">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6716,7 +6716,10 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                   <div class="ft-clock"><span id="ft-remaining-label">剩餘時間</span><span id="ft-time" class="ft-clock-value" role="timer" aria-labelledby="ft-remaining-label" aria-live="off">14:00:00</span></div>
                 </div>
                 <span id="ft-phase" role="status"></span>
-                <progress id="ft-progress" max="100" value="0" aria-label="斷食進度"></progress>
+                <div class="ft-progress-track" id="ft-progress-track">
+                  <div class="ft-runway" aria-hidden="true"><span class="ft-progress-runner"></span></div>
+                  <progress id="ft-progress" max="100" value="0" aria-label="斷食進度"></progress>
+                </div>
                 <span id="ft-window"></span>
               </div>
               <div class="ft-fields">
@@ -6759,6 +6762,17 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
               </details>
             </article>
           </div>
+          <dialog class="d2-dialog" id="ft-session-dialog" aria-labelledby="ft-session-title" aria-describedby="ft-session-note">
+            <form id="ft-session-form">
+              <h3 id="ft-session-title"></h3>
+              <p id="ft-session-note"></p>
+              <p id="ft-session-error" role="alert" hidden></p>
+              <div class="ft-actions">
+                <button class="btn btn-secondary" id="ft-session-cancel" type="button" autofocus>繼續計時</button>
+                <button class="btn btn-primary" id="ft-session-confirm" type="submit"></button>
+              </div>
+            </form>
+          </dialog>
           <dialog class="d2-dialog" id="ft-delete-dialog" aria-labelledby="ft-delete-title" aria-describedby="ft-delete-record ft-delete-note">
             <form id="ft-delete-form">
               <h3 id="ft-delete-title">刪除斷食紀錄？</h3>
@@ -14711,7 +14725,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=15').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=16').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }

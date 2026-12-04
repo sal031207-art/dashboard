@@ -29,6 +29,7 @@ export function initFastingTimer(root, signal) {
   let shownPhase = "";
   let editing = null;
   let pendingRemoval = null;
+  let pendingSession = null;
   let calendarMonth;
   let selectedDate;
 
@@ -79,7 +80,11 @@ export function initFastingTimer(root, signal) {
     if (phase !== shownPhase) { $("phase").textContent = phase; shownPhase = phase; }
     $("elapsed").textContent = hms(elapsed);
     $("time").textContent = hms(remaining);
-    $("progress").value = active ? Math.max(0, Math.min(100, (now - active.start) / (goalHours * HOUR) * 100)) : 0;
+    const progress = active ? Math.max(0, Math.min(1, (now - active.start) / (goalHours * HOUR))) : 0;
+    $("progress").value = progress * 100;
+    const track = $("progress-track");
+    track.style.setProperty("--ft-progress-fraction", String(progress));
+    track.toggleAttribute("data-running", Boolean(active && !reached));
     $("window").textContent = active
       ? "開始 " + formatDate.format(active.start) + "　·　目標 " + formatDate.format(goal)
       : goalHours < 24 ? goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段"
@@ -268,23 +273,52 @@ export function initFastingTimer(root, signal) {
       ? { ...current, active: { ...current.active, start } } : null, "已修正開始時間。")) $("edit-dialog").close();
     else $("edit-error").textContent = $("feedback").textContent;
   });
-  listen($("end"), "click", () => {
-    const active = state.active;
-    if (!active) return;
+  function openSessionDialog(save) {
+    const dialog = $("session-dialog");
+    if (!state.active || dialog.open) return;
+    pendingSession = { active: state.active, save };
+    $("session-title").textContent = save ? "結束並儲存今次斷食？" : "取消今次斷食？";
+    $("session-note").textContent = save ? "確認後會停止計時，並儲存今次斷食紀錄。" : "確認後會停止計時，今次唔會加入紀錄。";
+    $("session-confirm").textContent = save ? "確認儲存" : "確認取消";
+    $("session-error").hidden = true;
+    $("session-error").textContent = "";
+    dialog.showModal();
+    $("session-cancel").focus();
+  }
+  listen($("end"), "click", () => openSessionDialog(true));
+  listen($("discard"), "click", () => openSessionDialog(false));
+  listen($("session-cancel"), "click", () => $("session-dialog").close());
+  listen($("session-dialog"), "close", () => { pendingSession = null; });
+  listen($("session-form"), "submit", event => {
+    event.preventDefault();
+    if (!pendingSession || !$("session-dialog").open) return;
+    const { active, save } = pendingSession;
     const end = Date.now();
-    if (end < active.start) { status("裝置時間早過開始時間，請先修正開始時間。"); return; }
-    if (change(current => current.active?.start === active.start ? {
-      ...current, active: null, records: [{ ...active, end }, ...current.records]
-    } : null, "已結束並儲存本機紀錄。")) {
+    const showError = message => {
+      $("session-error").textContent = message;
+      $("session-error").hidden = false;
+    };
+    if (save && end < active.start) {
+      showError("裝置時間早過開始時間，請先修正開始時間。");
+      return;
+    }
+    if (!change(current => {
+      if (current.active?.start !== active.start || current.active.plan !== active.plan) return null;
+      return {
+        ...current, active: null,
+        records: save ? [{ ...active, end }, ...current.records] : current.records
+      };
+    }, save ? "已結束並儲存本機紀錄。" : "已取消今次計時。")) {
+      showError($("feedback").textContent);
+      return;
+    }
+    pendingSession = null;
+    $("session-dialog").close();
+    if (save) {
       showDate(new Date(end));
       renderCalendar();
-      $("start").focus();
     }
-  });
-  listen($("discard"), "click", () => {
-    const active = state.active;
-    if (active && window.confirm("取消今次計時？今次唔會加入紀錄。") &&
-        change(current => current.active?.start === active.start ? { ...current, active: null } : null, "已取消今次計時。")) $("start").focus();
+    $("start").focus();
   });
   listen($("records"), "click", e => {
     const button = e.target.closest("[data-remove]");
