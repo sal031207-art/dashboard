@@ -72,6 +72,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-history { grid-column: 1 / -1; }
 #ft-records { list-style: none; margin: 0; padding: 0; }
 #ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
+#ft-records .ft-record-content { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 6px; overflow-wrap: anywhere; }
+#ft-records button { flex: 0 0 auto; padding-inline: 8px; }
 #ft-records small { display: block; }
 #fasting-timer details { margin-top: 14px; font-size: .9rem; }
 #fasting-timer summary { cursor: pointer; padding: 7px 0; }
