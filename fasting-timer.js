@@ -92,8 +92,7 @@ export function initFastingTimer(root, signal) {
       : "目標 " + planLabel(goalHours);
   }
   function render() {
-    $("plan").value = state.plan;
-    $("plan").disabled = !!state.active;
+    $("plan").value = state.active?.plan ?? state.plan;
     $("start").disabled = false;
     $("start").hidden = !!state.active;
     $("start-time-label").hidden = !!state.active;
@@ -249,7 +248,12 @@ export function initFastingTimer(root, signal) {
   }
   listen($("plan"), "change", () => {
     const plan = Number($("plan").value);
-    if (PLANS.includes(plan)) change(current => current.active ? null : { ...current, plan }, "已儲存斷食計劃。");
+    if (!PLANS.includes(plan)) return;
+    const updated = change(current => ({
+      ...current, plan,
+      active: current.active ? { ...current.active, plan } : null
+    }), "已更新斷食計劃。");
+    if (!updated) $("plan").value = state.active?.plan ?? state.plan;
   });
   listen($("start"), "click", () => {
     const start = startTimestamp($("start-time").value);
