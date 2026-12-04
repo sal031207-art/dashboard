@@ -6711,11 +6711,6 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
             <article class="ft-card ft-primary" aria-labelledby="ft-timer-title">
               <h3 id="ft-timer-title">今次計時</h3>
               <div class="ft-dial">
-                <div class="ft-clocks">
-                  <div class="ft-clock"><span id="ft-elapsed-label">斷食時間</span><span id="ft-elapsed" class="ft-clock-value" role="timer" aria-labelledby="ft-elapsed-label" aria-live="off">00:00:00</span></div>
-                  <div class="ft-clock"><span id="ft-remaining-label">剩餘時間</span><span id="ft-time" class="ft-clock-value" role="timer" aria-labelledby="ft-remaining-label" aria-live="off">14:00:00</span></div>
-                </div>
-                <span id="ft-phase" role="status"></span>
                 <div class="ft-progress-track" id="ft-progress-track">
                   <div class="ft-runway" aria-hidden="true">
                     <span class="ft-progress-rail"></span>
@@ -6723,7 +6718,12 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                   </div>
                   <progress id="ft-progress" max="100" value="0" aria-label="斷食進度"></progress>
                 </div>
+                <div class="ft-clocks">
+                  <div class="ft-clock"><span id="ft-elapsed-label">斷食時間</span><span id="ft-elapsed" class="ft-clock-value" role="timer" aria-labelledby="ft-elapsed-label" aria-live="off">00:00:00</span></div>
+                  <div class="ft-clock"><span id="ft-remaining-label">剩餘時間</span><span id="ft-time" class="ft-clock-value" role="timer" aria-labelledby="ft-remaining-label" aria-live="off">14:00:00</span></div>
+                </div>
                 <span id="ft-window"></span>
+                <span id="ft-phase" role="status"></span>
               </div>
               <div class="ft-fields">
                 <label>斷食計劃<select class="select" id="ft-plan">
