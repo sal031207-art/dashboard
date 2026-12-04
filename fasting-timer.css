@@ -55,6 +55,13 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer label[hidden], #fasting-timer button[hidden] { display: none !important; }
 #fasting-timer :is(.ft-fields input, .ft-edit-label input, select) { min-width: 0; width: 100%; font-size: 16px; }
 #fasting-timer .ft-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#fasting-timer .ft-primary > .ft-actions { flex-wrap: nowrap; gap: 6px; }
+#fasting-timer .ft-actions > :is(#ft-end, #ft-edit, #ft-discard) {
+  flex: 1 1 auto;
+  padding-inline: 4px;
+  font-size: clamp(.75rem, 3.25vw, .875rem);
+  white-space: nowrap;
+}
 #fasting-timer .ft-actions button, #fasting-timer button { min-height: 44px; }
 #fasting-timer .ft-week { align-self: start; padding: 8px 10px; border-radius: 14px; }
 #fasting-timer .ft-week h3 { margin: 0 0 6px; line-height: 1.3; }
