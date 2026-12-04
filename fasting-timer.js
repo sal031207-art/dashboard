@@ -32,8 +32,9 @@ export function initFastingTimer(root, signal) {
   let pendingRemoval = null;
   let pendingSession = null;
   let draftPlan = null;
-  // Saved sessions are prepended, so the first record is the most recently finished.
-  const selectedPlan = current => current.active?.plan ?? draftPlan ?? current.records[0]?.plan ?? DEFAULT_PLAN;
+  // Only a timer session can set the plan used for the next one.
+  const selectedPlan = current => current.active?.plan ?? draftPlan ??
+    current.records.find(record => !record.manual)?.plan ?? DEFAULT_PLAN;
   let calendarMonth;
   let selectedDate;
 
@@ -339,6 +340,46 @@ export function initFastingTimer(root, signal) {
       renderCalendar();
     }
     $("start").focus();
+  });
+  function showAddError(message = "") {
+    const error = $("add-error");
+    error.textContent = message;
+    error.hidden = !message;
+  }
+  listen($("add-record"), "click", () => {
+    $("add-form").reset();
+    showAddError();
+    $("add-dialog").showModal();
+  });
+  listen($("add-cancel"), "click", () => $("add-dialog").close());
+  listen($("add-form"), "input", () => showAddError());
+  listen($("add-form"), "submit", event => {
+    event.preventDefault();
+    if (!$("add-dialog").open) return;
+    const start = new Date($("add-start").value).getTime();
+    const end = new Date($("add-end").value).getTime();
+    if (!Number.isFinite(start) || !Number.isFinite(end)) {
+      showAddError("請填寫開始同結束時間。");
+      return;
+    }
+    if (end <= start || end > Date.now()) {
+      showAddError(end <= start ? "結束時間要遲過開始時間。" : "結束時間唔可以遲過而家。");
+      return;
+    }
+    let duplicate = false;
+    if (!change(current => {
+      duplicate = current.records.some(record => record.start === start && record.end === end);
+      if (duplicate) return null;
+      // Keep the v1 record shape readable by previous versions; this plan is not used.
+      return { ...current, records: [{ start, end, plan: DEFAULT_PLAN, manual: true }, ...current.records] };
+    }, "")) {
+      showAddError(duplicate ? "呢段時間已有相同紀錄。" : $("feedback").textContent);
+      return;
+    }
+    showDate(new Date(end));
+    renderCalendar();
+    $("add-dialog").close();
+    $("date-title").focus();
   });
   listen($("records"), "click", e => {
     const button = e.target.closest("[data-remove]");
