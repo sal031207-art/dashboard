@@ -96,7 +96,7 @@
   }
   .workspace-topbar :is(.workspace-date,.workspace-weather) { height: 44px; box-sizing: border-box; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
-  .workspace-topbar #shortTodayDate { display: inline; }
+  .workspace-topbar #shortTodayDate { display: inline-flex; column-gap: 4px; }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
   .workspace-topbar .workspace-actions .themed-select { width: 68px; }
