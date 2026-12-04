@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=9">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=10">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -8174,7 +8174,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
         if ($("#todayDate").textContent !== dateText) {
           $("#todayDate").textContent = dateText;
           $("#todayWeekday").textContent = values.weekday;
-          $("#shortTodayDate").textContent = values.day.padStart(2,"0") + "/" + values.month.padStart(2,"0") + "（" + values.weekday.replace("星期","週") + "）";
+          $("#shortTodayDate").textContent = values.day.padStart(2,"0") + "/" + values.month.padStart(2,"0") + "（" + values.weekday + "）";
           $("#todayLabel").setAttribute("aria-label", dateText + " " + values.weekday + "，查看七天事項");
           $("#todayLabel").title = "查看七天事項";
         }
@@ -14645,7 +14645,7 @@ function initDashboard2(){
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
  const button=(text,fn,cls='btn btn-secondary')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
  const top=el('header','d2-topbar workspace-topbar');
- top.innerHTML='<h1 id="d2PageTitle">學校工作</h1><div class="workspace-context"></div><div class="d2-actions workspace-actions"><label class="sr-only" for="d2Theme">顯示主題</label><select id="d2Theme" class="select" data-d2-theme-select><option value="light">淺色</option><option value="dark">深色</option><option value="system">跟隨系統</option></select><button id="d2Logout" class="btn btn-quiet" type="button" aria-label="登出" title="登出">'+iconUse('i-logout','icon icon-sm')+'<span>登出</span></button></div>';
+ top.innerHTML='<h1 id="d2PageTitle">學校工作</h1><div class="workspace-context"></div><div class="d2-actions workspace-actions"><label class="sr-only" for="d2Theme">顯示主題</label><select id="d2Theme" class="select" data-d2-theme-select><option value="light">淺色</option><option value="dark">深色</option><option value="system">跟隨系統</option></select><button id="d2MobileSettings" class="btn btn-quiet" type="button" aria-label="個人設定" title="個人設定" aria-haspopup="dialog" aria-controls="d2LayoutDialog">'+iconUse('i-shield','icon icon-sm')+'</button><button id="d2Logout" class="btn btn-quiet" type="button" aria-label="登出" title="登出">'+iconUse('i-logout','icon icon-sm')+'<span>登出</span></button></div>';
  const context=document.getElementById('workspaceHeaderContext');
  top.querySelector('.workspace-context').replaceWith(context);
  context.hidden=false;
@@ -14657,7 +14657,9 @@ function initDashboard2(){
  const alignClock = () => {
   if (!mobileHeader.matches) return;
   const dateWidth = shortDate.getBoundingClientRect().width;
-  const width = parseFloat(getComputedStyle(clockText).width);
+  // Measure the natural width with no transform before matching the date.
+  clockText.style.removeProperty('--workspace-clock-scale');
+  const width = clockText.getBoundingClientRect().width;
   if (dateWidth > 0 && width > 0) clockText.style.setProperty('--workspace-clock-scale', String(dateWidth / width));
  };
  const updateDateDescription = () => {
@@ -14675,6 +14677,7 @@ function initDashboard2(){
  document.getElementById('d2Theme').value=d2Theme;
  document.getElementById('d2Theme').onchange=e=>{d2Theme=e.target.value;d2Save(D2_STORAGE.theme,d2Theme);d2ApplyTheme()};
  document.getElementById('d2Logout').onclick=handleLogout;
+ document.getElementById('d2MobileSettings').onclick=()=>navigate('settings');
  const keyHolder=el('div');
  keyHolder.style.display='contents';
  keyHolder.innerHTML=`<dialog id="deepSeekDialog" class="d2-dialog" aria-labelledby="d2KeyTitle"><form id="deepSeekKeyForm"><h2 id="d2KeyTitle">DeepSeek 金鑰</h2><p>金鑰只保存在此瀏覽器。</p><label for="deepSeekKeyInput">API 金鑰</label><input id="deepSeekKeyInput" class="input" type="password" autocomplete="off"><div class="section-actions"><button class="btn btn-primary" type="submit">儲存</button><button id="clearDeepSeekKey" class="btn btn-secondary" type="button">清除金鑰</button><button id="cancelDeepSeekKey" class="btn btn-secondary" type="button">取消</button></div></form></dialog>`;
@@ -14787,7 +14790,7 @@ function initDashboard2(){
  const navDefs=[['school','學校工作','i-school'],['markets','金融市場','i-market'],['tools','實用工具','i-tools'],...(showPhoneFasting?[['fasting','斷食計時','i-fasting']]:[]),['settings','個人設定','i-shield']];
  const side=el('nav','d2-side-nav');side.setAttribute('aria-label','Dashboard 2.0 主要導覽');const mobile=el('nav','d2-mobile-nav');mobile.setAttribute('aria-label','手機主要導覽');
  function navigate(value){if(value==='settings'){settingsPage=route;layout.querySelector('#d2LayoutStatus').textContent='';renderLayout();layout.showModal();return}route=value;document.getElementById('d2PageTitle').textContent=names[value];document.querySelectorAll('[data-d2-route]').forEach(b=>{if(b.dataset.d2Route===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});apply();requestAnimationFrame(adjustMobileTimetable);window.scrollTo({top:0,left:0,behavior:'instant'})}
- for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r==='settings'){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',layout.id)}const m=b.cloneNode(true);m.onclick=()=>navigate(r);mobile.append(m)}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
+ for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r==='settings'){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',layout.id)}else{const m=b.cloneNode(true);m.onclick=()=>navigate(r);mobile.append(m)}}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
  const statusTargets=[document.getElementById('exchange'),document.getElementById('markets')];for(const n of statusTargets){const status=el('div','d2-status');status.dataset.d2Status=n.id;n.append(status)}
  function setStatus(id,updating,error,success,source,quote,ttl){const node=document.querySelector('[data-d2-status="'+id+'"]');if(!node)return;const t=Date.parse(success||''),has=Number.isFinite(t),stale=has&&Date.now()-t>ttl;const key=updating?'loading':error?'error':stale?'stale':has?'fresh':'empty';const label={loading:'正在更新',error:'更新失敗',stale:'資料過期',fresh:'已更新',empty:'尚未取得資料'}[key];const text='<b>'+label+'</b> · '+escapeHtml(source)+(has?'<br>最後成功取得：'+escapeHtml(formatDateTime(t)):'')+(quote?'<br>資料時間：'+escapeHtml(quote):'');if(node.innerHTML!==text)node.innerHTML=text;node.dataset.state=key}
  function updateStatuses(){if(!main.isConnected)return;const fxCache=readLocalJson(APP_STORAGE.fxCache);setStatus('exchange',state.fxUpdating,state.fxStatus==='error',fxCache?.updatedAt,state.fx?.source||'公開參考匯率',state.fx?.date,86400000);const stockCards=[...document.querySelectorAll('#marketSelected .dash-stock-card')],busy=stockCards.some(c=>c.dataset.d2Loading==='true'),failed=stockCards.some(c=>['error','stale'].includes(c.dataset.quoteLoaded)),times=stockCards.map(c=>Number(c.dataset.d2SuccessMs)).filter(Number.isFinite);setStatus('markets',busy,failed,times.length?new Date(Math.min(...times)).toISOString():null,'Yahoo 財經香港','各圖表分別列出實際報價時間',300000)}
