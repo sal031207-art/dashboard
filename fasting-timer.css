@@ -103,7 +103,6 @@ html[data-phone-fasting] #fasting-timer .ft-fields {
   min-width: 0;
   text-align: start;
 }
-#ft-long-note[hidden] { display: none !important; }
 #ft-feedback:empty { display: none; }
 #fasting-timer .ft-cal-head {
   display: grid;
