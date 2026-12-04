@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=5">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=6">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -8174,7 +8174,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
         if ($("#todayDate").textContent !== dateText) {
           $("#todayDate").textContent = dateText;
           $("#todayWeekday").textContent = values.weekday;
-          $("#shortTodayDate").textContent = values.month + "/" + values.day + "（" + values.weekday.replace("星期","週") + "）";
+          $("#shortTodayDate").textContent = values.day.padStart(2,"0") + "/" + values.month.padStart(2,"0") + "（" + values.weekday.replace("星期","週") + "）";
           $("#todayLabel").setAttribute("aria-label", dateText + " " + values.weekday + "，查看七天事項");
           $("#todayLabel").title = "查看七天事項";
         }
