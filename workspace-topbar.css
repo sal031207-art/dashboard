@@ -77,7 +77,7 @@
   .workspace-topbar .workspace-header-control { padding: 4px 6px; font-size: 12px; }
   .workspace-topbar .workspace-date {
     display: grid;
-    grid-template-columns: var(--workspace-row-width,max-content);
+    grid-template-columns: max-content;
     grid-template-areas: "date" "clock";
     align-content: center;
     justify-content: center;
@@ -95,14 +95,7 @@
   }
   .workspace-topbar :is(.workspace-date,.workspace-weather) { height: 44px; box-sizing: border-box; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
-  .workspace-topbar #shortTodayDate {
-    display: inline-flex;
-    flex: 0 0 auto;
-    column-gap: 6px;
-    font-weight: 700;
-    transform: scaleX(var(--workspace-date-scale,1));
-    transform-origin: center;
-  }
+  .workspace-topbar #shortTodayDate { display: inline; font-weight: 700; }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
   .workspace-topbar .workspace-actions .themed-select { width: 68px; }
