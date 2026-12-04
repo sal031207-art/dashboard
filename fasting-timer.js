@@ -36,7 +36,8 @@ export function initFastingTimer(root, signal) {
   const selectedPlan = current => current.active?.plan ?? draftPlan ??
     current.records.find(record => !record.manual)?.plan ?? DEFAULT_PLAN;
   let calendarMonth;
-  let selectedDate;
+  let selectedDate = null;
+  let renderedDay;
 
   function read() {
     try {
@@ -132,18 +133,17 @@ export function initFastingTimer(root, signal) {
     stats.style.setProperty("--ft-count-units", countUnits);
     stats.style.setProperty("--ft-average-units", averageUnits);
   }
-  function showDate(d) {
-    selectedDate = localDay(d);
+  function showDate(d, selectDay = false) {
+    selectedDate = selectDay ? localDay(d) : null;
     calendarMonth = new Date(d.getFullYear(), d.getMonth(), 1, 12);
   }
+  function recentStart(today) {
+    return new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6);
+  }
   function renderCalendar() {
-    if (!calendarMonth) {
-      const today = new Date();
-      const start = new Date(today.getFullYear(), today.getMonth(), 1).getTime();
-      const latest = state.records.reduce((max, r) =>
-        r.end >= start && r.end <= today.getTime() ? Math.max(max, r.end) : max, 0);
-      showDate(latest ? new Date(latest) : today);
-    }
+    const now = new Date();
+    renderedDay = localDay(now);
+    if (!calendarMonth) showDate(now);
     const year = calendarMonth.getFullYear(), month = calendarMonth.getMonth();
     const monthLabel = year + " 年 " + (month + 1) + " 月";
     if ($("month").textContent !== monthLabel) $("month").textContent = monthLabel;
@@ -163,7 +163,7 @@ export function initFastingTimer(root, signal) {
       blank.setAttribute("aria-hidden", "true");
       days.append(blank);
     }
-    const today = localDay(), maxDay = new Date(year, month + 1, 0, 12).getDate();
+    const today = renderedDay, maxDay = new Date(year, month + 1, 0, 12).getDate();
     for (let day = 1; day <= maxDay; day++) {
       const date = localDay(new Date(year, month, day, 12)), rows = byDate.get(date) || [];
       const cell = document.createElement("button");
@@ -186,8 +186,12 @@ export function initFastingTimer(root, signal) {
       days.append(cell);
     }
     $("calendar").replaceChildren(days);
-    const selectedRecords = (byDate.get(selectedDate) || []).slice().sort((a, b) => b.end - a.end);
-    $("date-title").textContent = selectedDate + " 紀錄";
+    const selectedRecords = (selectedDate ? (byDate.get(selectedDate) || []).slice() :
+      state.records.filter(record => record.end >= recentStart(now).getTime() && record.end <= now.getTime()))
+      .sort((a, b) => b.end - a.end);
+    $("date-title").textContent = selectedDate ? selectedDate + " 紀錄" : "最近七日紀錄";
+    $("recent-records").hidden = !selectedDate;
+    $("empty").textContent = selectedDate ? "呢日冇斷食紀錄。" : "最近七日冇斷食紀錄。";
     $("records").replaceChildren(...selectedRecords.map(r => {
       const row = document.createElement("li");
       const text = document.createElement("div");
@@ -228,11 +232,14 @@ export function initFastingTimer(root, signal) {
     const d = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + offset, 1, 12);
     const month = localDay(d).slice(0, 7);
     if (month > localDay().slice(0, 7)) return;
-    const latest = state.records.reduce((max, r) =>
-      localDay(new Date(r.end)).startsWith(month) ? Math.max(max, r.end) : max, 0);
-    showDate(latest ? new Date(latest) : (month === localDay().slice(0, 7) ? new Date() : d));
+    showDate(d);
     renderCalendar();
   }
+  listen($("recent-records"), "click", () => {
+    showDate(new Date());
+    renderCalendar();
+    $("date-title").focus();
+  });
   listen($("prev-month"), "click", () => changeMonth(-1));
   listen($("next-month"), "click", () => changeMonth(1));
   listen($("calendar"), "click", event => {
@@ -376,7 +383,7 @@ export function initFastingTimer(root, signal) {
       showAddError(duplicate ? "呢段時間已有相同紀錄。" : $("feedback").textContent);
       return;
     }
-    showDate(new Date(end));
+    showDate(new Date(end), end < recentStart(new Date()).getTime());
     renderCalendar();
     $("add-dialog").close();
     $("date-title").focus();
@@ -435,12 +442,13 @@ export function initFastingTimer(root, signal) {
       status(storageError);
     }
   });
-  listen(document, "visibilitychange", () => {
-    if (!document.hidden && !root.hidden && !root.classList.contains("d2-route-hidden")) tick();
-  });
-  const timer = setInterval(() => {
-    if (!document.hidden && !root.hidden && !root.classList.contains("d2-route-hidden")) tick();
-  }, 1000);
+  function refreshVisible() {
+    if (document.hidden || root.hidden || root.classList.contains("d2-route-hidden")) return;
+    tick();
+    if (localDay() !== renderedDay) renderCalendar();
+  }
+  listen(document, "visibilitychange", refreshVisible);
+  const timer = setInterval(refreshVisible, 1000);
   signal.addEventListener("abort", () => clearInterval(timer), { once: true });
   read();
   render();
