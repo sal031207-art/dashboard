@@ -252,7 +252,7 @@ export function initFastingTimer(root, signal) {
     const updated = change(current => ({
       ...current, plan,
       active: current.active ? { ...current.active, plan } : null
-    }), "已更新斷食計劃。");
+    }), "");
     if (!updated) $("plan").value = state.active?.plan ?? state.plan;
   });
   listen($("start"), "click", () => {
