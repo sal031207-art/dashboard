@@ -6150,7 +6150,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=19">
+  <link rel="stylesheet" href="./fasting-timer.css?v=20">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6748,7 +6748,10 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                 <div><dt>平均斷食時間</dt><dd id="ft-average" style="white-space:nowrap">—</dd></div></dl>
             </article>
             <article class="ft-card ft-history" aria-labelledby="ft-history-title">
-              <h3 id="ft-history-title" tabindex="-1">斷食紀錄</h3>
+              <div class="ft-history-head">
+                <h3 id="ft-history-title" tabindex="-1">斷食紀錄</h3>
+                <button class="btn btn-secondary" id="ft-add-record" type="button" aria-label="新增斷食紀錄" aria-haspopup="dialog" aria-controls="ft-add-dialog"><span aria-hidden="true">+</span></button>
+              </div>
               <div class="ft-cal-head">
                 <button class="btn btn-secondary" id="ft-prev-month" type="button" aria-label="上個月">‹</button>
                 <h4 id="ft-month" aria-live="polite"></h4>
@@ -6773,6 +6776,18 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
               <div class="ft-actions">
                 <button class="btn btn-secondary" id="ft-session-cancel" type="button" autofocus>繼續計時</button>
                 <button class="btn btn-primary" id="ft-session-confirm" type="submit"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="d2-dialog" id="ft-add-dialog" aria-labelledby="ft-add-title">
+            <form id="ft-add-form" novalidate>
+              <h3 id="ft-add-title">新增斷食紀錄</h3>
+              <label class="ft-edit-label">開始時間<span class="ft-date-field"><input class="input" id="ft-add-start" type="datetime-local" required></span></label>
+              <label class="ft-edit-label">結束時間<span class="ft-date-field"><input class="input" id="ft-add-end" type="datetime-local" required></span></label>
+              <p id="ft-add-error" role="alert" hidden></p>
+              <div class="ft-actions">
+                <button class="btn btn-secondary" id="ft-add-cancel" type="button" autofocus>取消</button>
+                <button class="btn btn-primary" type="submit">儲存紀錄</button>
               </div>
             </form>
           </dialog>
@@ -14728,7 +14743,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=20').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=21').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }
