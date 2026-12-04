@@ -50,12 +50,12 @@ html[data-d2-theme="dark"] #fasting-timer {
   letter-spacing: -.045em;
 }
 #fasting-timer .ft-progress-track {
-  position: relative; --ft-runner-size: 44px; --ft-paw-x: calc(var(--ft-runner-size) * .76);
+  position: relative; --ft-runner-size: 44px; --ft-runner-center: calc(var(--ft-runner-size) / 2);
   --ft-track-center: 7px; --ft-dot-size: 10px; width: min(100%, 320px);
 }
 #fasting-timer .ft-runway {
   position: relative; height: calc(var(--ft-runner-size) + var(--ft-track-center) + 4px);
-  margin-inline: var(--ft-paw-x) calc(var(--ft-runner-size) - var(--ft-paw-x));
+  margin-inline: var(--ft-runner-center);
 }
 #fasting-timer .ft-progress-rail {
   position: absolute; inset-inline: 0; bottom: var(--ft-track-center); transform: translateY(50%);
@@ -75,18 +75,16 @@ html[data-d2-theme="dark"] #fasting-timer {
   outline: 1px solid var(--ft-bg);
 }
 #fasting-timer .ft-progress-runner {
-  position: absolute; bottom: 3px; left: calc(0px - var(--ft-paw-x));
+  position: absolute; bottom: 3px; left: calc(0px - var(--ft-runner-center));
   width: var(--ft-runner-size); aspect-ratio: 1; overflow: hidden;
 }
 #fasting-timer .ft-progress-runner::before {
-  content: ""; display: block; width: 800%; height: 100%;
-  background: url("./fasting-yanjai-run.webp") 0 0 / 100% 100% no-repeat;
-}
-#fasting-timer .ft-progress-track[data-reached] .ft-progress-runner::before {
-  width: 100%;
-  background-image: url("./fasting-yanjai-rest.webp");
+  content: ""; display: block; width: 100%; height: 100%;
+  background: url("./fasting-yanjai-rest.webp") 0 0 / 100% 100% no-repeat;
 }
 #fasting-timer .ft-progress-track[data-running] .ft-progress-runner::before {
+  width: 800%;
+  background-image: url("./fasting-yanjai-run.webp");
   animation: ft-yanjai-run .8s steps(8, end) infinite;
 }
 @keyframes ft-yanjai-run { to { transform: translateX(-100%); } }
