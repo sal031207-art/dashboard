@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=6">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=7">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6259,7 +6259,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
       <div id="workspaceHeaderContext" class="workspace-context" hidden>
         <button id="todayLabel" class="workspace-header-control workspace-date" type="button" aria-haspopup="dialog" aria-controls="headerAgendaDialog" aria-describedby="liveClock headerContext">
           <span class="workspace-date-label"><span id="todayDate">今日</span><span id="todayWeekday"></span><span id="shortTodayDate" aria-hidden="true"></span></span>
-          <time id="liveClock" datetime=""></time>
+          <time id="liveClock" datetime=""><span id="liveClockPeriod"></span> <span id="liveClockDigits"></span></time>
           <span id="headerContext" class="workspace-week"></span>
         </button>
         <button id="topWeather" class="workspace-header-control workspace-weather" type="button" aria-haspopup="dialog" aria-controls="hkoWeatherDialog" aria-label="查看香港詳細天氣">
@@ -8182,7 +8182,8 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
         const hour24 = Number(values.hour);
         const hour12 = hour24 % 12 || 12;
         const period = hour24 < 12 ? "上午" : "下午";
-        clock.textContent = period + " " + hour12 + ":" + values.minute + ":" + values.second;
+        $("#liveClockPeriod").textContent = period;
+        $("#liveClockDigits").textContent = hour12 + ":" + values.minute + ":" + values.second;
         clock.dateTime = now.toISOString();
         if (state.headerDate !== getHongKongDate(0)) { state.headerDate = getHongKongDate(0); renderHeaderContext(); }
       };
