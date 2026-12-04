@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=4">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=5">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -14681,9 +14681,40 @@ function initDashboard2(){
  const groups={school:['weekly-schedule','school-calendar','school'],markets:['markets','exchange'],tools:['tools'],fasting:['fasting-timer']};
  const names={school:'學校工作',markets:'金融市場',tools:'實用工具',fasting:'斷食計時',settings:'個人設定'};
  function apply(){main.dataset.d2Route=route;for(const id of prefs.order){const n=cards.get(id),p=prefs.cards[id]||{};n.dataset.d2Size=['standard','wide','full'].includes(p.size)?p.size:n.dataset.d2DefaultSize||n.dataset.d2Size;if(id==='markets')n.dataset.d2Size='full';n.hidden=(route==='school'&&id==='school-calendar')||(route==='fasting'&&id==='fasting-timer')?false:p.visible===false;if(route==='school'&&id==='school-calendar'){const calendarBody=n.querySelector(':scope > .section-collapsible-body');if(calendarBody)calendarBody.hidden=false;const calendarToggle=n.querySelector('.section-display-toggle input');if(calendarToggle){calendarToggle.checked=true;calendarToggle.setAttribute('aria-expanded','true')}}n.classList.toggle('d2-route-hidden',!groups[route].includes(id));main.append(n)}d2FillRows();window.dispatchEvent(new Event('resize'))}
- const layout=el('dialog','d2-dialog');layout.id='d2LayoutDialog';layout.setAttribute('aria-labelledby','d2LayoutTitle');layout.innerHTML='<div class="d2-dialog-head"><h2 id="d2LayoutTitle">個人設定</h2><button type="button" class="btn btn-secondary" id="d2LayoutDone">完成</button></div><p>設定各頁版塊的顯示與排列。設定會自動儲存。</p><div id="d2LayoutList" class="d2-layout-list"></div><p id="d2LayoutStatus" role="status" aria-live="polite"></p><div class="section-actions"><button id="d2Reset" class="btn btn-secondary" type="button">還原預設佈局</button><button id="d2Legacy" class="btn btn-secondary" type="button">原有版塊設定</button><button id="deepSeekKeyButton" class="btn btn-secondary" type="button">設定金鑰</button><span id="aiKeyState"></span></div>';main.append(layout);initDeepSeek();
- function persist(message){apply();d2Save(D2_STORAGE.layout,prefs);document.getElementById('d2LayoutStatus').textContent=message||'個人偏好已儲存。'}
- function move(id,offset){const i=prefs.order.indexOf(id),j=i+offset;if(j<0||j>=prefs.order.length)return;prefs.order.splice(i,1);prefs.order.splice(j,0,id);persist('已移動「'+cards.get(id).dataset.d2Name+'」。');renderLayout();}
+ let settingsPage=route;
+ const fixedCards=new Set(['school-calendar','fasting-timer']);
+ const getPageOrder=page=>prefs.order.filter(id=>groups[page]?.includes(id));
+ const settingsPages=Object.keys(groups).filter(page=>groups[page].some(id=>cards.has(id)));
+ function setPageOrder(page,order){let i=0;prefs.order=prefs.order.map(id=>groups[page].includes(id)?order[i++]:id)}
+ const layout=el('dialog','d2-dialog');
+ layout.id='d2LayoutDialog';
+ layout.setAttribute('aria-labelledby','d2LayoutTitle');
+ layout.innerHTML='<div class="d2-dialog-head"><h2 id="d2LayoutTitle">個人設定</h2><button type="button" class="btn btn-secondary" id="d2LayoutDone">完成</button></div><div id="d2SettingsPages" role="group" aria-label="選擇要設定的頁面"></div><section aria-labelledby="d2SettingsPageTitle"><h3 id="d2SettingsPageTitle"></h3><div id="d2LayoutList" class="d2-layout-list"></div><p id="d2LayoutStatus" role="status" aria-live="polite"></p><button id="d2Reset" class="btn btn-secondary" type="button">還原此頁預設</button></section><section class="d2-settings-global" aria-labelledby="d2GlobalSettingsTitle"><h3 id="d2GlobalSettingsTitle">全站設定</h3><div class="section-actions"><button id="deepSeekKeyButton" class="btn btn-secondary" type="button">設定金鑰</button><span id="aiKeyState"></span></div></section>';
+ main.append(layout);
+ const settingsPageButtons=new Map();
+ for(const page of settingsPages){
+  const b=button(names[page],()=>{
+   settingsPage=page;layout.querySelector('#d2LayoutStatus').textContent='';renderLayout();
+  });
+  b.setAttribute('aria-controls','d2LayoutList');
+  settingsPageButtons.set(page,b);
+  layout.querySelector('#d2SettingsPages').append(b);
+ }
+ initDeepSeek();
+ function persist(message){
+  apply();
+  const saved=d2Save(D2_STORAGE.layout,prefs);
+  layout.querySelector('#d2LayoutStatus').textContent=saved ? message||'此頁設定已儲存。' : '設定已套用，但未能儲存。';
+ }
+ function move(id,offset){
+  const page=settingsPages.find(key=>groups[key].includes(id));
+  const order=getPageOrder(page), i=order.indexOf(id), j=i+offset;
+  if(i<0 || j<0 || j>=order.length)return;
+  [order[i],order[j]]=[order[j],order[i]];
+  setPageOrder(page,order);
+  persist('已移動「'+cards.get(id).dataset.d2Name+'」。');
+  renderLayout();
+ }
  for(const[id,n]of cards){n.dataset.d2DefaultSize=n.dataset.d2Size;const bar=el('div','d2-card-bar');const handle=button('⠿',()=>{},'d2-card-handle');handle.setAttribute('aria-label','拖曳或以方向鍵排列'+n.dataset.d2Name);handle.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();move(id,e.key==='ArrowUp'?-1:1);handle.focus()}};
   const tools=el('span');tools.append(button('↑',()=>move(id,-1)),button('↓',()=>move(id,1)));tools.children[0].setAttribute('aria-label','上移'+n.dataset.d2Name);tools.children[1].setAttribute('aria-label','下移'+n.dataset.d2Name);bar.append(handle);n.prepend(bar);
   handle.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();drag={id,pointer:e.pointerId,handle,x:e.clientX,y:e.clientY,original:prefs.order.slice(),active:false};main.setPointerCapture(e.pointerId)};
@@ -14691,25 +14722,49 @@ function initDashboard2(){
   const end=cancel=>{if(!drag||drag.id!==id)return;if(cancel)prefs.order=drag.original;drag=null;n.classList.remove('d2-dragging');persist();renderLayout()};main.addEventListener('pointerup',()=>end(false),{signal});main.addEventListener('pointercancel',()=>end(true),{signal});main.addEventListener('lostpointercapture',()=>{if(drag?.id===id)end(true)},{signal});
  }
  function renderLayout(){
-  const list=document.getElementById('d2LayoutList');
+  const list=layout.querySelector('#d2LayoutList');
+  const title=layout.querySelector('#d2SettingsPageTitle');
+  const focused=document.activeElement;
+  const focusedId=focused?.closest('[data-layout-id]')?.dataset.layoutId;
+  const focusedAction=focused?.dataset.layoutAction;
+  const order=getPageOrder(settingsPage);
+  for(const [page,b] of settingsPageButtons) b.setAttribute('aria-pressed',String(page===settingsPage));
+  title.textContent=names[settingsPage]+'版塊';
   list.replaceChildren();
-  for(const [index,id] of prefs.order.entries()){
+  for(const [index,id] of order.entries()){
    const n=cards.get(id),p=prefs.cards[id]||{},row=el('div','d2-layout-row');
    row.dataset.layoutId=id;
-   const check=el('input');check.type='checkbox';check.checked=p.visible!==false;
+   const check=el('input'); check.type='checkbox';check.checked=fixedCards.has(id)||p.visible!==false;check.disabled=fixedCards.has(id);
    const label=el('label');label.append(check,document.createTextNode(n.dataset.d2Name));
+   if(check.disabled){label.append(el('small','d2-fixed-card','固定顯示'));check.title='此版塊固定顯示'}
    check.onchange=()=>{prefs.cards[id]={...prefs.cards[id],visible:check.checked};persist()};
-   const up=button('上移',()=>move(id,-1)),down=button('下移',()=>move(id,1));
-   up.disabled=index===0;down.disabled=index===prefs.order.length-1;
-   up.setAttribute('aria-label','上移'+n.dataset.d2Name);down.setAttribute('aria-label','下移'+n.dataset.d2Name);
-   row.append(label,up,down);list.append(row);
+   row.append(label);
+   if(order.length>1){
+    const up=button('上移',()=>move(id,-1)),down=button('下移',()=>move(id,1));
+    up.disabled=index===0;down.disabled=index===order.length-1;
+    up.dataset.layoutAction='up';down.dataset.layoutAction='down';
+    up.setAttribute('aria-label','上移'+n.dataset.d2Name);down.setAttribute('aria-label','下移'+n.dataset.d2Name);
+    row.append(up,down);
+   }
+   list.append(row);
+  }
+  if(focusedId && focusedAction){
+   const row=list.querySelector('[data-layout-id="'+focusedId+'"]');
+   (row?.querySelector('[data-layout-action="'+focusedAction+'"]:not(:disabled)') || row?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
   }
  }
- document.getElementById('d2LayoutDone').onclick=()=>layout.close();document.getElementById('d2Reset').onclick=()=>{prefs={order:defaults.slice(),cards:{}};persist('已還原 Dashboard 2.0 預設佈局。');renderLayout()};document.getElementById('d2Legacy').onclick=()=>{layout.close();document.getElementById('displaySettingsDialog').showModal()};
+ document.getElementById('d2LayoutDone').onclick=()=>layout.close();
+ document.getElementById('d2Reset').onclick=()=>{
+  const ids=groups[settingsPage].filter(id=>cards.has(id));
+  setPageOrder(settingsPage,ids);
+  for(const id of ids)delete prefs.cards[id];
+  persist('已還原「'+names[settingsPage]+'」的預設佈局。');
+  renderLayout();
+ };
  const navDefs=[['school','學校工作','i-school'],['markets','金融市場','i-market'],['tools','實用工具','i-tools'],...(showPhoneFasting?[['fasting','斷食計時','i-fasting']]:[]),['settings','個人設定','i-shield']];
  const side=el('nav','d2-side-nav');side.setAttribute('aria-label','Dashboard 2.0 主要導覽');const mobile=el('nav','d2-mobile-nav');mobile.setAttribute('aria-label','手機主要導覽');
- function navigate(value){if(value==='settings'){renderLayout();layout.showModal();return}route=value;document.getElementById('d2PageTitle').textContent=names[value];document.querySelectorAll('[data-d2-route]').forEach(b=>{if(b.dataset.d2Route===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});apply();requestAnimationFrame(adjustMobileTimetable);window.scrollTo({top:0,left:0,behavior:'instant'})}
- for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r!=='settings'){const m=b.cloneNode(true);m.onclick=()=>navigate(r);mobile.append(m)}}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
+ function navigate(value){if(value==='settings'){settingsPage=route;layout.querySelector('#d2LayoutStatus').textContent='';renderLayout();layout.showModal();return}route=value;document.getElementById('d2PageTitle').textContent=names[value];document.querySelectorAll('[data-d2-route]').forEach(b=>{if(b.dataset.d2Route===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});apply();requestAnimationFrame(adjustMobileTimetable);window.scrollTo({top:0,left:0,behavior:'instant'})}
+ for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r==='settings'){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',layout.id)}const m=b.cloneNode(true);m.onclick=()=>navigate(r);mobile.append(m)}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
  const statusTargets=[document.getElementById('exchange'),document.getElementById('markets')];for(const n of statusTargets){const status=el('div','d2-status');status.dataset.d2Status=n.id;n.append(status)}
  function setStatus(id,updating,error,success,source,quote,ttl){const node=document.querySelector('[data-d2-status="'+id+'"]');if(!node)return;const t=Date.parse(success||''),has=Number.isFinite(t),stale=has&&Date.now()-t>ttl;const key=updating?'loading':error?'error':stale?'stale':has?'fresh':'empty';const label={loading:'正在更新',error:'更新失敗',stale:'資料過期',fresh:'已更新',empty:'尚未取得資料'}[key];const text='<b>'+label+'</b> · '+escapeHtml(source)+(has?'<br>最後成功取得：'+escapeHtml(formatDateTime(t)):'')+(quote?'<br>資料時間：'+escapeHtml(quote):'');if(node.innerHTML!==text)node.innerHTML=text;node.dataset.state=key}
  function updateStatuses(){if(!main.isConnected)return;const fxCache=readLocalJson(APP_STORAGE.fxCache);setStatus('exchange',state.fxUpdating,state.fxStatus==='error',fxCache?.updatedAt,state.fx?.source||'公開參考匯率',state.fx?.date,86400000);const stockCards=[...document.querySelectorAll('#marketSelected .dash-stock-card')],busy=stockCards.some(c=>c.dataset.d2Loading==='true'),failed=stockCards.some(c=>['error','stale'].includes(c.dataset.quoteLoaded)),times=stockCards.map(c=>Number(c.dataset.d2SuccessMs)).filter(Number.isFinite);setStatus('markets',busy,failed,times.length?new Date(Math.min(...times)).toISOString():null,'Yahoo 財經香港','各圖表分別列出實際報價時間',300000)}
