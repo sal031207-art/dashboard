@@ -85,7 +85,7 @@
     padding: 3px 6px;
     text-align: center;
   }
-  .workspace-topbar .workspace-date-label { grid-area: date; justify-self: start; justify-content: flex-start; font-size: 12px; line-height: 1.25; }
+  .workspace-topbar .workspace-date-label { grid-area: date; justify-self: stretch; font-size: 12px; line-height: 1.25; }
   .workspace-topbar #headerContext { display: none !important; }
   .workspace-topbar #liveClock { grid-area: clock; display: flex; justify-self: start; justify-content: flex-start; font-size: 11.5px; }
   .workspace-topbar .workspace-clock-text {
@@ -95,7 +95,17 @@
   }
   .workspace-topbar :is(.workspace-date,.workspace-weather) { height: 44px; box-sizing: border-box; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
-  .workspace-topbar #shortTodayDate { display: inline; font-weight: 700; }
+  /* The clock sets the shared width; distribute any extra space only inside the date row. */
+  .workspace-topbar #shortTodayDate {
+    display: flex;
+    flex: 1;
+    container-type: inline-size;
+    justify-content: space-between;
+    column-gap: .22em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .workspace-topbar #shortTodayDate > span { font-size: min(12px, 16cqi); }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
   .workspace-topbar .workspace-actions .themed-select { width: 68px; }
