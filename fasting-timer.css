@@ -65,10 +65,10 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-actions button, #fasting-timer button { min-height: 44px; }
 #fasting-timer .ft-week { align-self: start; padding: 8px 10px; border-radius: 14px; }
 #fasting-timer .ft-week h3 { margin: 0 0 6px; line-height: 1.3; }
-#fasting-timer .ft-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(min-content, 2fr); gap: 8px; margin: 0; }
-#fasting-timer .ft-stats > div { background: var(--ft-well); padding: 6px 10px; border-radius: 10px; }
+#fasting-timer .ft-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px; margin: 0; }
+#fasting-timer .ft-stats > div { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; text-align: center; background: var(--ft-well); padding: 6px 8px; border-radius: 10px; }
 #fasting-timer .ft-stats dt { font-size: .875rem; line-height: 1.3; }
-#fasting-timer .ft-stats dd { margin: 2px 0 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+#fasting-timer .ft-stats dd { margin: 2px 0 0; font-size: 1.25rem; font-size: min(2.5rem, calc(100cqi / var(--ft-fit-units, 6.8))); line-height: 1.1; font-weight: 700; white-space: nowrap; }
 #fasting-timer .ft-history { grid-column: 1 / -1; }
 #ft-records { list-style: none; margin: 0; padding: 0; }
 #ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
