@@ -34,11 +34,12 @@
 }
 .workspace-topbar .workspace-header-control:hover { background: var(--paper); }
 .workspace-topbar .workspace-header-control .icon { width: 19px; height: 19px; flex: none; }
-.workspace-topbar #liveClock { margin: 0; padding: 0; color: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.workspace-topbar #liveClock { margin: 0; padding: 0; color: inherit; font-size: inherit; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .workspace-topbar #shortTodayDate { display: none; }
 .workspace-topbar #headerContext { display: block; padding: 0; border: 0; color: var(--muted); font-size: .8rem; white-space: nowrap; }
 .workspace-topbar #topWeatherTemp { font-variant-numeric: tabular-nums; font-size: .9rem; }
 .workspace-topbar [data-weather-cached] #topWeatherTemp { text-decoration: underline dotted; text-underline-offset: 3px; }
+.workspace-topbar #d2MobileSettings { display: none !important; }
 .workspace-topbar #d2Logout { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; white-space: nowrap; }
 .workspace-topbar .workspace-actions .themed-select { width: 112px; }
 .workspace-topbar .workspace-actions .themed-select-trigger { padding-inline: 9px; font-size: .85rem; }
@@ -100,10 +101,18 @@
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
   .workspace-topbar .workspace-actions .themed-select { width: 68px; }
   .workspace-topbar .workspace-actions .themed-select-trigger { padding-inline: 5px; font-size: 11px; }
-  .workspace-topbar .workspace-actions #d2Logout { width: 40px !important; min-width: 40px !important; justify-content: center; }
+  .workspace-topbar .workspace-actions :is(#d2MobileSettings,#d2Logout) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 40px !important;
+    min-width: 40px !important;
+    padding-inline: 0 !important;
+  }
   .workspace-topbar #d2Logout > span { display: none; }
-  .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-  html[data-phone-fasting] body .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html[data-phone-fasting] body .dashboard-shell .d2-mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   #hkoWeatherDialog #d2Forecast { margin-inline: 14px; }
   #hkoWeatherDialog .d2-forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -123,9 +132,10 @@
   .dashboard-shell .d2-mobile-nav .d2-nav { min-width: 0; padding-inline: 2px; }
   .dashboard-shell .d2-mobile-nav .d2-nav > span { white-space: nowrap; font-size: clamp(9px,2.8vw,12px); }
 }
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .d2-topbar.workspace-topbar { padding-inline: 8px !important; gap: 4px !important; }
   .workspace-topbar .workspace-context { gap: 5px !important; }
-  .workspace-topbar .workspace-actions .themed-select { width: 62px; }
-  .workspace-topbar .workspace-actions #d2Logout { width: 36px !important; min-width: 36px !important; }
+  .workspace-topbar .workspace-actions { gap: 3px !important; }
+  .workspace-topbar .workspace-actions .themed-select { width: 48px; }
+  .workspace-topbar .workspace-actions :is(#d2MobileSettings,#d2Logout) { width: 33px !important; min-width: 33px !important; }
 }
