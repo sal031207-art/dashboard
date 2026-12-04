@@ -42,14 +42,14 @@
 .workspace-topbar #d2Logout { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; white-space: nowrap; }
 .workspace-topbar .workspace-actions .themed-select { width: 112px; }
 .workspace-topbar .workspace-actions .themed-select-trigger { padding-inline: 9px; font-size: .85rem; }
-#headerAgendaDialog.workspace-agenda-sheet {
+/* Both header dialogs open at the same top inset, even with short content. */
+#headerAgendaDialog.workspace-agenda-dialog,
+#hkoWeatherDialog.hko-dialog {
+  --workspace-dialog-top: max(20px, calc(env(safe-area-inset-top) + 8px));
   position: fixed;
-  inset: auto 0 0;
+  inset: var(--workspace-dialog-top) 0 auto;
   margin: 0 auto;
-  width: min(100%, 780px);
-  max-height: min(82dvh, 760px);
-  border-radius: 20px 20px 0 0;
-  padding-bottom: env(safe-area-inset-bottom);
+  max-height: calc(100dvh - var(--workspace-dialog-top) - max(20px, env(safe-area-inset-bottom)));
   overscroll-behavior: contain;
 }
 #hkoWeatherDialog #d2Forecast { margin: 16px 24px 20px; }
