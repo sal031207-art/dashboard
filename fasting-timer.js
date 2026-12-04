@@ -16,10 +16,10 @@ const hms = seconds => [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 6
   .map(n => String(n).padStart(2, "0")).join(":");
 const duration = ms => {
   const minutes = Math.floor(ms / 60000);
-  return minutes < 1 ? "少於 1 分鐘" : [
-    minutes >= 60 ? Math.floor(minutes / 60) + " 小時" : "",
-    minutes % 60 ? minutes % 60 + " 分鐘" : ""
-  ].filter(Boolean).join(" ");
+  return minutes < 1 ? "未滿1分" : [
+    minutes >= 60 ? Math.floor(minutes / 60) + "時" : "",
+    minutes % 60 ? minutes % 60 + "分" : ""
+  ].join("");
 };
 
 export function initFastingTimer(root, signal) {
