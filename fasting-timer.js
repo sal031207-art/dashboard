@@ -8,6 +8,9 @@ const empty = () => ({ plan: DEFAULT_PLAN, active: null, records: [] });
 const formatDate = new Intl.DateTimeFormat("zh-HK", {
   month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 });
+const formatRecordDate = new Intl.DateTimeFormat("zh-HK", {
+  month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
 const localDay = (d = new Date()) => [
   d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")
 ].join("-");
@@ -192,12 +195,16 @@ export function initFastingTimer(root, signal) {
       days.append(cell);
     }
     $("calendar").replaceChildren(days);
-    const selectedRecords = (selectedDate ? (byDate.get(selectedDate) || []).slice() :
-      state.records.filter(record => record.end >= recentStart(now).getTime() && record.end <= now.getTime()))
+    const anchor = selectedDate ? new Date(selectedDate + "T12:00:00") : now;
+    const fromDate = recentStart(anchor);
+    const fromTime = fromDate.getTime();
+    const untilTime = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + 1).getTime();
+    const selectedRecords = state.records.filter(record =>
+      record.end >= fromTime && record.end < untilTime && record.end <= now.getTime())
       .sort((a, b) => b.end - a.end);
-    $("date-title").textContent = selectedDate ? selectedDate + " 紀錄" : "最近七日紀錄";
-    $("recent-records").hidden = !selectedDate;
-    $("empty").textContent = selectedDate ? "呢日冇斷食紀錄。" : "最近七日冇斷食紀錄。";
+    const dateTitle = selectedDate ? localDay(fromDate) + " 至 " + selectedDate + " 紀錄" : "最近七日紀錄";
+    if ($("date-title").textContent !== dateTitle) $("date-title").textContent = dateTitle;
+    $("empty").textContent = selectedDate ? "呢七日冇斷食紀錄。" : "最近七日冇斷食紀錄。";
     $("records").replaceChildren(...selectedRecords.map(r => {
       const row = document.createElement("li");
       const text = document.createElement("div");
@@ -208,7 +215,7 @@ export function initFastingTimer(root, signal) {
       summary.append(title);
       const dates = document.createElement("div");
       dates.className = "ft-record-times";
-      const from = formatDate.format(r.start), to = formatDate.format(r.end);
+      const from = formatRecordDate.format(r.start), to = formatRecordDate.format(r.end);
       for (const value of ["開始", from, "結束", to]) {
         const item = document.createElement("small");
         item.textContent = value;
@@ -238,14 +245,9 @@ export function initFastingTimer(root, signal) {
     const d = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + offset, 1, 12);
     const month = localDay(d).slice(0, 7);
     if (month > localDay().slice(0, 7)) return;
-    showDate(d);
+    calendarMonth = d;
     renderCalendar();
   }
-  listen($("recent-records"), "click", () => {
-    showDate(new Date());
-    renderCalendar();
-    $("date-title").focus();
-  });
   listen($("prev-month"), "click", () => changeMonth(-1));
   listen($("next-month"), "click", () => changeMonth(1));
   listen($("calendar"), "click", event => {

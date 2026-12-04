@@ -6122,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=23">
+  <link rel="stylesheet" href="./fasting-timer.css?v=24">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6735,10 +6735,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
               </div>
               <div class="ft-calendar ft-cal-days" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
               <div class="ft-calendar" id="ft-calendar" role="group" aria-label="每月斷食紀錄"></div>
-              <div class="ft-records-head">
-                <h4 id="ft-date-title" tabindex="-1">最近七日紀錄</h4>
-                <button class="btn btn-secondary" id="ft-recent-records" type="button" hidden>返回最近七日</button>
-              </div>
+              <h4 id="ft-date-title" tabindex="-1" aria-live="polite">最近七日紀錄</h4>
               <p id="ft-empty">最近七日冇斷食紀錄。</p>
               <ul id="ft-records"></ul>
               <details><summary>本機資料與私隱</summary>
@@ -14718,7 +14715,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=23').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=24').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }

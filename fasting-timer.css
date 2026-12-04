@@ -125,17 +125,14 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-history-head h3 { margin: 0; }
 #fasting-timer #ft-add-record { display: grid; place-items: center; flex: 0 0 44px; width: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
 #fasting-timer #ft-add-form .ft-edit-label { display: block; min-width: 0; }
-#fasting-timer .ft-records-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-top: 8px; }
-#fasting-timer .ft-records-head h4 { margin: 0; }
-#fasting-timer .ft-records-head button { padding-inline: 8px; font-size: .8125rem; }
-#fasting-timer #ft-recent-records[hidden] { display: none; }
+#fasting-timer #ft-date-title { margin: 8px 0 0; }
 #ft-records { list-style: none; margin: 0; padding: 0; }
 #ft-records li { display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--ft-edge); padding: 9px 0; }
-#ft-records .ft-record-content { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 2fr); align-items: center; gap: 4px; overflow-wrap: anywhere; }
+#ft-records .ft-record-content { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 4px; overflow-wrap: anywhere; }
 #ft-records .ft-record-delete { flex: 0 0 44px; width: 44px; min-width: 44px; padding: 0; display: grid; place-items: center; }
 #ft-records .ft-record-delete .icon { width: 20px; height: 20px; }
 #ft-records .ft-record-content strong { white-space: nowrap; font-size: clamp(.9rem, 4.25vw, 1.1rem); }
-#ft-records .ft-record-times { display: grid; grid-template-columns: max-content max-content; justify-content: end; column-gap: 4px; row-gap: 2px; min-width: 0; font-size: clamp(.6875rem, 3.15vw, .875rem); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+#ft-records .ft-record-times { display: grid; grid-template-columns: 2em 9.75ch; justify-content: end; column-gap: 4px; row-gap: 2px; min-width: 0; font-size: clamp(.6875rem, 3.15vw, .875rem); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 #ft-records .ft-record-times small { font-size: inherit; }
 #ft-records small { display: block; }
 #fasting-timer details { margin-top: 14px; font-size: .9rem; }
