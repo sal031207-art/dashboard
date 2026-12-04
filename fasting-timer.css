@@ -59,6 +59,10 @@ html[data-d2-theme="dark"] #fasting-timer {
   content: ""; display: block; width: 800%; height: 100%;
   background: url("./fasting-yanjai-run.webp") 0 0 / 100% 100% no-repeat;
 }
+#fasting-timer .ft-progress-track[data-reached] .ft-progress-runner::before {
+  width: 100%;
+  background-image: url("./fasting-yanjai-rest.webp");
+}
 #fasting-timer .ft-progress-track[data-running] .ft-progress-runner::before {
   animation: ft-yanjai-run .8s steps(8, end) infinite;
 }
