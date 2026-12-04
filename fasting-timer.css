@@ -54,10 +54,12 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer :is(.ft-fields label, .ft-edit-label) { display: grid; min-width: 0; flex: 1 1 9em; gap: 5px; }
 #fasting-timer label[hidden], #fasting-timer button[hidden] { display: none !important; }
 #fasting-timer :is(.ft-fields input, .ft-edit-label input, select) { min-width: 0; width: 100%; font-size: 16px; }
-#fasting-timer .ft-actions, #fasting-timer .ft-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+#fasting-timer .ft-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 #fasting-timer .ft-actions button, #fasting-timer button { min-height: 44px; }
-#fasting-timer .ft-stats { gap: 8px; }
-#fasting-timer .ft-stats > div { flex: 0 0 auto; background: var(--ft-well); padding: 6px 10px; border-radius: 10px; }
+#fasting-timer .ft-week { align-self: start; padding: 8px 10px; border-radius: 14px; }
+#fasting-timer .ft-week h3 { margin: 0 0 6px; line-height: 1.3; }
+#fasting-timer .ft-stats { display: grid; grid-template-columns: repeat(2, minmax(min-content, 1fr)); gap: 8px; margin: 0; }
+#fasting-timer .ft-stats > div { background: var(--ft-well); padding: 6px 10px; border-radius: 10px; }
 #fasting-timer .ft-stats dt { font-size: .875rem; line-height: 1.3; }
 #fasting-timer .ft-stats dd { margin: 2px 0 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
 #fasting-timer .ft-history { grid-column: 1 / -1; }
