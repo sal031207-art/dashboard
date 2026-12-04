@@ -49,11 +49,34 @@ html[data-d2-theme="dark"] #fasting-timer {
   line-height: 1.12;
   letter-spacing: -.045em;
 }
-#fasting-timer .ft-progress-track { --ft-runner-size: 44px; width: min(84%, 320px); }
-#fasting-timer .ft-runway { position: relative; height: var(--ft-runner-size); margin-bottom: -2px; }
+#fasting-timer .ft-progress-track {
+  position: relative; --ft-runner-size: 44px; --ft-paw-x: calc(var(--ft-runner-size) * .76);
+  --ft-track-center: 7px; --ft-dot-size: 10px; width: min(100%, 320px);
+}
+#fasting-timer .ft-runway {
+  position: relative; height: calc(var(--ft-runner-size) + var(--ft-track-center) + 4px);
+  margin-inline: var(--ft-paw-x) calc(var(--ft-runner-size) - var(--ft-paw-x));
+}
+#fasting-timer .ft-progress-rail {
+  position: absolute; inset-inline: 0; bottom: var(--ft-track-center); transform: translateY(50%);
+  height: 5px; border-radius: 999px; background: var(--ft-edge);
+}
+#fasting-timer .ft-progress-rail::before {
+  content: ""; display: block; height: 100%; width: calc(100% * var(--ft-progress-fraction, 0));
+  border-radius: inherit; background: var(--ft-fill); transition: width .25s linear;
+}
+#fasting-timer .ft-progress-marker {
+  position: absolute; left: calc(100% * var(--ft-progress-fraction, 0)); bottom: var(--ft-track-center);
+  width: 0; height: 0; transition: left .25s linear;
+}
+#fasting-timer .ft-progress-marker::before {
+  content: ""; position: absolute; inset: 0 auto auto 0; transform: translate(-50%, -50%);
+  width: var(--ft-dot-size); aspect-ratio: 1; border-radius: 50%; background: var(--ft-fill);
+  outline: 1px solid var(--ft-bg);
+}
 #fasting-timer .ft-progress-runner {
-  position: absolute; bottom: 0; left: calc((100% - var(--ft-runner-size)) * var(--ft-progress-fraction, 0));
-  width: var(--ft-runner-size); aspect-ratio: 1; overflow: hidden; transition: left .25s linear;
+  position: absolute; bottom: 3px; left: calc(0px - var(--ft-paw-x));
+  width: var(--ft-runner-size); aspect-ratio: 1; overflow: hidden;
 }
 #fasting-timer .ft-progress-runner::before {
   content: ""; display: block; width: 800%; height: 100%;
@@ -68,10 +91,13 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 @keyframes ft-yanjai-run { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) {
-  #fasting-timer .ft-progress-runner { transition: none; }
+  #fasting-timer .ft-progress-marker, #fasting-timer .ft-progress-rail::before { transition: none; }
   #fasting-timer .ft-progress-track[data-running] .ft-progress-runner::before { animation: none; }
 }
-#ft-progress { display: block; width: 100%; accent-color: var(--ft-fill); margin: 0 0 6px; }
+#ft-progress {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
 #fasting-timer .ft-fields { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 #fasting-timer :is(.ft-fields label, .ft-edit-label) { display: grid; min-width: 0; flex: 1 1 9em; gap: 5px; }
 #fasting-timer label[hidden], #fasting-timer button[hidden] { display: none !important; }
