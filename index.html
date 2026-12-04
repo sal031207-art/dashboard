@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=2">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=3">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -8984,7 +8984,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
       if (!host) return;
       const today = getHongKongDate(0), week = schoolWeekInfo(today);
       const inTerm = today >= "2026-09-01" && today <= "2027-06-06";
-      host.textContent = inTerm ? "第" + week.number + "周 · " + week.label : "依校曆安排";
+      host.textContent = inTerm ? week.label : "依校曆安排";
     }
     function renderHeaderAgendaDialog() {
       const host=$("#headerAgendaContent");
