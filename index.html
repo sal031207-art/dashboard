@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=13">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=14">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6258,7 +6258,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 
       <div id="workspaceHeaderContext" class="workspace-context" hidden>
         <button id="todayLabel" class="workspace-header-control workspace-date" type="button" aria-haspopup="dialog" aria-controls="headerAgendaDialog" aria-describedby="liveClock headerContext">
-          <span class="workspace-date-label"><span id="todayDate">今日</span><span id="todayWeekday"></span><span id="shortTodayDate" aria-hidden="true"><span id="shortDateDigits"></span><span id="shortDateWeekday"></span></span></span>
+          <span class="workspace-date-label"><span id="todayDate">今日</span><span id="todayWeekday"></span><span id="shortTodayDate" aria-hidden="true"></span></span>
           <time id="liveClock" datetime=""><span class="workspace-clock-text"><span id="liveClockPeriod"></span> <span id="liveClockDigits"></span></span></time>
           <span id="headerContext" class="workspace-week"></span>
         </button>
@@ -8174,8 +8174,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
         if ($("#todayDate").textContent !== dateText) {
           $("#todayDate").textContent = dateText;
           $("#todayWeekday").textContent = values.weekday;
-          $("#shortDateDigits").textContent = values.day.padStart(2,"0") + "/" + values.month.padStart(2,"0");
-          $("#shortDateWeekday").textContent = "（" + values.weekday + "）";
+          $("#shortTodayDate").textContent = values.day.padStart(2,"0") + "/" + values.month.padStart(2,"0") + "（" + values.weekday + "）";
           $("#todayLabel").setAttribute("aria-label", dateText + " " + values.weekday + "，查看七天事項");
           $("#todayLabel").title = "查看七天事項";
         }
@@ -14653,29 +14652,9 @@ function initDashboard2(){
  main.before(top);
  const mobileHeader = matchMedia('(max-width: 760px)');
  const dateControl = top.querySelector('#todayLabel');
- const shortDate = top.querySelector('#shortTodayDate');
- const clockText = top.querySelector('.workspace-clock-text');
- const alignDate = () => {
-  if (!mobileHeader.matches) return;
-  // Keep the clock's natural spacing. Only the date line adjusts to its width.
-  shortDate.style.removeProperty('--workspace-date-scale');
-  const dateWidth = shortDate.getBoundingClientRect().width;
-  const clockWidth = clockText.getBoundingClientRect().width;
-  if (dateWidth > 0 && clockWidth > 0) {
-   dateControl.style.setProperty('--workspace-row-width', clockWidth + 'px');
-   shortDate.style.setProperty('--workspace-date-scale', String(clockWidth / dateWidth));
-  }
- };
  const updateDateDescription = () => {
   dateControl.setAttribute('aria-describedby', mobileHeader.matches ? 'liveClock' : 'liveClock headerContext');
-  alignDate();
  };
- if (typeof ResizeObserver === 'function') {
-  const observer = new ResizeObserver(alignDate);
-  observer.observe(shortDate);
-  observer.observe(clockText);
-  signal.addEventListener('abort', () => observer.disconnect(), { once:true });
- }
  mobileHeader.addEventListener('change',updateDateDescription,{signal});
  updateDateDescription();
  document.getElementById('d2Theme').value=d2Theme;
