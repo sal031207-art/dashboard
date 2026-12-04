@@ -97,15 +97,15 @@
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
   /* The clock sets the shared width; distribute any extra space only inside the date row. */
   .workspace-topbar #shortTodayDate {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(.38em, 1fr) auto;
     flex: 1;
     container-type: inline-size;
-    justify-content: space-between;
-    column-gap: .22em;
     font-weight: 700;
     white-space: nowrap;
   }
-  .workspace-topbar #shortTodayDate > span { font-size: min(12px, 16cqi); }
+  .workspace-topbar #shortTodayDate > span { font-size: min(12px, 15.8cqi); }
+  .workspace-topbar .workspace-date-separator { display: grid; place-content: center; }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
   .workspace-topbar .workspace-actions .themed-select { width: 68px; }
