@@ -6122,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
-  <link rel="stylesheet" href="./fasting-timer.css?v=22">
+  <link rel="stylesheet" href="./fasting-timer.css?v=23">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6694,7 +6694,11 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                   <div class="ft-clock"><span id="ft-elapsed-label">斷食時間</span><span id="ft-elapsed" class="ft-clock-value" role="timer" aria-labelledby="ft-elapsed-label" aria-live="off">00:00:00</span></div>
                   <div class="ft-clock"><span id="ft-remaining-label">剩餘時間</span><span id="ft-time" class="ft-clock-value" role="timer" aria-labelledby="ft-remaining-label" aria-live="off">14:00:00</span></div>
                 </div>
-                <span id="ft-window"></span>
+                <div id="ft-window" class="ft-window" hidden>
+                  <span id="ft-window-start"></span>
+                  <span id="ft-window-goal"></span>
+                </div>
+                <span id="ft-idle-window"></span>
                 <span id="ft-phase" role="status"></span>
               </div>
               <div class="ft-fields">
@@ -14714,7 +14718,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=22').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=23').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }

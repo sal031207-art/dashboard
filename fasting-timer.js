@@ -92,10 +92,16 @@ export function initFastingTimer(root, signal) {
     track.style.setProperty("--ft-progress-fraction", String(progress));
     track.toggleAttribute("data-running", Boolean(active && !reached));
     track.toggleAttribute("data-reached", reached);
-    $("window").textContent = active
-      ? "開始 " + formatDate.format(active.start) + "　·　目標 " + formatDate.format(goal)
-      : goalHours < 24 ? goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段"
-      : "目標 " + planLabel(goalHours);
+    $("window").hidden = !active;
+    $("idle-window").hidden = !!active;
+    if (active) {
+      $("window-start").textContent = "開始 " + formatDate.format(active.start);
+      $("window-goal").textContent = "目標 " + formatDate.format(goal);
+    } else {
+      $("idle-window").textContent = goalHours < 24
+        ? goalHours + " 小時斷食 / " + (24 - goalHours) + " 小時進食時段"
+        : "目標 " + planLabel(goalHours);
+    }
   }
   function render() {
     $("plan").value = selectedPlan(state);

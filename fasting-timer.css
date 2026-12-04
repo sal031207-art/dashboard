@@ -278,13 +278,17 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 }
 #fasting-timer .ft-edit-label .ft-date-field { margin-bottom: 8px; }
 
-#fasting-timer .ft-clocks {
+#fasting-timer .ft-clocks,
+#fasting-timer .ft-window {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   width: 100%;
   gap: 6px;
 }
+#fasting-timer .ft-window { text-align: center; }
+#fasting-timer .ft-window > span { min-width: 0; text-wrap: balance; }
+#fasting-timer :is(.ft-window,#ft-idle-window)[hidden] { display: none; }
 #fasting-timer .ft-clock { display: grid; gap: 5px; justify-items: center; min-width: 0; }
 #fasting-timer .ft-clock + .ft-clock { border-inline-start: 1px solid var(--ft-edge); }
 #fasting-timer .ft-clock-value { white-space: nowrap; }
