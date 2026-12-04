@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=1">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=2">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6256,12 +6256,12 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
         </div>
       </aside>
 
-      <div id="workspaceHeaderContext" hidden>
-        <button id="todayLabel" class="workspace-header-control workspace-date" type="button" aria-haspopup="dialog" aria-controls="headerAgendaDialog">
-          <span id="todayDate">今日</span><span id="todayWeekday"></span><span id="shortTodayDate" aria-hidden="true"></span>
+      <div id="workspaceHeaderContext" class="workspace-context" hidden>
+        <button id="todayLabel" class="workspace-header-control workspace-date" type="button" aria-haspopup="dialog" aria-controls="headerAgendaDialog" aria-describedby="liveClock headerContext">
+          <span class="workspace-date-label"><span id="todayDate">今日</span><span id="todayWeekday"></span><span id="shortTodayDate" aria-hidden="true"></span></span>
           <time id="liveClock" datetime=""></time>
+          <span id="headerContext" class="workspace-week"></span>
         </button>
-        <div id="headerContext" class="workspace-week" aria-label="教學周次"></div>
         <button id="topWeather" class="workspace-header-control workspace-weather" type="button" aria-haspopup="dialog" aria-controls="hkoWeatherDialog" aria-label="查看香港詳細天氣">
           <svg class="icon" aria-hidden="true"><use id="workspaceWeatherIcon" href="#i-weather"></use></svg>
           <strong id="topWeatherTemp">—°C</strong>
@@ -14646,8 +14646,8 @@ function initDashboard2(){
  const top=el('header','d2-topbar workspace-topbar');
  top.innerHTML='<h1 id="d2PageTitle">學校工作</h1><div class="workspace-context"></div><div class="d2-actions workspace-actions"><label class="sr-only" for="d2Theme">顯示主題</label><select id="d2Theme" class="select" data-d2-theme-select><option value="light">淺色</option><option value="dark">深色</option><option value="system">跟隨系統</option></select><button id="d2Logout" class="btn btn-quiet" type="button" aria-label="登出" title="登出">'+iconUse('i-logout','icon icon-sm')+'<span>登出</span></button></div>';
  const context=document.getElementById('workspaceHeaderContext');
- top.querySelector('.workspace-context').append(...context.children);
- context.remove();
+ top.querySelector('.workspace-context').replaceWith(context);
+ context.hidden=false;
  main.before(top);
  document.getElementById('d2Theme').value=d2Theme;
  document.getElementById('d2Theme').onchange=e=>{d2Theme=e.target.value;d2Save(D2_STORAGE.theme,d2Theme);d2ApplyTheme()};
@@ -14709,7 +14709,7 @@ function initDashboard2(){
  const navDefs=[['school','學校工作','i-school'],['markets','金融市場','i-market'],['tools','實用工具','i-tools'],...(showPhoneFasting?[['fasting','斷食計時','i-fasting']]:[]),['settings','個人設定','i-shield']];
  const side=el('nav','d2-side-nav');side.setAttribute('aria-label','Dashboard 2.0 主要導覽');const mobile=el('nav','d2-mobile-nav');mobile.setAttribute('aria-label','手機主要導覽');
  function navigate(value){if(value==='settings'){renderLayout();layout.showModal();return}route=value;document.getElementById('d2PageTitle').textContent=names[value];document.querySelectorAll('[data-d2-route]').forEach(b=>{if(b.dataset.d2Route===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});apply();requestAnimationFrame(adjustMobileTimetable);window.scrollTo({top:0,left:0,behavior:'instant'})}
- for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r!=='settings'){const m=b.cloneNode(true);m.querySelector('span').textContent={school:'校務',markets:'財經',tools:'工具',fasting:'斷食計時'}[r];m.onclick=()=>navigate(r);mobile.append(m)}}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
+ for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r!=='settings'){const m=b.cloneNode(true);m.onclick=()=>navigate(r);mobile.append(m)}}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
  const statusTargets=[document.getElementById('exchange'),document.getElementById('markets')];for(const n of statusTargets){const status=el('div','d2-status');status.dataset.d2Status=n.id;n.append(status)}
  function setStatus(id,updating,error,success,source,quote,ttl){const node=document.querySelector('[data-d2-status="'+id+'"]');if(!node)return;const t=Date.parse(success||''),has=Number.isFinite(t),stale=has&&Date.now()-t>ttl;const key=updating?'loading':error?'error':stale?'stale':has?'fresh':'empty';const label={loading:'正在更新',error:'更新失敗',stale:'資料過期',fresh:'已更新',empty:'尚未取得資料'}[key];const text='<b>'+label+'</b> · '+escapeHtml(source)+(has?'<br>最後成功取得：'+escapeHtml(formatDateTime(t)):'')+(quote?'<br>資料時間：'+escapeHtml(quote):'');if(node.innerHTML!==text)node.innerHTML=text;node.dataset.state=key}
  function updateStatuses(){if(!main.isConnected)return;const fxCache=readLocalJson(APP_STORAGE.fxCache);setStatus('exchange',state.fxUpdating,state.fxStatus==='error',fxCache?.updatedAt,state.fx?.source||'公開參考匯率',state.fx?.date,86400000);const stockCards=[...document.querySelectorAll('#marketSelected .dash-stock-card')],busy=stockCards.some(c=>c.dataset.d2Loading==='true'),failed=stockCards.some(c=>['error','stale'].includes(c.dataset.quoteLoaded)),times=stockCards.map(c=>Number(c.dataset.d2SuccessMs)).filter(Number.isFinite);setStatus('markets',busy,failed,times.length?new Date(Math.min(...times)).toISOString():null,'Yahoo 財經香港','各圖表分別列出實際報價時間',300000)}
