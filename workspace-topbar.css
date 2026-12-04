@@ -34,7 +34,7 @@
 }
 .workspace-topbar .workspace-header-control:hover { background: var(--paper); }
 .workspace-topbar .workspace-header-control .icon { width: 19px; height: 19px; flex: none; }
-.workspace-topbar #liveClock { margin: 0; padding: 0; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
+.workspace-topbar #liveClock { margin: 0; padding: 0; color: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .workspace-topbar #shortTodayDate { display: none; }
 .workspace-topbar #headerContext { display: block; padding: 0; border: 0; color: var(--muted); font-size: .8rem; white-space: nowrap; }
 .workspace-topbar #topWeatherTemp { font-variant-numeric: tabular-nums; font-size: .9rem; }
@@ -76,23 +76,22 @@
   .workspace-topbar .workspace-header-control { padding: 4px 6px; font-size: 12px; }
   .workspace-topbar .workspace-date {
     display: grid;
-    grid-template-columns: max-content max-content;
-    grid-template-areas: "date week" "clock .";
+    grid-template-columns: max-content;
+    grid-template-areas: "date" "clock";
     align-content: center;
-    gap: 1px 6px;
+    gap: 1px;
     padding: 3px 6px;
     text-align: left;
   }
-  .workspace-topbar :is(.workspace-date-label,#liveClock,#headerContext) { font-size: 12px; line-height: 1.25; }
-  .workspace-topbar .workspace-date-label { grid-area: date; justify-content: center; }
-  .workspace-topbar #headerContext { grid-area: week; justify-self: start; }
-  .workspace-topbar #liveClock {
-    grid-area: clock;
-    display: flex;
-    justify-content: center;
+  .workspace-topbar .workspace-date-label { grid-area: date; justify-content: flex-start; font-size: 12px; line-height: 1.25; }
+  .workspace-topbar #headerContext { display: none !important; }
+  .workspace-topbar #liveClock { grid-area: clock; display: flex; justify-content: flex-start; }
+  .workspace-topbar .workspace-clock-text {
+    display: inline-flex;
+    flex: 0 0 auto;
     gap: .25em;
-    font-weight: 700;
-    color: inherit;
+    transform: scaleX(var(--workspace-clock-scale,1));
+    transform-origin: left center;
   }
   .workspace-topbar :is(.workspace-date,.workspace-weather) { height: 44px; box-sizing: border-box; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }

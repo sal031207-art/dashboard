@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=8">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=9">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6259,7 +6259,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
       <div id="workspaceHeaderContext" class="workspace-context" hidden>
         <button id="todayLabel" class="workspace-header-control workspace-date" type="button" aria-haspopup="dialog" aria-controls="headerAgendaDialog" aria-describedby="liveClock headerContext">
           <span class="workspace-date-label"><span id="todayDate">今日</span><span id="todayWeekday"></span><span id="shortTodayDate" aria-hidden="true"></span></span>
-          <time id="liveClock" datetime=""><span id="liveClockPeriod"></span> <span id="liveClockDigits"></span></time>
+          <time id="liveClock" datetime=""><span class="workspace-clock-text"><span id="liveClockPeriod"></span> <span id="liveClockDigits"></span></span></time>
           <span id="headerContext" class="workspace-week"></span>
         </button>
         <button id="topWeather" class="workspace-header-control workspace-weather" type="button" aria-haspopup="dialog" aria-controls="hkoWeatherDialog" aria-label="查看香港詳細天氣">
@@ -14650,6 +14650,28 @@ function initDashboard2(){
  top.querySelector('.workspace-context').replaceWith(context);
  context.hidden=false;
  main.before(top);
+ const mobileHeader = matchMedia('(max-width: 760px)');
+ const dateControl = top.querySelector('#todayLabel');
+ const shortDate = top.querySelector('#shortTodayDate');
+ const clockText = top.querySelector('.workspace-clock-text');
+ const alignClock = () => {
+  if (!mobileHeader.matches) return;
+  const dateWidth = shortDate.getBoundingClientRect().width;
+  const width = parseFloat(getComputedStyle(clockText).width);
+  if (dateWidth > 0 && width > 0) clockText.style.setProperty('--workspace-clock-scale', String(dateWidth / width));
+ };
+ const updateDateDescription = () => {
+  dateControl.setAttribute('aria-describedby', mobileHeader.matches ? 'liveClock' : 'liveClock headerContext');
+  alignClock();
+ };
+ if (typeof ResizeObserver === 'function') {
+  const observer = new ResizeObserver(alignClock);
+  observer.observe(shortDate);
+  observer.observe(clockText);
+  signal.addEventListener('abort', () => observer.disconnect(), { once:true });
+ }
+ mobileHeader.addEventListener('change',updateDateDescription,{signal});
+ updateDateDescription();
  document.getElementById('d2Theme').value=d2Theme;
  document.getElementById('d2Theme').onchange=e=>{d2Theme=e.target.value;d2Save(D2_STORAGE.theme,d2Theme);d2ApplyTheme()};
  document.getElementById('d2Logout').onclick=handleLogout;
