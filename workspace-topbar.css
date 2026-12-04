@@ -77,7 +77,7 @@
   .workspace-topbar .workspace-header-control { padding: 4px 6px; font-size: 12px; }
   .workspace-topbar .workspace-date {
     display: grid;
-    grid-template-columns: max-content;
+    grid-template-columns: var(--workspace-row-width,max-content);
     grid-template-areas: "date" "clock";
     align-content: center;
     gap: 1px;
@@ -86,17 +86,21 @@
   }
   .workspace-topbar .workspace-date-label { grid-area: date; justify-content: flex-start; font-size: 12px; line-height: 1.25; }
   .workspace-topbar #headerContext { display: none !important; }
-  .workspace-topbar #liveClock { grid-area: clock; display: flex; justify-content: flex-start; }
+  .workspace-topbar #liveClock { grid-area: clock; display: flex; justify-content: flex-start; font-size: 11.5px; }
   .workspace-topbar .workspace-clock-text {
     display: inline-flex;
     flex: 0 0 auto;
     gap: .25em;
-    transform: scaleX(var(--workspace-clock-scale,1));
-    transform-origin: left center;
   }
   .workspace-topbar :is(.workspace-date,.workspace-weather) { height: 44px; box-sizing: border-box; }
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
-  .workspace-topbar #shortTodayDate { display: inline-flex; column-gap: 4px; }
+  .workspace-topbar #shortTodayDate {
+    display: inline-flex;
+    flex: 0 0 auto;
+    column-gap: 6px;
+    transform: scaleX(var(--workspace-date-scale,1));
+    transform-origin: left center;
+  }
   .workspace-topbar #topWeatherTemp { font-size: 12px; }
   .workspace-topbar #topWeather .icon { width: 17px; height: 17px; }
   .workspace-topbar .workspace-actions .themed-select { width: 68px; }

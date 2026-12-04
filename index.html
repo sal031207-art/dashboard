@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=10">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=11">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=12">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -14655,20 +14655,23 @@ function initDashboard2(){
  const dateControl = top.querySelector('#todayLabel');
  const shortDate = top.querySelector('#shortTodayDate');
  const clockText = top.querySelector('.workspace-clock-text');
- const alignClock = () => {
+ const alignDate = () => {
   if (!mobileHeader.matches) return;
+  // Keep the clock's natural spacing. Only the date line adjusts to its width.
+  shortDate.style.removeProperty('--workspace-date-scale');
   const dateWidth = shortDate.getBoundingClientRect().width;
-  // Measure the natural width with no transform before matching the date.
-  clockText.style.removeProperty('--workspace-clock-scale');
-  const width = clockText.getBoundingClientRect().width;
-  if (dateWidth > 0 && width > 0) clockText.style.setProperty('--workspace-clock-scale', String(dateWidth / width));
+  const clockWidth = clockText.getBoundingClientRect().width;
+  if (dateWidth > 0 && clockWidth > 0) {
+   dateControl.style.setProperty('--workspace-row-width', clockWidth + 'px');
+   shortDate.style.setProperty('--workspace-date-scale', String(clockWidth / dateWidth));
+  }
  };
  const updateDateDescription = () => {
   dateControl.setAttribute('aria-describedby', mobileHeader.matches ? 'liveClock' : 'liveClock headerContext');
-  alignClock();
+  alignDate();
  };
  if (typeof ResizeObserver === 'function') {
-  const observer = new ResizeObserver(alignClock);
+  const observer = new ResizeObserver(alignDate);
   observer.observe(shortDate);
   observer.observe(clockText);
   signal.addEventListener('abort', () => observer.disconnect(), { once:true });
