@@ -6740,7 +6740,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
             <article class="ft-card ft-week" aria-labelledby="ft-week-title">
               <h3 id="ft-week-title">近七日概覽</h3>
               <dl class="ft-stats"><div><dt>已記錄</dt><dd id="ft-total">0 次</dd></div>
-                <div><dt>平均斷食時間</dt><dd id="ft-average">—</dd></div></dl>
+                <div><dt>平均斷食時間</dt><dd id="ft-average" style="white-space:nowrap">—</dd></div></dl>
             </article>
             <article class="ft-card ft-history" aria-labelledby="ft-history-title">
               <h3 id="ft-history-title" tabindex="-1">斷食紀錄</h3>
@@ -14701,7 +14701,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=6').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=7').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }
