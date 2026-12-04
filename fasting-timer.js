@@ -3,7 +3,8 @@ const HOUR = 3600000;
 const DAY = 24 * HOUR;
 const PLANS = [12, 14, 16, 18, 20, 21, 23, 48, 72, 96, 120];
 const planLabel = hours => hours < 24 ? hours + ":" + (24 - hours) : hours + " 小時";
-const empty = () => ({ plan: 14, active: null, records: [] });
+const DEFAULT_PLAN = 14;
+const empty = () => ({ plan: DEFAULT_PLAN, active: null, records: [] });
 const formatDate = new Intl.DateTimeFormat("zh-HK", {
   month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 });
@@ -30,6 +31,9 @@ export function initFastingTimer(root, signal) {
   let editing = null;
   let pendingRemoval = null;
   let pendingSession = null;
+  let draftPlan = null;
+  // Saved sessions are prepended, so the first record is the most recently finished.
+  const selectedPlan = current => current.active?.plan ?? draftPlan ?? current.records[0]?.plan ?? DEFAULT_PLAN;
   let calendarMonth;
   let selectedDate;
 
@@ -71,7 +75,7 @@ export function initFastingTimer(root, signal) {
   }
   function tick() {
     const now = Date.now(), active = state.active;
-    const goalHours = active?.plan ?? state.plan;
+    const goalHours = selectedPlan(state);
     const goal = (active?.start ?? now) + goalHours * HOUR;
     const reached = Boolean(active && now >= goal);
     const elapsed = active ? Math.max(0, Math.floor((now - active.start) / 1000)) : 0;
@@ -92,7 +96,7 @@ export function initFastingTimer(root, signal) {
       : "目標 " + planLabel(goalHours);
   }
   function render() {
-    $("plan").value = state.active?.plan ?? state.plan;
+    $("plan").value = selectedPlan(state);
     $("start").disabled = false;
     $("start").hidden = !!state.active;
     $("start-time-label").hidden = !!state.active;
@@ -249,16 +253,27 @@ export function initFastingTimer(root, signal) {
   listen($("plan"), "change", () => {
     const plan = Number($("plan").value);
     if (!PLANS.includes(plan)) return;
-    const updated = change(current => ({
+    if (!state.active && !storageError) {
+      draftPlan = plan;
+      render();
+      status("");
+      return;
+    }
+    const updated = change(current => current.active ? {
       ...current, plan,
-      active: current.active ? { ...current.active, plan } : null
-    }), "");
-    if (!updated) $("plan").value = state.active?.plan ?? state.plan;
+      active: { ...current.active, plan }
+    } : null, "");
+    if (!updated) $("plan").value = selectedPlan(state);
   });
   listen($("start"), "click", () => {
     const start = startTimestamp($("start-time").value);
     if (start === null) return;
-    if (change(current => current.active ? null : { ...current, active: { start, plan: current.plan } }, "已開始計時。")) {
+    if (change(current => {
+      if (current.active) return null;
+      const plan = selectedPlan(current);
+      return { ...current, plan, active: { start, plan } };
+    }, "已開始計時。")) {
+      draftPlan = null;
       $("start-time").value = "";
       $("end").focus();
     }
@@ -364,6 +379,7 @@ export function initFastingTimer(root, signal) {
     try {
       localStorage.removeItem(KEY);
       state = empty();
+      draftPlan = null;
       showDate(new Date());
       storageError = "";
       render();
@@ -371,7 +387,12 @@ export function initFastingTimer(root, signal) {
     } catch { status("瀏覽器未能清除紀錄。"); }
   });
   listen(window, "storage", event => {
-    if (event.key === KEY || event.key === null) { read(); render(); status(storageError); }
+    if (event.key === KEY || event.key === null) {
+      read();
+      if (state.active || !event.newValue) draftPlan = null;
+      render();
+      status(storageError);
+    }
   });
   listen(document, "visibilitychange", () => {
     if (!document.hidden && !root.hidden && !root.classList.contains("d2-route-hidden")) tick();
