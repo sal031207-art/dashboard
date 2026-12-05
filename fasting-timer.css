@@ -126,33 +126,18 @@ html[data-d2-theme="dark"] #fasting-timer {
   transform-origin: 50% 96%;
   animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
 }
-/* Round the connected end of the live beam without adding an orb. */
+/* Round the connected end only while Goku is firing. Once the timer ends,
+   the remaining energy uses the plain beam artwork without a round cap. */
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
   --ft-tail-r: calc(var(--ft-goku-height) * .178);
   clip-path: inset(0 round var(--ft-tail-r));
 }
-/* The finished beam has one continuous, round-ended silhouette. The old
-   artwork adds texture along the body, but its fork never reaches the rim. */
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam {
-  --ft-finish-radius: calc(var(--ft-goku-height) * .1868);
-  overflow: hidden;
-  border-radius: 6px var(--ft-finish-radius) var(--ft-finish-radius) 6px;
-  background:
-    radial-gradient(ellipse calc(var(--ft-finish-radius) * 1.55) 57% at calc(100% - var(--ft-finish-radius) * .7) 48%,
-      #fff 5%, #e3fbff 34%, #76ddff69 69%, #008cff00 100%),
-    linear-gradient(180deg, #0877d4, #36baff 12%, #a9efff 29%, #f8feff 45%, #fff 52%, #e6fbff 65%, #6edcff 79%, #128ce7 94%, #155ab9);
-  box-shadow: inset 0 0 2px #1689e5, 0 0 4px #129aff78;
-}
-#fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: url("./fasting-goku-complete-wave.webp") 0 0 / 100% 100% no-repeat;
-  opacity: .72;
-  -webkit-mask-image: linear-gradient(to right, #000 42%, transparent 82%);
-  mask-image: linear-gradient(to right, #000 42%, transparent 82%);
+  background-image: url("./fasting-goku-complete-wave.webp");
 }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam::after {
-  -webkit-mask: none;
-  mask: none;
+  -webkit-mask-image: url("./fasting-goku-complete-wave.webp");
+  mask-image: url("./fasting-goku-complete-wave.webp");
   animation-duration: 1.05s;
 }
 @keyframes ft-goku-charge { 50% { background-position: 100% 0; } }
@@ -166,6 +151,50 @@ html[data-d2-theme="dark"] #fasting-timer {
   #fasting-timer .ft-progress-rail { transition: none; }
   #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before { animation: none; }
   #fasting-timer .ft-progress-track .ft-energy-beam::after { display: none; animation: none; }
+}
+/* Yanjai uses the original running and resting artwork, on its own rail. */
+#fasting-timer .ft-cat-runway {
+  --ft-cat-size: 44px;
+  --ft-cat-center: calc(var(--ft-cat-size) / 2);
+  --ft-cat-rail-y: 7px;
+  display: none;
+  position: relative;
+  height: calc(var(--ft-cat-size) + var(--ft-cat-rail-y) + 4px);
+  margin-inline: var(--ft-cat-center);
+}
+#fasting-timer .ft-progress-track[data-character="yanjai"] .ft-runway { display: none; }
+#fasting-timer .ft-progress-track[data-character="yanjai"] .ft-cat-runway { display: block; }
+#fasting-timer .ft-cat-rail {
+  position: absolute; inset-inline: 0; bottom: var(--ft-cat-rail-y);
+  height: 5px; border-radius: 999px; background: var(--ft-edge);
+  transform: translateY(50%);
+}
+#fasting-timer .ft-cat-rail::before {
+  content: ""; display: block; height: 100%; width: var(--ft-progress-width);
+  border-radius: inherit; background: var(--ft-fill); transition: width .25s linear;
+}
+#fasting-timer .ft-cat-marker {
+  position: absolute; left: var(--ft-progress-width); bottom: var(--ft-cat-rail-y);
+  width: 0; height: 0; transition: left .25s linear;
+}
+#fasting-timer .ft-cat-marker::before {
+  content: ""; position: absolute; inset: 0 auto auto 0; transform: translate(-50%, -50%);
+  width: 10px; height: 10px; border-radius: 50%; background: var(--ft-fill);
+  outline: 1px solid var(--ft-bg);
+}
+#fasting-timer .ft-cat-runner {
+  position: absolute; bottom: 3px; left: calc(0px - var(--ft-cat-center));
+  width: var(--ft-cat-size); height: var(--ft-cat-size);
+  background: url("./fasting-yanjai-rest.webp") 0 0 / 100% 100% no-repeat;
+}
+#fasting-timer .ft-progress-track[data-character="yanjai"][data-motion="firing"] .ft-cat-runner {
+  background: url("./fasting-yanjai-run.webp") 0 0 / 800% 100% no-repeat;
+  animation: ft-yanjai-run .8s steps(8, end) infinite;
+}
+@keyframes ft-yanjai-run { to { background-position-x: 114.285714%; } }
+@media (prefers-reduced-motion: reduce) {
+  #fasting-timer .ft-cat-marker, #fasting-timer .ft-cat-rail::before { transition: none; }
+  #fasting-timer .ft-progress-track[data-character="yanjai"][data-motion="firing"] .ft-cat-runner { animation: none; }
 }
 #ft-progress {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;

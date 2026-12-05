@@ -6122,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=11">
-  <link rel="stylesheet" href="./fasting-timer.css?v=37">
+  <link rel="stylesheet" href="./fasting-timer.css?v=38">
   <link rel="stylesheet" href="./workspace-topbar.css?v=20">
 <script id="adaptiveAppIconController">
 (function(){
@@ -6685,10 +6685,14 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
             <article class="ft-card ft-primary" aria-labelledby="ft-timer-title">
               <h3 id="ft-timer-title">今次計時</h3>
               <div class="ft-dial">
-                <div class="ft-progress-track" id="ft-progress-track">
+                <div class="ft-progress-track" id="ft-progress-track" data-character="goku">
                   <div class="ft-runway" aria-hidden="true">
                     <span class="ft-goku"></span>
                     <span class="ft-energy-zone"><span class="ft-progress-rail"></span><span class="ft-energy-beam"></span></span>
+                  </div>
+                  <div class="ft-cat-runway" aria-hidden="true">
+                    <span class="ft-cat-rail"></span>
+                    <span class="ft-cat-marker"><span class="ft-cat-runner"></span></span>
                   </div>
                   <progress id="ft-progress" max="100" value="0" aria-label="斷食進度"></progress>
                 </div>
@@ -6704,6 +6708,9 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                 <span id="ft-phase" role="status"></span>
               </div>
               <div class="ft-fields">
+                <label>斷食動畫<select class="select" id="ft-animation" aria-label="斷食動畫">
+                  <option value="goku" selected>悟空</option><option value="yanjai">硯仔（貓）</option>
+                </select></label>
                 <label>斷食計劃<select class="select" id="ft-plan">
                   <option value="12">12:12</option><option value="14" selected>14:10</option>
                   <option value="16">16:8</option><option value="18">18:6</option>
@@ -14700,7 +14707,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=26').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=27').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }
