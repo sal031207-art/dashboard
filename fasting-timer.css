@@ -126,18 +126,33 @@ html[data-d2-theme="dark"] #fasting-timer {
   transform-origin: 50% 96%;
   animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
 }
-/* Round the connected end only while Goku is firing. Once the timer ends,
-   the remaining energy uses the plain beam artwork without a round cap. */
+/* Round the connected end of the live beam without adding an orb. */
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
   --ft-tail-r: calc(var(--ft-goku-height) * .178);
   clip-path: inset(0 round var(--ft-tail-r));
 }
+/* The finished beam has one continuous, round-ended silhouette. The old
+   artwork adds texture along the body, but its fork never reaches the rim. */
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam {
-  background-image: url("./fasting-goku-complete-wave.webp");
+  --ft-finish-radius: calc(var(--ft-goku-height) * .1868);
+  overflow: hidden;
+  border-radius: 6px var(--ft-finish-radius) var(--ft-finish-radius) 6px;
+  background:
+    radial-gradient(ellipse calc(var(--ft-finish-radius) * 1.55) 57% at calc(100% - var(--ft-finish-radius) * .7) 48%,
+      #fff 5%, #e3fbff 34%, #76ddff69 69%, #008cff00 100%),
+    linear-gradient(180deg, #0877d4, #36baff 12%, #a9efff 29%, #f8feff 45%, #fff 52%, #e6fbff 65%, #6edcff 79%, #128ce7 94%, #155ab9);
+  box-shadow: inset 0 0 2px #1689e5, 0 0 4px #129aff78;
+}
+#fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("./fasting-goku-complete-wave.webp") 0 0 / 100% 100% no-repeat;
+  opacity: .72;
+  -webkit-mask-image: linear-gradient(to right, #000 42%, transparent 82%);
+  mask-image: linear-gradient(to right, #000 42%, transparent 82%);
 }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam::after {
-  -webkit-mask-image: url("./fasting-goku-complete-wave.webp");
-  mask-image: url("./fasting-goku-complete-wave.webp");
+  -webkit-mask: none;
+  mask: none;
   animation-duration: 1.05s;
 }
 @keyframes ft-goku-charge { 50% { background-position: 100% 0; } }
