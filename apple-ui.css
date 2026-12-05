@@ -306,6 +306,12 @@ html[data-d2-theme="dark"] body :is(
   opacity:.76;
   box-shadow:none!important;
 }
+/* The selected timetable is a status label on the light pressed surface. */
+html[data-d2-theme="dark"] #setMyTimetableButton:disabled[aria-pressed="true"],
+html[data-d2-theme="dark"] #setMyTimetableButton:disabled[aria-pressed="true"] > span {
+  color:var(--control-active-text)!important;
+  -webkit-text-fill-color:currentColor;
+}
 html[data-d2-theme="dark"] body :is(
   button,.btn,.segment,.calendar-control,.y-range
 ):focus-visible {
