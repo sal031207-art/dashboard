@@ -1,4 +1,5 @@
 const KEY = "dashboard:fasting-timer:v1";
+const ANIMATION_KEY = "dashboard:fasting-animation:v1";
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
 const PLANS = [12, 14, 16, 18, 20, 21, 23, 48, 72, 96, 120];
@@ -62,6 +63,21 @@ export function initFastingTimer(root, signal) {
     }
   }
   function status(message) { $("feedback").textContent = message; }
+  function showAnimation(value) {
+    const mode = value === "yanjai" ? "yanjai" : "goku";
+    $("animation").value = mode;
+    $("progress-track").dataset.character = mode;
+  }
+  function readAnimation() {
+    try { showAnimation(localStorage.getItem(ANIMATION_KEY)); }
+    catch { showAnimation("goku"); }
+  }
+  listen($("animation"), "change", event => {
+    const mode = event.target.value === "yanjai" ? "yanjai" : "goku";
+    showAnimation(mode);
+    try { localStorage.setItem(ANIMATION_KEY, mode); }
+    catch { status("已切換動畫，但瀏覽器未能記住選擇。"); }
+  });
   function change(update, message) {
     read();
     if (storageError) { status(storageError); return false; }
@@ -448,6 +464,7 @@ export function initFastingTimer(root, signal) {
     } catch { status("瀏覽器未能清除紀錄。"); }
   });
   listen(window, "storage", event => {
+    if (event.key === ANIMATION_KEY || event.key === null) readAnimation();
     if (event.key === KEY || event.key === null) {
       read();
       if (state.active || !event.newValue) draftPlan = null;
@@ -464,6 +481,7 @@ export function initFastingTimer(root, signal) {
   const timer = setInterval(refreshVisible, 1000);
   signal.addEventListener("abort", () => clearInterval(timer), { once: true });
   read();
+  readAnimation();
   render();
   status(storageError);
 }
