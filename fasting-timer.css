@@ -82,7 +82,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   content: ""; position: absolute; inset: 0 auto 0 0;
   width: calc(var(--ft-goku-height) * .5934);
   pointer-events: none;
-  background: url("./fasting-goku-updraft.webp") 0 0 / 100% 600% no-repeat;
+  background: url("./fasting-goku-updraft-grounded.webp") 0 0 / 100% 600% no-repeat;
   animation: ft-goku-updraft .68s steps(6, end) infinite;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-zone { z-index: 2; }
@@ -128,7 +128,7 @@ html[data-d2-theme="dark"] #fasting-timer {
    the remaining energy uses the plain beam artwork without a round cap. */
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
   --ft-tail-r: calc(var(--ft-goku-height) * .178);
-  clip-path: inset(0 round var(--ft-tail-r) 0 0 var(--ft-tail-r));
+  clip-path: inset(0 round var(--ft-tail-r));
 }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam {
   background-image: url("./fasting-goku-complete-wave.webp");
