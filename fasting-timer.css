@@ -85,18 +85,17 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: url("./fasting-goku-updraft.webp") 0 0 / 100% 600% no-repeat;
   animation: ft-goku-updraft .68s steps(6, end) infinite;
 }
-/* Visible at zero progress; anchored to the same point as the adjustable beam. */
-#fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::after {
-  content: ""; position: absolute; z-index: 3; pointer-events: none;
-  top: var(--ft-palm-y); left: var(--ft-palm-x);
-  width: calc(var(--ft-goku-height) * .172); aspect-ratio: 1;
-  border-radius: 50%; transform: translate(-53%, -50%);
-  background: radial-gradient(circle, #fff 0 24%, #e2fbff 38%, #68dfff 52%, #13a9f4cc 61%, #2bc8ff00 73%);
-  box-shadow: 0 0 5px #2bc8ff83;
-  animation: ft-goku-palm-light .58s ease-in-out infinite alternate;
-}
-@keyframes ft-goku-palm-light {
-  to { box-shadow: 0 0 8px #28bfffad; filter: brightness(1.13); }
+#fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-zone { z-index: 2; }
+/* One continuous sprite starts just inside the hands. Its extra width
+   extends back into the palms, never forward into unfilled progress. */
+#fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
+  --ft-beam-root: calc(var(--ft-goku-height) * .115);
+  inset-block: 50% auto;
+  left: calc(0px - var(--ft-beam-root));
+  width: calc(var(--ft-progress-width) + var(--ft-beam-root));
+  height: min(100%, calc(var(--ft-goku-height) * (.15 + 2.5 * var(--ft-progress-fraction, 0))));
+  transform: translateY(-50%);
+  transition: width .25s linear, height .25s linear;
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-goku {
   background: url("./fasting-goku-stance.webp") 0 0 / 100% 100% no-repeat;
@@ -134,8 +133,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   #fasting-timer .ft-progress-track .ft-goku,
   #fasting-timer .ft-progress-track .ft-energy-beam { animation: none !important; transition: none; }
   #fasting-timer .ft-progress-rail { transition: none; }
-  #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before,
-  #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::after { animation: none; }
+  #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before { animation: none; }
   #fasting-timer .ft-progress-track .ft-energy-beam::after { display: none; animation: none; }
 }
 #ft-progress {
