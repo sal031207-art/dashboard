@@ -51,6 +51,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 #fasting-timer .ft-progress-track {
   position: relative; width: min(100%, 320px); --ft-goku-height: clamp(68px, 21vw, 84px);
+  --ft-progress-width: calc(100% * var(--ft-progress-fraction, 0));
 }
 #fasting-timer .ft-runway { position: relative; height: var(--ft-goku-height); }
 #fasting-timer .ft-goku {
@@ -65,12 +66,13 @@ html[data-d2-theme="dark"] #fasting-timer {
   transform: translateY(-50%);
 }
 #fasting-timer .ft-progress-rail {
-  position: absolute; inset: 50% 0 auto; transform: translateY(-50%);
+  position: absolute; inset: 50% 0 auto; inset-inline-start: var(--ft-progress-width); transform: translateY(-50%);
   height: 4px; border-radius: 999px; background: var(--ft-edge);
+  transition: inset-inline-start .25s linear;
 }
 #fasting-timer .ft-energy-beam {
   display: block; position: absolute; inset: 0 auto 0 0; z-index: 2;
-  width: calc(100% * var(--ft-progress-fraction, 0));
+  width: var(--ft-progress-width);
   transition: width .25s linear;
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-goku {
@@ -79,7 +81,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   animation: ft-goku-brace .52s ease-in-out infinite alternate;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam {
-  background: url("./fasting-goku-beam-loop.webp") 0 0 / 100% 200% no-repeat;
+  background: url("./fasting-goku-beam-end.webp") 0 0 / 100% 200% no-repeat;
   transform-origin: left center;
   animation: ft-goku-wave .28s step-end infinite, ft-goku-energy .64s ease-in-out infinite alternate;
 }
@@ -100,6 +102,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 @media (prefers-reduced-motion: reduce) {
   #fasting-timer .ft-progress-track .ft-goku,
   #fasting-timer .ft-progress-track .ft-energy-beam { animation: none !important; transition: none; }
+  #fasting-timer .ft-progress-rail { transition: none; }
 }
 #ft-progress {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
