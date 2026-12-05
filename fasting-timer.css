@@ -50,47 +50,52 @@ html[data-d2-theme="dark"] #fasting-timer {
   letter-spacing: -.045em;
 }
 #fasting-timer .ft-progress-track {
-  position: relative; --ft-runner-size: 44px; --ft-runner-center: calc(var(--ft-runner-size) / 2);
-  --ft-track-center: 7px; --ft-dot-size: 10px; width: min(100%, 320px);
+  position: relative; width: min(100%, 320px); --ft-goku-height: clamp(68px, 21vw, 84px);
 }
-#fasting-timer .ft-runway {
-  position: relative; height: calc(var(--ft-runner-size) + var(--ft-track-center) + 4px);
-  margin-inline: var(--ft-runner-center);
+#fasting-timer .ft-runway { position: relative; height: var(--ft-goku-height); }
+#fasting-timer .ft-goku {
+  position: absolute; inset: 0 auto 0 0; z-index: 1;
+  width: calc(var(--ft-goku-height) * .5934); height: 100%;
+  background: url("./fasting-goku-charge.webp") 0 0 / 200% 100% no-repeat;
+  animation: ft-goku-charge 1.15s step-end infinite;
+}
+#fasting-timer .ft-energy-zone {
+  position: absolute; inset: 54.5% 0 auto calc(var(--ft-goku-height) * .541);
+  height: calc(var(--ft-goku-height) * .3736);
+  transform: translateY(-50%);
 }
 #fasting-timer .ft-progress-rail {
-  position: absolute; inset-inline: 0; bottom: var(--ft-track-center); transform: translateY(50%);
-  height: 5px; border-radius: 999px; background: var(--ft-edge);
+  position: absolute; inset: 50% 0 auto; transform: translateY(-50%);
+  height: 4px; border-radius: 999px; background: var(--ft-edge);
 }
-#fasting-timer .ft-progress-rail::before {
-  content: ""; display: block; height: 100%; width: calc(100% * var(--ft-progress-fraction, 0));
-  border-radius: inherit; background: var(--ft-fill); transition: width .25s linear;
+#fasting-timer .ft-energy-beam {
+  display: block; position: absolute; inset: 0 auto 0 0; z-index: 2;
+  width: calc(100% * var(--ft-progress-fraction, 0));
+  transition: width .25s linear;
 }
-#fasting-timer .ft-progress-marker {
-  position: absolute; left: calc(100% * var(--ft-progress-fraction, 0)); bottom: var(--ft-track-center);
-  width: 0; height: 0; transition: left .25s linear;
+#fasting-timer .ft-progress-track[data-motion="firing"] .ft-goku {
+  background: url("./fasting-goku-fire.webp") 0 0 / 100% 100% no-repeat;
+  animation: none;
 }
-#fasting-timer .ft-progress-marker::before {
-  content: ""; position: absolute; inset: 0 auto auto 0; transform: translate(-50%, -50%);
-  width: var(--ft-dot-size); aspect-ratio: 1; border-radius: 50%; background: var(--ft-fill);
-  outline: 1px solid var(--ft-bg);
+#fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
+  background: url("./fasting-goku-beam.webp") 0 0 / 100% 100% no-repeat;
+  animation: ft-goku-energy 1.15s ease-in-out infinite alternate;
 }
-#fasting-timer .ft-progress-runner {
-  position: absolute; bottom: 3px; left: calc(0px - var(--ft-runner-center));
-  width: var(--ft-runner-size); aspect-ratio: 1; overflow: hidden;
+#fasting-timer .ft-progress-track[data-motion="tired"] .ft-goku {
+  background: url("./fasting-goku-tired.webp") 0 0 / 300% 100% no-repeat;
+  animation: ft-goku-tired 1.8s step-end forwards;
 }
-#fasting-timer .ft-progress-runner::before {
-  content: ""; display: block; width: 100%; height: 100%;
-  background: url("./fasting-yanjai-rest.webp") 0 0 / 100% 100% no-repeat;
+#fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam {
+  inset-block: calc(50% - 2px) auto; height: 4px; border-radius: 999px;
+  background: var(--ft-fill);
 }
-#fasting-timer .ft-progress-track[data-running] .ft-progress-runner::before {
-  width: 800%;
-  background-image: url("./fasting-yanjai-run.webp");
-  animation: ft-yanjai-run .8s steps(8, end) infinite;
-}
-@keyframes ft-yanjai-run { to { transform: translateX(-100%); } }
+@keyframes ft-goku-charge { 50% { background-position: 100% 0; } }
+@keyframes ft-goku-energy { to { filter: brightness(1.13); } }
+@keyframes ft-goku-tired { 25%, 75%, 100% { background-position: 50% 0; } 50% { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  #fasting-timer .ft-progress-marker, #fasting-timer .ft-progress-rail::before { transition: none; }
-  #fasting-timer .ft-progress-track[data-running] .ft-progress-runner::before { animation: none; }
+  #fasting-timer .ft-progress-track .ft-goku,
+  #fasting-timer .ft-progress-track .ft-energy-beam { animation: none; transition: none; }
+  #fasting-timer .ft-progress-track[data-motion="tired"] .ft-goku { background-position: 50% 0; }
 }
 #ft-progress {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
