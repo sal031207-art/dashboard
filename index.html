@@ -6123,7 +6123,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=11">
   <link rel="stylesheet" href="./fasting-timer.css?v=24">
-  <link rel="stylesheet" href="./workspace-topbar.css?v=19">
+  <link rel="stylesheet" href="./workspace-topbar.css?v=20">
 <script id="adaptiveAppIconController">
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -6161,6 +6161,18 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.5-1L20 12M4 12l2.4 5a7 7 0 0 0 11.5-1"/></symbol>
+    <symbol id="i-settings-app" viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id="settings-tile-tone" x2="0" y2="1"><stop stop-color="#dedee2"/><stop offset="1" stop-color="#8b8c94"/></linearGradient>
+        <linearGradient id="settings-gear-tone" x2="0" y2="1"><stop stop-color="#f6f6f8"/><stop offset="1" stop-color="#a7a8af"/></linearGradient>
+      </defs>
+      <rect x="1" y="1" width="22" height="22" rx="5.3" fill="url(#settings-tile-tone)" stroke="#777982" stroke-width=".7"/>
+      <circle cx="12" cy="12" r="9.35" fill="#53545d" stroke="#f2f2f4" stroke-width=".65"/>
+      <polygon points="18.52,10.25 18.67,10.98 20.40,11.12 20.40,12.88 18.67,13.02 18.52,13.75 18.29,14.45 19.72,15.44 18.84,16.97 17.27,16.22 16.77,16.77 16.22,17.27 16.97,18.84 15.44,19.72 14.45,18.29 13.75,18.52 13.02,18.67 12.88,20.40 11.12,20.40 10.98,18.67 10.25,18.52 9.55,18.29 8.56,19.72 7.03,18.84 7.78,17.27 7.23,16.77 6.73,16.22 5.16,16.97 4.28,15.44 5.71,14.45 5.48,13.75 5.33,13.02 3.60,12.88 3.60,11.12 5.33,10.98 5.48,10.25 5.71,9.55 4.28,8.56 5.16,7.03 6.73,7.78 7.23,7.23 7.78,6.73 7.03,5.16 8.56,4.28 9.55,5.71 10.25,5.48 10.98,5.33 11.12,3.60 12.88,3.60 13.02,5.33 13.75,5.48 14.45,5.71 15.44,4.28 16.97,5.16 16.22,6.73 16.77,7.23 17.27,7.78 18.84,7.03 19.72,8.56 18.29,9.55" fill="url(#settings-gear-tone)" stroke="none"/>
+      <circle cx="12" cy="12" r="5.45" fill="#53545d" stroke="none"/>
+      <circle cx="12" cy="12" r="4.35" fill="none" stroke="#d1d2d8" stroke-width="1"/>
+      <circle cx="12" cy="12" r="2.9" fill="url(#settings-gear-tone)" stroke="none"/>
+    </symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h10"/></symbol>
@@ -14665,7 +14677,7 @@ function initDashboard2(){
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
  const button=(text,fn,cls='btn btn-secondary')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
  const top=el('header','d2-topbar workspace-topbar');
- top.innerHTML='<h1 id="d2PageTitle">學校工作</h1><div class="workspace-context"></div><div class="d2-actions workspace-actions"><label class="sr-only" for="d2Theme">顯示主題</label><select id="d2Theme" class="select" data-d2-theme-select><option value="light">淺色</option><option value="dark">深色</option><option value="system">跟隨系統</option></select><button id="d2MobileSettings" class="btn btn-quiet" type="button" aria-label="個人設定" title="個人設定" aria-haspopup="dialog" aria-controls="d2LayoutDialog">'+iconUse('i-shield','icon icon-sm')+'</button><button id="d2Logout" class="btn btn-quiet" type="button" aria-label="登出" title="登出">'+iconUse('i-logout','icon icon-sm')+'<span>登出</span></button></div>';
+ top.innerHTML='<h1 id="d2PageTitle">學校工作</h1><div class="workspace-context"></div><div class="d2-actions workspace-actions"><label class="sr-only" for="d2Theme">顯示主題</label><select id="d2Theme" class="select" data-d2-theme-select><option value="light">淺色</option><option value="dark">深色</option><option value="system">跟隨系統</option></select><button id="d2MobileSettings" class="btn btn-quiet" type="button" aria-label="個人設定" title="個人設定" aria-haspopup="dialog" aria-controls="d2LayoutDialog">'+iconUse('i-settings-app','icon')+'</button><button id="d2Logout" class="btn btn-quiet" type="button" aria-label="登出" title="登出">'+iconUse('i-logout','icon icon-sm')+'<span>登出</span></button></div>';
  const context=document.getElementById('workspaceHeaderContext');
  top.querySelector('.workspace-context').replaceWith(context);
  context.hidden=false;
@@ -14790,7 +14802,7 @@ function initDashboard2(){
   persist('已還原「'+names[settingsPage]+'」的預設佈局。');
   renderLayout();
  };
- const navDefs=[['school','學校工作','i-school'],['markets','金融市場','i-market'],['tools','實用工具','i-tools'],...(showPhoneFasting?[['fasting','斷食計時','i-fasting']]:[]),['settings','個人設定','i-shield']];
+ const navDefs=[['school','學校工作','i-school'],['markets','金融市場','i-market'],['tools','實用工具','i-tools'],...(showPhoneFasting?[['fasting','斷食計時','i-fasting']]:[]),['settings','個人設定','i-settings-app']];
  const side=el('nav','d2-side-nav');side.setAttribute('aria-label','Dashboard 2.0 主要導覽');const mobile=el('nav','d2-mobile-nav');mobile.setAttribute('aria-label','手機主要導覽');
  function navigate(value){if(value==='settings'){settingsPage=route;layout.querySelector('#d2LayoutStatus').textContent='';renderLayout();layout.showModal();return}route=value;document.getElementById('d2PageTitle').textContent=names[value];document.querySelectorAll('[data-d2-route]').forEach(b=>{if(b.dataset.d2Route===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});apply();requestAnimationFrame(adjustMobileTimetable);window.scrollTo({top:0,left:0,behavior:'instant'})}
  for(const[r,name,icon]of navDefs){const b=button(name,()=>navigate(r),'d2-nav');b.innerHTML=iconUse(icon)+'<span>'+name+'</span>';b.dataset.d2Route=r;side.append(b);if(r==='settings'){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',layout.id)}else{const m=b.cloneNode(true);m.onclick=()=>navigate(r);mobile.append(m)}}document.querySelector('.sidebar .brand-row').after(side);document.querySelector('.sidebar .brand-name').textContent='教師工作台';main.after(mobile);document.querySelector('.sidebar .brand-row').addEventListener('click',e=>{e.preventDefault();navigate('school')},{signal});
