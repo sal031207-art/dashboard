@@ -83,10 +83,6 @@ html[data-d2-theme="dark"] #fasting-timer {
   width: calc(var(--ft-goku-height) * .5934);
   pointer-events: none;
   background: url("./fasting-goku-updraft.webp") 0 0 / 100% 600% no-repeat;
-  /* Leave a clear hand-sized area so the blue wave never picks up gold behind it. */
-  --ft-gold-cutout: radial-gradient(ellipse 26% 10% at 91% var(--ft-palm-y), transparent 62%, #000 100%);
-  -webkit-mask-image: var(--ft-gold-cutout);
-  mask-image: var(--ft-gold-cutout);
   animation: ft-goku-updraft .68s steps(6, end) infinite;
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-zone { z-index: 2; }
@@ -120,10 +116,26 @@ html[data-d2-theme="dark"] #fasting-timer {
   background-repeat: repeat-x;
   animation: ft-goku-waveflow .58s linear infinite;
 }
+/* Clear all aura layers immediately on completion and keep only the blue beam. */
+#fasting-timer .ft-progress-track[data-motion="tired"] .ft-runway::before,
+#fasting-timer .ft-progress-track[data-motion="tired"] .ft-runway::after { content: none; animation: none; }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-goku {
-  background: url("./fasting-goku-tired.webp") 50% 0 / 300% 100% no-repeat;
+  background: url("./fasting-goku-tired-clean.webp") 50% 0 / 300% 100% no-repeat;
   transform-origin: 50% 96%;
   animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam {
+  --ft-tail-r: calc(var(--ft-goku-height) * .178);
+  background-image: url("./fasting-goku-waveflow.webp"),
+    radial-gradient(ellipse closest-side, #f7fdff 26%, #c5f4ff 63%, #21aef0 89%, transparent 100%);
+  background-size: 100% 100%, calc(2 * var(--ft-tail-r)) 100%;
+  background-repeat: no-repeat;
+  clip-path: inset(0 round var(--ft-tail-r) 0 0 var(--ft-tail-r));
+  animation: ft-goku-tail-settle .5s ease-out both;
+}
+@keyframes ft-goku-tail-settle {
+  from { clip-path: inset(0 round 0); }
+  to { clip-path: inset(0 round var(--ft-tail-r) 0 0 var(--ft-tail-r)); }
 }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam::after {
   animation-duration: 1.05s;
