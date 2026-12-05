@@ -52,6 +52,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-progress-track {
   position: relative; width: min(100%, 320px); --ft-goku-height: clamp(68px, 21vw, 84px);
   --ft-progress-width: calc(100% * var(--ft-progress-fraction, 0));
+  --ft-palm-x: calc(var(--ft-goku-height) * .541);
+  --ft-palm-y: 54.5%;
 }
 #fasting-timer .ft-runway { position: relative; height: var(--ft-goku-height); }
 #fasting-timer .ft-goku {
@@ -61,7 +63,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   animation: ft-goku-charge 1.15s step-end infinite;
 }
 #fasting-timer .ft-energy-zone {
-  position: absolute; inset: 54.5% 0 auto calc(var(--ft-goku-height) * .541);
+  position: absolute; inset: var(--ft-palm-y) 0 auto var(--ft-palm-x);
   height: calc(var(--ft-goku-height) * .3736);
   transform: translateY(-50%);
 }
@@ -82,6 +84,19 @@ html[data-d2-theme="dark"] #fasting-timer {
   pointer-events: none;
   background: url("./fasting-goku-updraft.webp") 0 0 / 100% 600% no-repeat;
   animation: ft-goku-updraft .68s steps(6, end) infinite;
+}
+/* Visible at zero progress; anchored to the same point as the adjustable beam. */
+#fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::after {
+  content: ""; position: absolute; z-index: 3; pointer-events: none;
+  top: var(--ft-palm-y); left: var(--ft-palm-x);
+  width: calc(var(--ft-goku-height) * .172); aspect-ratio: 1;
+  border-radius: 50%; transform: translate(-53%, -50%);
+  background: radial-gradient(circle, #fff 0 24%, #e2fbff 38%, #68dfff 52%, #13a9f4cc 61%, #2bc8ff00 73%);
+  box-shadow: 0 0 5px #2bc8ff83;
+  animation: ft-goku-palm-light .58s ease-in-out infinite alternate;
+}
+@keyframes ft-goku-palm-light {
+  to { box-shadow: 0 0 8px #28bfffad; filter: brightness(1.13); }
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-goku {
   background: url("./fasting-goku-stance.webp") 0 0 / 100% 100% no-repeat;
@@ -119,7 +134,8 @@ html[data-d2-theme="dark"] #fasting-timer {
   #fasting-timer .ft-progress-track .ft-goku,
   #fasting-timer .ft-progress-track .ft-energy-beam { animation: none !important; transition: none; }
   #fasting-timer .ft-progress-rail { transition: none; }
-  #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before { animation: none; }
+  #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before,
+  #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::after { animation: none; }
   #fasting-timer .ft-progress-track .ft-energy-beam::after { display: none; animation: none; }
 }
 #ft-progress {
