@@ -83,6 +83,10 @@ html[data-d2-theme="dark"] #fasting-timer {
   width: calc(var(--ft-goku-height) * .5934);
   pointer-events: none;
   background: url("./fasting-goku-updraft.webp") 0 0 / 100% 600% no-repeat;
+  /* Leave a clear hand-sized area so the blue wave never picks up gold behind it. */
+  --ft-gold-cutout: radial-gradient(ellipse 26% 10% at 91% var(--ft-palm-y), transparent 62%, #000 100%);
+  -webkit-mask-image: var(--ft-gold-cutout);
+  mask-image: var(--ft-gold-cutout);
   animation: ft-goku-updraft .68s steps(6, end) infinite;
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-zone { z-index: 2; }
