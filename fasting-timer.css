@@ -120,6 +120,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-runway::before,
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-runway::after { content: none; animation: none; }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-goku {
+  /* Keep the panting sprite (including its gold hair) clear of the beam. */
+  inset-inline-start: calc(var(--ft-palm-x) - var(--ft-goku-height) * .5934 - 2px);
   background: url("./fasting-goku-tired-clean.webp") 50% 0 / 300% 100% no-repeat;
   transform-origin: 50% 96%;
   animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
