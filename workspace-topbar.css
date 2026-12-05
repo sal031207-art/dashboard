@@ -59,6 +59,18 @@
 @media (max-width: 1279px) {
   .workspace-topbar #d2PageTitle { display: none; }
 }
+@media (min-width: 761px) {
+  .workspace-topbar .workspace-date {
+    font-weight: 700;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .workspace-topbar .workspace-date :is(.workspace-date-label,#liveClock,#headerContext) {
+    font: inherit;
+    font-variant-numeric: inherit;
+    color: inherit;
+  }
+}
 @media (min-width: 761px) and (max-width: 980px) {
   .workspace-topbar :is(#todayDate,#todayWeekday) { display: none; }
   .workspace-topbar #shortTodayDate { display: inline; }
