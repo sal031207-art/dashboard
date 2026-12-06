@@ -415,7 +415,16 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 
 /* The Destiny model rides the same progress point while its flight pose
    and powered Wings of Light appear only during active countdown. */
+#fasting-timer .ft-progress-track[data-character="destiny"][data-motion="firing"] {
+  /* Transparent sprite padding can hang past the rail, but never widen the page. */
+  overflow: clip;
+  overflow-clip-margin: max(30px, calc((100vw - 320px) / 2));
+}
+
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runway {
+  --ft-destiny-flight-scale: 1.24;
+  /* The drawing banks to the right: register the feet, not the art box, to the point. */
+  --ft-destiny-flight-baseline: calc(var(--ft-cat-size) * .22 - 4px);
   --ft-cat-size: var(--ft-wide-runner-height);
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner {
@@ -446,8 +455,8 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 #fasting-timer .ft-progress-track[data-character="destiny"][data-motion="firing"] .ft-cat-runner::after {
   opacity: 1;
   clip-path: inset(0);
-  transform-origin: 50% 56%;
-  transform: translateY(-5px);
+  transform-origin: 35% 78%;
+  transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale));
   background-image: url("./fasting-destiny-flight-layered-sword.webp");
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite,
              ft-destiny-draw .44s steps(1, end) both;
@@ -457,8 +466,8 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   to { background-image: url("./fasting-destiny-flight-layered-sword.webp"); }
 }
 @keyframes ft-destiny-flight {
-  0%, 100% { transform: translateY(-5px); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale)); }
+  50% { transform: translate(15%, calc(var(--ft-destiny-flight-baseline) - 3px)) scale(var(--ft-destiny-flight-scale)); }
 }
 /* The flight assets bank the armour into the pose. The light is balanced in
    screen space; its separate alpha mask excludes armour and the sword. */
@@ -471,7 +480,8 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   pointer-events: none;
   -webkit-mask: url("./fasting-destiny-flight-layered-mask.webp") center / 100% 100% no-repeat;
   mask: url("./fasting-destiny-flight-layered-mask.webp") center / 100% 100% no-repeat;
-  transform: translateY(-5px);
+  transform-origin: 35% 78%;
+  transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale));
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite;
 }
 #fasting-timer .ft-destiny-shimmer::before,
