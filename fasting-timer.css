@@ -102,12 +102,12 @@ html[data-d2-theme="dark"] #fasting-timer {
   animation: none;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam {
-  background: url("./fasting-goku-uniform-wave.webp") 0 0 / 100% 100% no-repeat;
+  background: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask: url("./fasting-goku-uniform-wave.webp") 0 0 / 100% 100% no-repeat;
-  mask: url("./fasting-goku-uniform-wave.webp") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
   background-image:
     radial-gradient(ellipse 47% 18% at 43% 40%, #fff9, transparent 98%),
     radial-gradient(ellipse 46% 12% at 57% 64%, #00bcff86, transparent 98%),
@@ -126,7 +126,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   transform-origin: 50% 96%;
   animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
 }
-/* The full-width plume and its connected leading edge are in the same sprite.
+/* The gently waisted plume and its connected leading edge are in the same sprite.
    The existing beam width continues to come from the timer progress. */
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-energy-beam::after {
   animation-duration: 1.05s;
