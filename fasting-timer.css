@@ -489,6 +489,16 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 #fasting-timer .ft-progress-track[data-character="destiny"][data-motion="tired"] .ft-cat-runner {
   animation: ft-destiny-land .44s ease-out both;
 }
+/* Goal-only finish. The existing landing settles into this sword-raised frame. */
+#fasting-timer .ft-progress-track[data-character="destiny"][data-motion="tired"][data-goal-reached] .ft-cat-runner::before {
+  background-image: url("./fasting-destiny-victory.webp");
+  animation: ft-destiny-victory .72s cubic-bezier(.22,.7,.31,1) both;
+}
+@keyframes ft-destiny-victory {
+  0% { transform: translateY(3px) scale(.95); filter: brightness(1); }
+  47% { transform: translateY(-4px) scale(1.025); filter: brightness(1.18); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
 @keyframes ft-yanjai-breathe { 50% { transform: translateX(-50%) scaleY(1.065); } }
 @keyframes ft-naruto-focus { 46% { transform: translateX(-50%) scaleY(1.025); } }
 @keyframes ft-naruto-rest { 46% { transform: translateX(-50%) scaleY(1.04); } }
