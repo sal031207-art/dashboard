@@ -452,7 +452,7 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   opacity: 1;
   clip-path: inset(0);
   transform-origin: 50% 56%;
-  transform: translateY(-1px) rotate(20deg);
+  transform: translateY(-5px) rotate(20deg);
   background-image: url("./fasting-destiny-flight-wide-sword.webp");
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite,
              ft-destiny-draw .44s steps(1, end) both;
@@ -462,8 +462,8 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   to { background-image: url("./fasting-destiny-flight-wide-sword.webp"); }
 }
 @keyframes ft-destiny-flight {
-  0%, 100% { transform: translateY(-1px) rotate(20deg); filter: brightness(1); }
-  50% { transform: translateY(-4px) rotate(20deg); filter: brightness(1.10); }
+  0%, 100% { transform: translateY(-5px) rotate(20deg); filter: brightness(1); }
+  50% { transform: translateY(-8px) rotate(20deg); filter: brightness(1.10); }
 }
 @media (prefers-reduced-motion: reduce) {
   #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before,
