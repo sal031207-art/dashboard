@@ -171,9 +171,9 @@ html[data-d2-theme="dark"] #fasting-timer {
   --ft-beam-root: calc(var(--ft-goku-height) * .02);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="charging"] .ft-goku {
-  background: url("./fasting-gohan-charge.webp") center / 100% 100% no-repeat;
+  background: url("./fasting-gohan-charge-ki.webp") 0 0 / 200% 100% no-repeat;
   transform-origin: 50% 97%;
-  animation: ft-gohan-brace 1.2s ease-in-out infinite;
+  animation: ft-gohan-charge-ki 1.16s step-end infinite, ft-gohan-brace 1.16s ease-in-out infinite;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-goku {
   z-index: 3;
@@ -216,7 +216,8 @@ html[data-d2-theme="dark"] #fasting-timer {
   62% { background-position: 80% center; }
   73% { background-position: 100% center; }
 }
-@keyframes ft-gohan-brace { 50% { transform: scaleY(1.022); } }
+@keyframes ft-gohan-charge-ki { 48% { background-position: 100% 0; } }
+@keyframes ft-gohan-brace { 50% { transform: scaleY(1.012); } }
 @media (prefers-reduced-motion: reduce) {
   #fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]) .ft-runway::before,
   #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::after {
