@@ -104,8 +104,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam {
   background: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
   /* A single soft leading cap, resolved against the beam's live height. */
-  border-top-right-radius: 999px 750px;
-  border-bottom-right-radius: 999px 750px;
+  border-top-right-radius: 999px 570px;
+  border-bottom-right-radius: 999px 570px;
   overflow: hidden;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam::after {
@@ -435,7 +435,7 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   background-image: url("./fasting-destiny-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-flight-zoom-launch.webp");
+  background-image: url("./fasting-destiny-flight-layered-launch.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
@@ -448,13 +448,13 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   clip-path: inset(0);
   transform-origin: 50% 56%;
   transform: translateY(-5px);
-  background-image: url("./fasting-destiny-flight-zoom-sword.webp");
+  background-image: url("./fasting-destiny-flight-layered-sword.webp");
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite,
              ft-destiny-draw .44s steps(1, end) both;
 }
 @keyframes ft-destiny-draw {
-  from { background-image: url("./fasting-destiny-flight-zoom-launch.webp"); }
-  to { background-image: url("./fasting-destiny-flight-zoom-sword.webp"); }
+  from { background-image: url("./fasting-destiny-flight-layered-launch.webp"); }
+  to { background-image: url("./fasting-destiny-flight-layered-sword.webp"); }
 }
 @keyframes ft-destiny-flight {
   0%, 100% { transform: translateY(-5px); }
@@ -469,8 +469,8 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  -webkit-mask: url("./fasting-destiny-flight-zoom-mask.webp") center / 100% 100% no-repeat;
-  mask: url("./fasting-destiny-flight-zoom-mask.webp") center / 100% 100% no-repeat;
+  -webkit-mask: url("./fasting-destiny-flight-layered-mask.webp") center / 100% 100% no-repeat;
+  mask: url("./fasting-destiny-flight-layered-mask.webp") center / 100% 100% no-repeat;
   transform: translateY(-5px);
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite;
 }
