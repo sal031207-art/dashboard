@@ -64,17 +64,17 @@ export function initFastingTimer(root, signal) {
   }
   function status(message) { $("feedback").textContent = message; }
   function showAnimation(value) {
-    const mode = value === "yanjai" ? "yanjai" : "goku";
+    const mode = value === "yanjai" || value === "naruto" ? value : "goku";
     $("animation").value = mode;
     $("progress-track").dataset.character = mode;
+    return mode;
   }
   function readAnimation() {
     try { showAnimation(localStorage.getItem(ANIMATION_KEY)); }
     catch { showAnimation("goku"); }
   }
   listen($("animation"), "change", event => {
-    const mode = event.target.value === "yanjai" ? "yanjai" : "goku";
-    showAnimation(mode);
+    const mode = showAnimation(event.target.value);
     try { localStorage.setItem(ANIMATION_KEY, mode); }
     catch { status("已切換動畫，但瀏覽器未能記住選擇。"); }
   });
