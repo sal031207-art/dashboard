@@ -271,7 +271,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 #fasting-timer .ft-progress-track[data-character="naruto"][data-motion="firing"] .ft-cat-runner {
   background: url("./fasting-naruto-q-run.webp") 0 0 / 800% 100% no-repeat;
-  animation: ft-naruto-run .68s steps(8, end) infinite;
+  animation: ft-naruto-run .96s steps(8, end) infinite;
 }
 #fasting-timer .ft-progress-track[data-character="naruto"][data-motion="tired"] .ft-cat-runner {
   background-image: url("./fasting-naruto-q-rest.webp");
@@ -519,10 +519,10 @@ body:has(#fasting-timer:not([hidden]):not(.d2-route-hidden) .ft-progress-track[d
   transition: opacity .22s ease-out, transform .32s ease-out, clip-path .34s cubic-bezier(.18,.77,.35,1);
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before {
-  background-image: url("./fasting-destiny-q-stand.webp");
+  background-image: url("./fasting-destiny-neutral-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-q-flight-launch.webp");
+  background-image: url("./fasting-destiny-neutral-flight-launch.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
@@ -535,13 +535,13 @@ body:has(#fasting-timer:not([hidden]):not(.d2-route-hidden) .ft-progress-track[d
   clip-path: inset(0);
   transform-origin: 35% 78%;
   transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale));
-  background-image: url("./fasting-destiny-q-flight-sword.webp");
+  background-image: url("./fasting-destiny-neutral-flight-sword.webp");
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite,
              ft-destiny-draw .44s steps(1, end) both;
 }
 @keyframes ft-destiny-draw {
-  from { background-image: url("./fasting-destiny-q-flight-launch.webp"); }
-  to { background-image: url("./fasting-destiny-q-flight-sword.webp"); }
+  from { background-image: url("./fasting-destiny-neutral-flight-launch.webp"); }
+  to { background-image: url("./fasting-destiny-neutral-flight-sword.webp"); }
 }
 @keyframes ft-destiny-flight {
   0%, 100% { transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale)); }
@@ -556,8 +556,8 @@ body:has(#fasting-timer:not([hidden]):not(.d2-route-hidden) .ft-progress-track[d
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  -webkit-mask: url("./fasting-destiny-q-flight-mask.webp") center / 100% 100% no-repeat;
-  mask: url("./fasting-destiny-q-flight-mask.webp") center / 100% 100% no-repeat;
+  -webkit-mask: url("./fasting-destiny-neutral-flight-mask.webp") center / 100% 100% no-repeat;
+  mask: url("./fasting-destiny-neutral-flight-mask.webp") center / 100% 100% no-repeat;
   transform-origin: 35% 78%;
   transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale));
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite;
