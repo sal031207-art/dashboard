@@ -158,7 +158,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] {
   --ft-palm-x: calc(var(--ft-goku-height) * .575);
-  --ft-palm-y: 48%;
+  --ft-palm-y: 48.4%;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-energy-beam {
   --ft-beam-root: calc(var(--ft-goku-height) * .02);
@@ -177,30 +177,26 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: url("./fasting-gohan-tired.webp") center / 100% 100% no-repeat;
   animation: ft-goku-pant .94s ease-in-out infinite;
 }
-#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before,
-#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
-  content: ""; position: absolute; pointer-events: none;
-  inset: -5% auto 0 calc(var(--ft-goku-height) * -.22);
-  width: calc(var(--ft-goku-height) * 1.03);
-}
+/* The same six-frame updraft as Goku, enlarged around Gohan with the base still at his feet. */
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
-  background: url("./fasting-gohan-aura-v2.svg") left center / 300% 100% no-repeat;
-  animation: ft-gohan-flames .53s steps(1, end) infinite;
+  inset: -13% auto 0 calc(var(--ft-goku-height) * -.14);
+  width: calc(var(--ft-goku-height) * .90);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: -9% auto 0 calc(var(--ft-goku-height) * -.16);
+  width: calc(var(--ft-goku-height) * .91);
   z-index: 4;
-  background: url("./fasting-gohan-lightning-v2.svg") left center / 400% 100% no-repeat;
-  animation: ft-gohan-sparks 1.4s steps(1, end) infinite;
-}
-@keyframes ft-gohan-flames {
-  34% { background-position: 50% center; }
-  66% { background-position: 100% center; }
+  background: url("./fasting-gohan-lightning-v3.svg") left center / 600% 100% no-repeat;
+  animation: ft-gohan-sparks 1.73s steps(1,end) infinite;
 }
 @keyframes ft-gohan-sparks {
-  14% { background-position: 33.333% center; }
-  49% { background-position: 66.667% center; }
-  63% { background-position: 100% center; }
+  11% { background-position: 20% center; }
+  30% { background-position: 40% center; }
+  44% { background-position: 60% center; }
+  62% { background-position: 80% center; }
+  73% { background-position: 100% center; }
 }
 @keyframes ft-gohan-brace { 50% { transform: scaleY(1.022); } }
 @media (prefers-reduced-motion: reduce) {
