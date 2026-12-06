@@ -64,7 +64,7 @@ export function initFastingTimer(root, signal) {
   }
   function status(message) { $("feedback").textContent = message; }
   function showAnimation(value) {
-    const mode = value === "yanjai" || value === "naruto" || value === "luffy" ? value : "goku";
+    const mode = value === "yanjai" || value === "naruto" ? value : "goku";
     $("animation").value = mode;
     $("progress-track").dataset.character = mode;
     return mode;
@@ -113,7 +113,6 @@ export function initFastingTimer(root, signal) {
     const motion = reached || (!active && finishedProgress !== null)
       ? "tired" : active ? "firing" : "charging";
     if (track.dataset.motion !== motion) track.dataset.motion = motion;
-    track.toggleAttribute("data-goal-hit", progress >= 1);
     $("window").hidden = !active;
     $("idle-window").hidden = !!active;
     if (active) {
