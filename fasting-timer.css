@@ -152,7 +152,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before { animation: none; }
   #fasting-timer .ft-progress-track .ft-energy-beam::after { display: none; animation: none; }
 }
-/* Yanjai uses the original running and resting artwork, on its own rail. */
+/* The running companions use the same progress rail and centered marker. */
 #fasting-timer .ft-cat-runway {
   --ft-cat-size: 44px;
   --ft-cat-center: calc(var(--ft-cat-size) / 2);
@@ -162,8 +162,8 @@ html[data-d2-theme="dark"] #fasting-timer {
   height: calc(var(--ft-cat-size) + var(--ft-cat-rail-y) + 4px);
   margin-inline: var(--ft-cat-center);
 }
-#fasting-timer .ft-progress-track[data-character="yanjai"] .ft-runway { display: none; }
-#fasting-timer .ft-progress-track[data-character="yanjai"] .ft-cat-runway { display: block; }
+#fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"]) .ft-runway { display: none; }
+#fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"]) .ft-cat-runway { display: block; }
 #fasting-timer .ft-cat-rail {
   position: absolute; inset-inline: 0; bottom: var(--ft-cat-rail-y);
   height: 5px; border-radius: 999px; background: var(--ft-edge);
@@ -192,9 +192,30 @@ html[data-d2-theme="dark"] #fasting-timer {
   animation: ft-yanjai-run .8s steps(8, end) infinite;
 }
 @keyframes ft-yanjai-run { to { background-position-x: 114.285714%; } }
+/* Naruto's still seal/rest and eight running poses share a fixed footline. */
+#fasting-timer .ft-progress-track[data-character="naruto"] .ft-cat-runway {
+  --ft-cat-size: clamp(62px, 18vw, 74px);
+}
+#fasting-timer .ft-progress-track[data-character="naruto"] .ft-cat-runner {
+  background: url("./fasting-naruto-seal.webp") center / contain no-repeat;
+}
+#fasting-timer .ft-progress-track[data-character="naruto"][data-motion="firing"] .ft-cat-runner {
+  background: url("./fasting-naruto-run.webp") 0 0 / 800% 100% no-repeat;
+  animation: ft-naruto-run .68s steps(8, end) infinite;
+}
+#fasting-timer .ft-progress-track[data-character="naruto"][data-motion="tired"] .ft-cat-runner {
+  background-image: url("./fasting-naruto-rest.webp");
+}
+#fasting-timer .ft-progress-track[data-character="naruto"] .ft-cat-runner {
+  width: calc(var(--ft-cat-size) * 176 / 224);
+  left: 50%;
+  transform: translateX(-50%);
+}
+@keyframes ft-naruto-run { to { background-position-x: 114.285714%; } }
+
 @media (prefers-reduced-motion: reduce) {
   #fasting-timer .ft-cat-marker, #fasting-timer .ft-cat-rail::before { transition: none; }
-  #fasting-timer .ft-progress-track[data-character="yanjai"][data-motion="firing"] .ft-cat-runner { animation: none; }
+  #fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"])[data-motion="firing"] .ft-cat-runner { animation: none; }
 }
 #ft-progress {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
