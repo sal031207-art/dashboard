@@ -177,18 +177,32 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: url("./fasting-gohan-tired.webp") center / 100% 100% no-repeat;
   animation: ft-goku-pant .94s ease-in-out infinite;
 }
-/* Only the clean upper flames from the shared atlas. Mask out the lower
-   cutout, which was painted around Goku's legs, and use neutral ground light. */
+/* Keep the clean upper flame atlas. A separate lower updraft bridges the
+   soft ground flare to the moving tongues without tracing a character. */
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway {
-  background: radial-gradient(ellipse closest-side, #ffdf5770, #efae2429 58%, transparent)
-    calc(var(--ft-goku-height) * -.04) 98% / calc(var(--ft-goku-height) * .67) 13% no-repeat;
+  background: radial-gradient(ellipse closest-side, #ffe8879c, #ffbd3829 58%, transparent)
+    calc(var(--ft-goku-height) * -.08) 100% / calc(var(--ft-goku-height) * .73) 15% no-repeat;
+}
+#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"])::before {
+  content: ""; position: absolute; pointer-events: none;
+  inset: auto auto 2% calc(var(--ft-goku-height) * -.12);
+  width: calc(var(--ft-goku-height) * .83);
+  height: calc(var(--ft-goku-height) * .46);
+  background: url("./fasting-gohan-base-wisps.svg") left center / 400% 100% no-repeat;
+  animation: ft-gohan-base-wisps .94s steps(1,end) infinite;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
-  inset: -13% auto -20% calc(var(--ft-goku-height) * -.14);
-  width: calc(var(--ft-goku-height) * .90);
-  -webkit-mask-image: linear-gradient(#000 0 63%, transparent 76%);
-  mask-image: linear-gradient(#000 0 63%, transparent 76%);
+  inset: -11% auto -19% calc(var(--ft-goku-height) * -.14);
+  width: calc(var(--ft-goku-height) * .89);
+  opacity: .93;
+  -webkit-mask-image: linear-gradient(#000 0 49%, #000d 58%, #0005 68%, transparent 76%);
+  mask-image: linear-gradient(#000 0 49%, #000d 58%, #0005 68%, transparent 76%);
+}
+@keyframes ft-gohan-base-wisps {
+  25% { background-position: 33.333% center; }
+  50% { background-position: 66.667% center; }
+  75% { background-position: 100% center; }
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
   content: ""; position: absolute; pointer-events: none;
@@ -207,6 +221,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 @keyframes ft-gohan-brace { 50% { transform: scaleY(1.022); } }
 @media (prefers-reduced-motion: reduce) {
+  #fasting-timer .ft-progress-track[data-character="gohan"]::before,
   #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::before,
   #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::after {
     animation: none !important;
