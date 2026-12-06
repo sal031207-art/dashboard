@@ -157,8 +157,8 @@ html[data-d2-theme="dark"] #fasting-timer {
   width: calc(var(--ft-goku-height) * .65);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] {
-  --ft-palm-x: calc(var(--ft-goku-height) * .575);
-  --ft-palm-y: 48.4%;
+  --ft-palm-x: calc(var(--ft-goku-height) * .577);
+  --ft-palm-y: 46.8%;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-energy-beam {
   --ft-beam-root: calc(var(--ft-goku-height) * .02);
@@ -177,11 +177,18 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: url("./fasting-gohan-tired.webp") center / 100% 100% no-repeat;
   animation: ft-goku-pant .94s ease-in-out infinite;
 }
-/* The same six-frame updraft as Goku, enlarged around Gohan with the base still at his feet. */
+/* Only the clean upper flames from the shared atlas. Mask out the lower
+   cutout, which was painted around Goku's legs, and use neutral ground light. */
+#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway {
+  background: radial-gradient(ellipse closest-side, #ffdf5770, #efae2429 58%, transparent)
+    calc(var(--ft-goku-height) * -.04) 98% / calc(var(--ft-goku-height) * .67) 13% no-repeat;
+}
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
-  inset: -13% auto 0 calc(var(--ft-goku-height) * -.14);
+  inset: -13% auto -20% calc(var(--ft-goku-height) * -.14);
   width: calc(var(--ft-goku-height) * .90);
+  -webkit-mask-image: linear-gradient(#000 0 63%, transparent 76%);
+  mask-image: linear-gradient(#000 0 63%, transparent 76%);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
   content: ""; position: absolute; pointer-events: none;
