@@ -157,24 +157,24 @@ html[data-d2-theme="dark"] #fasting-timer {
   width: calc(var(--ft-goku-height) * .65);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] {
-  --ft-palm-x: calc(var(--ft-goku-height) * .577);
-  --ft-palm-y: 46.8%;
+  --ft-palm-x: calc(var(--ft-goku-height) * .531);
+  --ft-palm-y: 51.7%;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-energy-beam {
   --ft-beam-root: calc(var(--ft-goku-height) * .02);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="charging"] .ft-goku {
-  background: url("./fasting-gohan-charge-ki.webp") 0 0 / 200% 100% no-repeat;
+  background: url("./fasting-gohan-q-charge.webp") 0 0 / 200% 100% no-repeat;
   transform-origin: 50% 97%;
   animation: ft-gohan-charge-ki 1.16s step-end infinite, ft-gohan-brace 1.16s ease-in-out infinite;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-goku {
   z-index: 3;
-  background: url("./fasting-gohan-fire.webp") center / 100% 100% no-repeat;
+  background: url("./fasting-gohan-q-fire.webp") center / 100% 100% no-repeat;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="tired"] .ft-goku {
   inset-inline-start: calc(var(--ft-palm-x) - var(--ft-goku-height) * .65 - 2px);
-  background: url("./fasting-gohan-tired.webp") center / 100% 100% no-repeat;
+  background: url("./fasting-gohan-q-tired.webp") center / 100% 100% no-repeat;
   animation: ft-goku-pant .94s ease-in-out infinite;
 }
 /* Use one continuous flame atlas per character, without the old footprint
@@ -267,14 +267,14 @@ html[data-d2-theme="dark"] #fasting-timer {
   --ft-cat-size: clamp(62px, 18vw, 74px);
 }
 #fasting-timer .ft-progress-track[data-character="naruto"] .ft-cat-runner {
-  background: url("./fasting-naruto-seal.webp") center / contain no-repeat;
+  background: url("./fasting-naruto-q-seal.webp") center / contain no-repeat;
 }
 #fasting-timer .ft-progress-track[data-character="naruto"][data-motion="firing"] .ft-cat-runner {
-  background: url("./fasting-naruto-run.webp") 0 0 / 800% 100% no-repeat;
+  background: url("./fasting-naruto-q-run.webp") 0 0 / 800% 100% no-repeat;
   animation: ft-naruto-run .68s steps(8, end) infinite;
 }
 #fasting-timer .ft-progress-track[data-character="naruto"][data-motion="tired"] .ft-cat-runner {
-  background-image: url("./fasting-naruto-rest.webp");
+  background-image: url("./fasting-naruto-q-rest.webp");
 }
 #fasting-timer .ft-progress-track[data-character="naruto"] .ft-cat-runner {
   width: calc(var(--ft-cat-size) * 176 / 224);
@@ -519,10 +519,10 @@ body:has(#fasting-timer:not([hidden]):not(.d2-route-hidden) .ft-progress-track[d
   transition: opacity .22s ease-out, transform .32s ease-out, clip-path .34s cubic-bezier(.18,.77,.35,1);
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before {
-  background-image: url("./fasting-destiny-stand.webp");
+  background-image: url("./fasting-destiny-q-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-flight-layered-launch.webp");
+  background-image: url("./fasting-destiny-q-flight-launch.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
@@ -535,13 +535,13 @@ body:has(#fasting-timer:not([hidden]):not(.d2-route-hidden) .ft-progress-track[d
   clip-path: inset(0);
   transform-origin: 35% 78%;
   transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale));
-  background-image: url("./fasting-destiny-flight-layered-sword.webp");
+  background-image: url("./fasting-destiny-q-flight-sword.webp");
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite,
              ft-destiny-draw .44s steps(1, end) both;
 }
 @keyframes ft-destiny-draw {
-  from { background-image: url("./fasting-destiny-flight-layered-launch.webp"); }
-  to { background-image: url("./fasting-destiny-flight-layered-sword.webp"); }
+  from { background-image: url("./fasting-destiny-q-flight-launch.webp"); }
+  to { background-image: url("./fasting-destiny-q-flight-sword.webp"); }
 }
 @keyframes ft-destiny-flight {
   0%, 100% { transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale)); }
@@ -556,8 +556,8 @@ body:has(#fasting-timer:not([hidden]):not(.d2-route-hidden) .ft-progress-track[d
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  -webkit-mask: url("./fasting-destiny-flight-layered-mask.webp") center / 100% 100% no-repeat;
-  mask: url("./fasting-destiny-flight-layered-mask.webp") center / 100% 100% no-repeat;
+  -webkit-mask: url("./fasting-destiny-q-flight-mask.webp") center / 100% 100% no-repeat;
+  mask: url("./fasting-destiny-q-flight-mask.webp") center / 100% 100% no-repeat;
   transform-origin: 35% 78%;
   transform: translate(15%, var(--ft-destiny-flight-baseline)) scale(var(--ft-destiny-flight-scale));
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite;
