@@ -59,7 +59,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-goku {
   position: absolute; inset: 0 auto 0 0; z-index: 1;
   width: calc(var(--ft-goku-height) * .5934); height: 100%;
-  background: url("./fasting-goku-charge-body.webp") 0 0 / 200% 100% no-repeat;
+  background: url("./fasting-goku-namek-charge.webp") 0 0 / 200% 100% no-repeat;
   animation: ft-goku-charge 1.15s step-end infinite;
 }
 #fasting-timer .ft-energy-zone {
@@ -90,7 +90,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 /* The active source is registered to the cupped palm of the stance sprite.
    Keep the independent beam behind the fingers, not over the forearm. */
 #fasting-timer .ft-progress-track[data-character="goku"][data-motion="firing"] {
-  --ft-palm-y: 58%;
+  --ft-palm-x: calc(var(--ft-goku-height) * .563);
+  --ft-palm-y: 56.7%;
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
   --ft-beam-root: calc(var(--ft-goku-height) * .066);
@@ -101,9 +102,12 @@ html[data-d2-theme="dark"] #fasting-timer {
   transform: translateY(-50%);
   transition: width .25s linear, height .25s linear;
 }
+#fasting-timer .ft-progress-track[data-character="goku"][data-motion="firing"] .ft-energy-beam {
+  --ft-beam-root: calc(var(--ft-goku-height) * .046);
+}
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-goku {
   z-index: 3;
-  background: url("./fasting-goku-stance.webp") 0 0 / 100% 100% no-repeat;
+  background: url("./fasting-goku-namek-fire.webp") 0 0 / 100% 100% no-repeat;
   animation: none;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam {
@@ -125,13 +129,22 @@ html[data-d2-theme="dark"] #fasting-timer {
   background-repeat: repeat-x;
   animation: ft-goku-waveflow .58s linear infinite;
 }
-/* Clear all aura layers immediately on completion and keep only the blue beam. */
+/* On completion replace the attack with a plain, fully filled track. */
+#fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"])[data-motion="tired"] .ft-energy-beam {
+  display: none;
+}
+#fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"])[data-motion="tired"] .ft-progress-rail {
+  inset-inline-start: 0;
+  background: var(--ft-sub);
+  transition: none;
+}
+/* Clear all aura layers immediately on completion. */
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-runway::before,
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-runway::after { content: none; animation: none; }
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-goku {
   /* Keep the panting sprite (including its gold hair) clear of the beam. */
   inset-inline-start: calc(var(--ft-palm-x) - var(--ft-goku-height) * .5934 - 2px);
-  background: url("./fasting-goku-tired-clean.webp") 50% 0 / 300% 100% no-repeat;
+  background: url("./fasting-goku-namek-tired-serious.webp") 50% 0 / 300% 100% no-repeat;
   transform-origin: 50% 96%;
   animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
 }
@@ -181,7 +194,7 @@ html[data-d2-theme="dark"] #fasting-timer {
    separate foot glow, baked outline, or extra flame layer. */
 #fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]):is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
-  inset: -12% auto -33% calc(var(--ft-goku-height) * -.12);
+  inset: -12% auto -33% calc(var(--ft-goku-height) * -.22);
   width: calc(var(--ft-goku-height) * .99);
   /* Fan out the single gold plume above the shoulders without moving its foot. */
   transform-origin: 50% 74%;
@@ -190,7 +203,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   mask-image: linear-gradient(#000 0 63%, #000d 68%, #0006 73%, transparent 77%);
 }
 #fasting-timer .ft-progress-track[data-character="goku"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
-  inset-inline-start: calc(var(--ft-goku-height) * -.14);
+  inset-inline-start: calc(var(--ft-goku-height) * -.207);
   width: calc(var(--ft-goku-height) * 1.01);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
