@@ -6122,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=11">
-  <link rel="stylesheet" href="./fasting-timer.css?v=50">
+  <link rel="stylesheet" href="./fasting-timer.css?v=51">
   <link rel="stylesheet" href="./workspace-topbar.css?v=20">
 <script id="adaptiveAppIconController">
 (function(){
@@ -6692,7 +6692,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                   </div>
                   <div class="ft-cat-runway" aria-hidden="true">
                     <span class="ft-cat-rail"></span>
-                    <span class="ft-cat-marker"><span class="ft-cat-runner"></span></span>
+                    <span class="ft-cat-marker"><span class="ft-cat-runner"><span class="ft-destiny-shimmer"></span></span></span>
                   </div>
                   <progress id="ft-progress" max="100" value="0" aria-label="斷食進度"></progress>
                 </div>
@@ -14707,7 +14707,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=32').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=33').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }
