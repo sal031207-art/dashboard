@@ -78,7 +78,8 @@ html[data-d2-theme="dark"] #fasting-timer {
   transition: width .25s linear;
 }
 /* The illustrated flame tongues rise in place, independently of the stance. */
-#fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before {
+#fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before,
+#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="charging"] .ft-runway::before {
   content: ""; position: absolute; inset: 0 auto 0 0;
   width: calc(var(--ft-goku-height) * .5934);
   pointer-events: none;
@@ -151,6 +152,50 @@ html[data-d2-theme="dark"] #fasting-timer {
   #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before { animation: none; }
   #fasting-timer .ft-progress-track .ft-energy-beam::after { display: none; animation: none; }
 }
+/* Super Saiyan 2 keeps the gold aura, with a separate cool electric layer. */
+#fasting-timer .ft-progress-track[data-character="gohan"] .ft-goku {
+  width: calc(var(--ft-goku-height) * .65);
+}
+#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] {
+  --ft-palm-x: calc(var(--ft-goku-height) * .58);
+  --ft-palm-y: 48%;
+}
+#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-energy-beam {
+  --ft-beam-root: calc(var(--ft-goku-height) * .02);
+}
+#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="charging"] .ft-goku {
+  background: url("./fasting-gohan-charge.webp") center / 100% 100% no-repeat;
+  transform-origin: 50% 97%;
+  animation: ft-gohan-brace 1.2s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-goku {
+  z-index: 3;
+  background: url("./fasting-gohan-fire.webp") center / 100% 100% no-repeat;
+}
+#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="tired"] .ft-goku {
+  inset-inline-start: calc(var(--ft-palm-x) - var(--ft-goku-height) * .65 - 2px);
+  background: url("./fasting-gohan-tired.webp") center / 100% 100% no-repeat;
+  animation: ft-goku-pant .94s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
+  content: "";
+  position: absolute;
+  inset: -3px auto -3px -6px;
+  width: calc(var(--ft-goku-height) * .78);
+  z-index: 2;
+  pointer-events: none;
+  background: url("./fasting-gohan-lightning.svg") left center / 300% 100% no-repeat;
+  animation: ft-gohan-sparks 1.5s steps(3, end) infinite;
+}
+@keyframes ft-gohan-sparks { to { background-position: 150% center; } }
+@keyframes ft-gohan-brace { 50% { transform: scaleY(1.022); } }
+@media (prefers-reduced-motion: reduce) {
+  #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::before,
+  #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::after {
+    animation: none !important;
+  }
+}
+
 /* The running companions use the same progress rail and centered marker. */
 #fasting-timer .ft-cat-runway {
   --ft-cat-size: 44px;
