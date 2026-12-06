@@ -6122,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=11">
-  <link rel="stylesheet" href="./fasting-timer.css?v=40">
+  <link rel="stylesheet" href="./fasting-timer.css?v=41">
   <link rel="stylesheet" href="./workspace-topbar.css?v=20">
 <script id="adaptiveAppIconController">
 (function(){
@@ -6694,10 +6694,6 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
                     <span class="ft-cat-rail"></span>
                     <span class="ft-cat-marker"><span class="ft-cat-runner"></span></span>
                   </div>
-                  <div class="ft-luffy-runway" aria-hidden="true">
-                    <span class="ft-luffy-zone"><span class="ft-luffy-rail"></span><span class="ft-luffy-arm"></span><span class="ft-luffy-hand"></span></span>
-                    <span class="ft-luffy-body"></span>
-                  </div>
                   <progress id="ft-progress" max="100" value="0" aria-label="斷食進度"></progress>
                 </div>
                 <div class="ft-clocks">
@@ -6713,7 +6709,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
               </div>
               <div class="ft-fields">
                 <label>斷食動畫<select class="select" id="ft-animation" aria-label="斷食動畫">
-                  <option value="goku" selected>悟空</option><option value="yanjai">貓咪</option><option value="naruto">嗚人</option><option value="luffy">路飛</option>
+                  <option value="goku" selected>悟空</option><option value="yanjai">貓咪</option><option value="naruto">嗚人</option>
                 </select></label>
                 <label>斷食計劃<select class="select" id="ft-plan">
                   <option value="12">12:12</option><option value="14" selected>14:10</option>
@@ -14711,7 +14707,7 @@ function initDashboard2(){
  if(showPhoneFasting){
   known.push(['fasting-timer','斷食計時','full']);
   const fastingRoot=document.getElementById('fasting-timer');
-  import('./fasting-timer.js?v=29').then(({initFastingTimer})=>{
+  import('./fasting-timer.js?v=30').then(({initFastingTimer})=>{
    if(!signal.aborted&&fastingRoot.isConnected)initFastingTimer(fastingRoot,signal);
   }).catch(()=>{if(fastingRoot.isConnected)fastingRoot.querySelector('#ft-feedback').textContent='未能載入計時器，請重新整理。'});
  }
