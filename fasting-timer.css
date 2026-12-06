@@ -422,10 +422,18 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 }
 
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runway {
-  --ft-destiny-flight-scale: 1.24;
+  /* Keep the full-sized sprite through the run; on narrower phones gently fit
+     its long right wing into the viewport as the marker approaches the end. */
+  --ft-destiny-end-taper: max(0, calc(var(--ft-progress-fraction, 0) - .87));
+  --ft-destiny-flight-scale: clamp(1.2, calc(1.4 - var(--ft-destiny-end-taper) * 1.55), 1.4);
   /* The drawing banks to the right: register the feet, not the art box, to the point. */
   --ft-destiny-flight-baseline: calc(var(--ft-cat-size) * .22 - 4px);
   --ft-cat-size: var(--ft-wide-runner-height);
+}
+@media (min-width: 425px) {
+  #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runway {
+    --ft-destiny-flight-scale: 1.4;
+  }
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner {
   width: calc(var(--ft-cat-size) * 1.25);
