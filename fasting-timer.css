@@ -194,17 +194,18 @@ html[data-d2-theme="dark"] #fasting-timer {
    separate foot glow, baked outline, or extra flame layer. */
 #fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]):is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
-  inset: -12% auto -33% calc(var(--ft-goku-height) * -.22);
-  width: calc(var(--ft-goku-height) * .99);
+  inset: -13% auto -36% calc(var(--ft-goku-height) * -.28);
+  width: calc(var(--ft-goku-height) * 1.11);
   /* Fan out the single gold plume above the shoulders without moving its foot. */
   transform-origin: 50% 74%;
   transform: perspective(calc(var(--ft-goku-height) * 1.85)) rotateX(-27deg) scaleY(.86);
+  filter: url(#ft-connect-upper-gold);
   -webkit-mask-image: linear-gradient(#000 0 63%, #000d 68%, #0006 73%, transparent 77%);
   mask-image: linear-gradient(#000 0 63%, #000d 68%, #0006 73%, transparent 77%);
 }
 #fasting-timer .ft-progress-track[data-character="goku"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
-  inset-inline-start: calc(var(--ft-goku-height) * -.207);
-  width: calc(var(--ft-goku-height) * 1.01);
+  inset-inline-start: calc(var(--ft-goku-height) * -.267);
+  width: calc(var(--ft-goku-height) * 1.13);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
   content: ""; position: absolute; pointer-events: none;
