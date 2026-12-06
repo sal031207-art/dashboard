@@ -79,7 +79,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 /* The illustrated flame tongues rise in place, independently of the stance. */
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-runway::before,
-#fasting-timer .ft-progress-track[data-character="gohan"][data-motion="charging"] .ft-runway::before {
+#fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"])[data-motion="charging"] .ft-runway::before {
   content: ""; position: absolute; inset: 0 auto 0 0;
   width: calc(var(--ft-goku-height) * .5934);
   pointer-events: none;
@@ -131,9 +131,9 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-progress-track[data-motion="tired"] .ft-goku {
   /* Keep the panting sprite (including its gold hair) clear of the beam. */
   inset-inline-start: calc(var(--ft-palm-x) - var(--ft-goku-height) * .5934 - 2px);
-  background: url("./fasting-goku-tired-clean.webp") 50% 0 / 300% 100% no-repeat;
+  background: url("./fasting-goku-tired-serious.webp") 0 0 / 300% 100% no-repeat;
   transform-origin: 50% 96%;
-  animation: ft-goku-pant-poses .88s step-end infinite, ft-goku-pant .88s ease-in-out infinite;
+  animation: ft-goku-pant-poses 1.28s steps(1,end) infinite, ft-goku-shoulder-breath 1.28s ease-in-out infinite;
 }
 /* The gently waisted plume and its connected leading edge are in the same sprite.
    The existing beam width continues to come from the timer progress. */
@@ -143,7 +143,14 @@ html[data-d2-theme="dark"] #fasting-timer {
 @keyframes ft-goku-charge { 50% { background-position: 100% 0; } }
 @keyframes ft-goku-updraft { to { background-position: 0 120%; } }
 @keyframes ft-goku-waveflow { to { background-position: 67px 0, 51px 0, 81px 0; } }
-@keyframes ft-goku-pant-poses { 55% { background-position: 100% 0; } }
+@keyframes ft-goku-pant-poses {
+  29% { background-position: 50% 0; }
+  64% { background-position: 100% 0; }
+}
+@keyframes ft-goku-shoulder-breath {
+  38% { transform: scaleY(1.026) rotate(-.45deg); }
+  77% { transform: scaleY(.994); }
+}
 @keyframes ft-goku-pant { 46% { transform: scaleY(1.04); } }
 @media (prefers-reduced-motion: reduce) {
   #fasting-timer .ft-progress-track .ft-goku,
@@ -177,32 +184,22 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: url("./fasting-gohan-tired.webp") center / 100% 100% no-repeat;
   animation: ft-goku-pant .94s ease-in-out infinite;
 }
-/* Keep the clean upper flame atlas. A separate lower updraft bridges the
-   soft ground flare to the moving tongues without tracing a character. */
-#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway {
-  background: radial-gradient(ellipse closest-side, #ffe8879c, #ffbd3829 58%, transparent)
-    calc(var(--ft-goku-height) * -.08) 100% / calc(var(--ft-goku-height) * .73) 15% no-repeat;
+/* Use one continuous flame atlas per character, without the old footprint
+   stencil or a second illustrated base. The soft light is not a flame layer. */
+#fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]):is([data-motion="charging"],[data-motion="firing"]) .ft-runway {
+  background: radial-gradient(ellipse closest-side, #ffe88773, #ffbd3829 58%, transparent)
+    calc(var(--ft-goku-height) * -.08) 100% / calc(var(--ft-goku-height) * .73) 13% no-repeat;
 }
-#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"])::before {
-  content: ""; position: absolute; pointer-events: none;
-  inset: auto auto 2% calc(var(--ft-goku-height) * -.12);
-  width: calc(var(--ft-goku-height) * .83);
-  height: calc(var(--ft-goku-height) * .46);
-  background: url("./fasting-gohan-base-wisps.svg") left center / 400% 100% no-repeat;
-  animation: ft-gohan-base-wisps .94s steps(1,end) infinite;
-}
-#fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
+#fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]):is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
-  inset: -11% auto -19% calc(var(--ft-goku-height) * -.14);
+  inset: -12% auto -33% calc(var(--ft-goku-height) * -.14);
   width: calc(var(--ft-goku-height) * .89);
-  opacity: .93;
-  -webkit-mask-image: linear-gradient(#000 0 49%, #000d 58%, #0005 68%, transparent 76%);
-  mask-image: linear-gradient(#000 0 49%, #000d 58%, #0005 68%, transparent 76%);
+  -webkit-mask-image: linear-gradient(#000 0 55%, #000b 65%, transparent 76%);
+  mask-image: linear-gradient(#000 0 55%, #000b 65%, transparent 76%);
 }
-@keyframes ft-gohan-base-wisps {
-  25% { background-position: 33.333% center; }
-  50% { background-position: 66.667% center; }
-  75% { background-position: 100% center; }
+#fasting-timer .ft-progress-track[data-character="goku"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
+  inset-inline-start: calc(var(--ft-goku-height) * -.16);
+  width: calc(var(--ft-goku-height) * .91);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::after {
   content: ""; position: absolute; pointer-events: none;
@@ -221,8 +218,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 @keyframes ft-gohan-brace { 50% { transform: scaleY(1.022); } }
 @media (prefers-reduced-motion: reduce) {
-  #fasting-timer .ft-progress-track[data-character="gohan"]::before,
-  #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::before,
+  #fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]) .ft-runway::before,
   #fasting-timer .ft-progress-track[data-character="gohan"] .ft-runway::after {
     animation: none !important;
   }
