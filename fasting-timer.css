@@ -59,7 +59,7 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-goku {
   position: absolute; inset: 0 auto 0 0; z-index: 1;
   width: calc(var(--ft-goku-height) * .5934); height: 100%;
-  background: url("./fasting-goku-charge.webp") 0 0 / 200% 100% no-repeat;
+  background: url("./fasting-goku-charge-body.webp") 0 0 / 200% 100% no-repeat;
   animation: ft-goku-charge 1.15s step-end infinite;
 }
 #fasting-timer .ft-energy-zone {
@@ -177,18 +177,14 @@ html[data-d2-theme="dark"] #fasting-timer {
   background: url("./fasting-gohan-q-tired.webp") center / 100% 100% no-repeat;
   animation: ft-goku-pant .94s ease-in-out infinite;
 }
-/* Use one continuous flame atlas per character, without the old footprint
-   stencil or a second illustrated base. The soft light is not a flame layer. */
-#fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]):is([data-motion="charging"],[data-motion="firing"]) .ft-runway {
-  background: radial-gradient(ellipse closest-side, #ffe88773, #ffbd3829 58%, transparent)
-    calc(var(--ft-goku-height) * -.08) 100% / calc(var(--ft-goku-height) * .73) 13% no-repeat;
-}
+/* The same gold flame sprite runs from the feet to above the hair. No
+   separate foot glow, baked outline, or extra flame layer. */
 #fasting-timer .ft-progress-track:is([data-character="goku"],[data-character="gohan"]):is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   z-index: 0;
   inset: -12% auto -33% calc(var(--ft-goku-height) * -.14);
   width: calc(var(--ft-goku-height) * .89);
-  -webkit-mask-image: linear-gradient(#000 0 55%, #000b 65%, transparent 76%);
-  mask-image: linear-gradient(#000 0 55%, #000b 65%, transparent 76%);
+  -webkit-mask-image: linear-gradient(#000 0 63%, #000d 68%, #0006 73%, transparent 77%);
+  mask-image: linear-gradient(#000 0 63%, #000d 68%, #0006 73%, transparent 77%);
 }
 #fasting-timer .ft-progress-track[data-character="goku"]:is([data-motion="charging"],[data-motion="firing"]) .ft-runway::before {
   inset-inline-start: calc(var(--ft-goku-height) * -.16);
