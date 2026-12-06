@@ -156,8 +156,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 #fasting-timer .ft-cat-runway {
   --ft-cat-size: 44px;
   --ft-wide-runner-height: clamp(70px, 21vw, 86px);
-  /* Reserve the widest sprite’s half-width at both endpoints for every mode. */
-  --ft-runway-gutter: calc(var(--ft-wide-runner-height) * .625);
+  /* Match the original cat rail: 44px sprite, 22px at each end for all three. */
+  --ft-runway-gutter: 22px;
   --ft-cat-rail-y: 7px;
   display: none;
   position: relative;
@@ -440,7 +440,7 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   background-image: url("./fasting-destiny-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-flight-soft.webp");
+  background-image: url("./fasting-destiny-flight-rays.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
