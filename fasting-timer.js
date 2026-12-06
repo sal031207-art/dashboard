@@ -64,7 +64,7 @@ export function initFastingTimer(root, signal) {
   }
   function status(message) { $("feedback").textContent = message; }
   function showAnimation(value) {
-    const mode = value === "yanjai" || value === "naruto" || value === "destiny" ? value : "goku";
+    const mode = ["gohan", "yanjai", "naruto", "destiny"].includes(value) ? value : "goku";
     $("animation").value = mode;
     $("progress-track").dataset.character = mode;
     return mode;
