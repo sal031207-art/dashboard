@@ -155,12 +155,14 @@ html[data-d2-theme="dark"] #fasting-timer {
 /* The running companions use the same progress rail and centered marker. */
 #fasting-timer .ft-cat-runway {
   --ft-cat-size: 44px;
-  --ft-cat-center: calc(var(--ft-cat-size) / 2);
+  --ft-wide-runner-height: clamp(70px, 21vw, 86px);
+  /* Reserve the widest sprite’s half-width at both endpoints for every mode. */
+  --ft-runway-gutter: calc(var(--ft-wide-runner-height) * .625);
   --ft-cat-rail-y: 7px;
   display: none;
   position: relative;
   height: calc(var(--ft-cat-size) + var(--ft-cat-rail-y) + 4px);
-  margin-inline: var(--ft-cat-center);
+  margin-inline: var(--ft-runway-gutter);
 }
 #fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"],[data-character="destiny"]) .ft-runway { display: none; }
 #fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"],[data-character="destiny"]) .ft-cat-runway { display: block; }
@@ -183,8 +185,10 @@ html[data-d2-theme="dark"] #fasting-timer {
   outline: 1px solid var(--ft-bg);
 }
 #fasting-timer .ft-cat-runner {
-  position: absolute; bottom: 3px; left: calc(0px - var(--ft-cat-center));
+  position: absolute; bottom: 3px; left: 0;
   width: var(--ft-cat-size); height: var(--ft-cat-size);
+  transform: translateX(-50%);
+  transform-origin: 50% 95%;
   background: url("./fasting-yanjai-rest.webp") 0 0 / 100% 100% no-repeat;
 }
 #fasting-timer .ft-progress-track[data-character="yanjai"][data-motion="firing"] .ft-cat-runner {
@@ -208,8 +212,6 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 #fasting-timer .ft-progress-track[data-character="naruto"] .ft-cat-runner {
   width: calc(var(--ft-cat-size) * 176 / 224);
-  left: 50%;
-  transform: translateX(-50%);
 }
 @keyframes ft-naruto-run { to { background-position-x: 114.285714%; } }
 
@@ -419,14 +421,11 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 /* The Destiny model rides the same progress point while its flight pose
    and powered Wings of Light appear only during active countdown. */
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runway {
-  --ft-cat-size: clamp(70px, 21vw, 86px);
-  --ft-cat-center: calc(var(--ft-cat-size) * .625);
+  --ft-cat-size: var(--ft-wide-runner-height);
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner {
-  left: 50%;
   width: calc(var(--ft-cat-size) * 1.25);
   background: none;
-  transform: translateX(-50%);
   pointer-events: none;
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before,
@@ -441,7 +440,7 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   background-image: url("./fasting-destiny-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-flight.webp");
+  background-image: url("./fasting-destiny-flight-v2.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
@@ -465,4 +464,33 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
     animation: none !important;
     transition: none;
   }
+}
+
+/* Quiet movement stays anchored to the marker in both resting states. */
+#fasting-timer .ft-progress-track[data-character="yanjai"]:is([data-motion="charging"],[data-motion="tired"]) .ft-cat-runner {
+  animation: ft-yanjai-breathe 2.9s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-character="naruto"][data-motion="charging"] .ft-cat-runner {
+  animation: ft-naruto-focus 3.4s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-character="naruto"][data-motion="tired"] .ft-cat-runner {
+  animation: ft-naruto-rest 2.7s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-character="destiny"]:is([data-motion="charging"],[data-motion="tired"]) .ft-cat-runner::before {
+  transform-origin: 50% 95%;
+  animation: ft-destiny-stand 3.2s ease-in-out infinite;
+}
+#fasting-timer .ft-progress-track[data-character="destiny"][data-motion="tired"] .ft-cat-runner {
+  animation: ft-destiny-land .44s ease-out both;
+}
+@keyframes ft-yanjai-breathe { 50% { transform: translateX(-50%) scaleY(1.065); } }
+@keyframes ft-naruto-focus { 46% { transform: translateX(-50%) scaleY(1.025); } }
+@keyframes ft-naruto-rest { 46% { transform: translateX(-50%) scaleY(1.04); } }
+@keyframes ft-destiny-stand { 50% { filter: brightness(1.08); transform: scaleY(1.015); } }
+@keyframes ft-destiny-land {
+  from { transform: translate(-50%, -3px); }
+  65% { transform: translateX(-50%) scaleY(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fasting-timer .ft-progress-track[data-character] .ft-cat-runner { animation: none !important; }
 }
