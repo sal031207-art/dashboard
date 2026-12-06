@@ -440,7 +440,7 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   background-image: url("./fasting-destiny-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-flight-v2.webp");
+  background-image: url("./fasting-destiny-flight-soft.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
