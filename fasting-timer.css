@@ -415,6 +415,12 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 
 /* The Destiny model rides the same progress point while its flight pose
    and powered Wings of Light appear only during active countdown. */
+#fasting-timer .ft-progress-track[data-character="destiny"][data-motion="firing"] {
+  /* Transparent sprite padding can hang past the rail, but never widen the page. */
+  overflow: clip;
+  overflow-clip-margin: max(30px, calc((100vw - 320px) / 2));
+}
+
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runway {
   --ft-destiny-flight-scale: 1.24;
   /* The drawing banks to the right: register the feet, not the art box, to the point. */
