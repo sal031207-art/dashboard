@@ -440,7 +440,7 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   background-image: url("./fasting-destiny-stand.webp");
 }
 #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
-  background-image: url("./fasting-destiny-flight-solid-launch.webp");
+  background-image: url("./fasting-destiny-flight-front-launch.webp");
   clip-path: inset(0 15% 0 30%);
   opacity: 0;
   transform: translateY(3px) scale(.94);
@@ -452,13 +452,13 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
   opacity: 1;
   clip-path: inset(0);
   transform: translateY(0) scale(1);
-  background-image: url("./fasting-destiny-flight-solid-sword.webp");
+  background-image: url("./fasting-destiny-flight-front-sword.webp");
   animation: ft-destiny-flight 1.1s .25s ease-in-out infinite,
              ft-destiny-draw .44s steps(1, end) both;
 }
 @keyframes ft-destiny-draw {
-  from { background-image: url("./fasting-destiny-flight-solid-launch.webp"); }
-  to { background-image: url("./fasting-destiny-flight-solid-sword.webp"); }
+  from { background-image: url("./fasting-destiny-flight-front-launch.webp"); }
+  to { background-image: url("./fasting-destiny-flight-front-sword.webp"); }
 }
 @keyframes ft-destiny-flight {
   0%, 100% { transform: translateY(0); filter: brightness(1); }
