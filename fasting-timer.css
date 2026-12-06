@@ -415,3 +415,86 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 #fasting-timer .ft-clock + .ft-clock { border-inline-start: 1px solid var(--ft-edge); }
 #fasting-timer .ft-clock-value { white-space: nowrap; }
 #ft-phase:empty { display: none; }
+
+/* Luffy's body is anchored at the left: only the rubber arm and hand track time. */
+#fasting-timer .ft-luffy-runway {
+  --ft-luffy-h: clamp(70px, 20vw, 84px);
+  --ft-luffy-w: calc(var(--ft-luffy-h) * .655172);
+  --ft-luffy-x: calc(var(--ft-luffy-h) * .612 + 4px);
+  --ft-luffy-y: 37.07%;
+  display: none;
+  position: relative;
+  height: var(--ft-luffy-h);
+}
+#fasting-timer .ft-progress-track[data-character="luffy"] .ft-runway { display: none; }
+#fasting-timer .ft-progress-track[data-character="luffy"] .ft-luffy-runway { display: block; }
+#fasting-timer .ft-luffy-body {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ft-luffy-w);
+  background: url("./fasting-luffy-idle.webp") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+#fasting-timer .ft-luffy-zone {
+  position: absolute;
+  inset: var(--ft-luffy-y) 21px auto var(--ft-luffy-x);
+  height: 0;
+}
+#fasting-timer .ft-luffy-rail {
+  position: absolute;
+  inset: -2px 0 auto var(--ft-progress-width);
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ft-edge);
+  transition: left .25s linear;
+}
+#fasting-timer :is(.ft-luffy-arm,.ft-luffy-hand) { display: none; }
+#fasting-timer .ft-progress-track[data-character="luffy"]:is([data-motion="firing"],[data-motion="tired"]) .ft-luffy-body {
+  background-image: url("./fasting-luffy-reach.webp");
+}
+#fasting-timer .ft-progress-track[data-character="luffy"]:is([data-motion="firing"],[data-motion="tired"]) :is(.ft-luffy-arm,.ft-luffy-hand) {
+  display: block;
+}
+#fasting-timer .ft-luffy-arm {
+  position: absolute;
+  left: -7px;
+  top: -4.5px;
+  width: calc(var(--ft-progress-width) + 9px);
+  height: 9px;
+  box-sizing: border-box;
+  border-block: 1px solid #51271c;
+  clip-path: polygon(0 27%, 7px 0, 100% 0, 100% 100%, 7px 100%, 0 73%);
+  background: linear-gradient(#ffe0ac 5%, #fbb271 40%, #ed9b62 72%, #be673d);
+  transition: width .25s linear;
+}
+#fasting-timer .ft-luffy-arm::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(110deg, transparent 24%, #ffdeb1a3 46%, transparent 63%) 0 0 / 50px 100% repeat-x;
+}
+#fasting-timer .ft-progress-track[data-character="luffy"][data-motion="firing"] .ft-luffy-arm::after {
+  opacity: .75;
+  animation: ft-luffy-pulse .85s linear infinite;
+}
+#fasting-timer .ft-luffy-hand {
+  position: absolute;
+  left: var(--ft-progress-width);
+  top: 0;
+  width: 24px;
+  height: 17.42px;
+  transform: translate(-12%, -58.14%);
+  background: url("./fasting-luffy-fist.webp") 0 0 / 100% 100% no-repeat;
+  transition: left .25s linear;
+}
+#fasting-timer .ft-progress-track[data-character="luffy"][data-goal-hit] .ft-luffy-hand {
+  height: 27.95px;
+  transform: translate(-12%, -69.39%);
+  background-image: url("./fasting-luffy-thumb.webp");
+}
+@keyframes ft-luffy-pulse { to { background-position-x: 50px; } }
+@media (prefers-reduced-motion: reduce) {
+  #fasting-timer :is(.ft-luffy-arm,.ft-luffy-hand,.ft-luffy-rail) { transition: none; }
+  #fasting-timer .ft-luffy-arm::after { animation: none !important; }
+}
