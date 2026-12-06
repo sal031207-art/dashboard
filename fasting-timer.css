@@ -162,8 +162,8 @@ html[data-d2-theme="dark"] #fasting-timer {
   height: calc(var(--ft-cat-size) + var(--ft-cat-rail-y) + 4px);
   margin-inline: var(--ft-cat-center);
 }
-#fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"]) .ft-runway { display: none; }
-#fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"]) .ft-cat-runway { display: block; }
+#fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"],[data-character="destiny"]) .ft-runway { display: none; }
+#fasting-timer .ft-progress-track:is([data-character="yanjai"],[data-character="naruto"],[data-character="destiny"]) .ft-cat-runway { display: block; }
 #fasting-timer .ft-cat-rail {
   position: absolute; inset-inline: 0; bottom: var(--ft-cat-rail-y);
   height: 5px; border-radius: 999px; background: var(--ft-edge);
@@ -415,3 +415,54 @@ html body #fasting-timer .ft-date-field > input[type="datetime-local"] {
 #fasting-timer .ft-clock + .ft-clock { border-inline-start: 1px solid var(--ft-edge); }
 #fasting-timer .ft-clock-value { white-space: nowrap; }
 #ft-phase:empty { display: none; }
+
+/* The Destiny model rides the same progress point while its flight pose
+   and powered Wings of Light appear only during active countdown. */
+#fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runway {
+  --ft-cat-size: clamp(70px, 21vw, 86px);
+  --ft-cat-center: calc(var(--ft-cat-size) * .625);
+}
+#fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner {
+  left: 50%;
+  width: calc(var(--ft-cat-size) * 1.25);
+  background: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before,
+#fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat;
+  transition: opacity .22s ease-out, transform .32s ease-out, clip-path .34s cubic-bezier(.18,.77,.35,1);
+}
+#fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before {
+  background-image: url("./fasting-destiny-stand.webp");
+}
+#fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
+  background-image: url("./fasting-destiny-flight.webp");
+  clip-path: inset(0 15% 0 30%);
+  opacity: 0;
+  transform: translateY(3px) scale(.94);
+}
+#fasting-timer .ft-progress-track[data-character="destiny"][data-motion="firing"] .ft-cat-runner::before {
+  opacity: 0;
+}
+#fasting-timer .ft-progress-track[data-character="destiny"][data-motion="firing"] .ft-cat-runner::after {
+  opacity: 1;
+  clip-path: inset(0);
+  transform: translateY(0) scale(1);
+  animation: ft-destiny-flight 1.1s .25s ease-in-out infinite;
+}
+@keyframes ft-destiny-flight {
+  0%, 100% { transform: translateY(0); filter: brightness(1); }
+  50% { transform: translateY(-3px); filter: brightness(1.10); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::before,
+  #fasting-timer .ft-progress-track[data-character="destiny"] .ft-cat-runner::after {
+    animation: none !important;
+    transition: none;
+  }
+}
