@@ -6122,7 +6122,7 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
   .d2-card #newsGrid.news-grid{grid-template-columns:1fr!important}
 }
 </style>  <link rel="stylesheet" href="./apple-ui.css?v=11">
-  <link rel="stylesheet" href="./fasting-timer.css?v=77">
+  <link rel="stylesheet" href="./fasting-timer.css?v=78">
   <link rel="stylesheet" href="./workspace-topbar.css?v=20">
 <script id="adaptiveAppIconController">
 (function(){
@@ -6678,6 +6678,22 @@ html[data-d2-theme=dark] #school-calendar :is(.school-calendar-panel,.school-cal
         </section>
 
         <section id="fasting-timer" class="section" aria-labelledby="fastingTimerTitle">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none">
+      <defs>
+        <filter id="ft-connect-upper-gold" x="-20%" y="-15%" width="140%" height="130%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius=".135 .025" result="expanded"/>
+          <feMorphology in="expanded" operator="erode" radius=".135 .025" result="joined"/>
+          <feComposite in="joined" in2="SourceAlpha" operator="out" x="0" y="0" width="1" height=".58" result="gaps"/>
+          <feGaussianBlur in="gaps" stdDeviation=".005 .019" result="soft-gaps"/>
+          <feFlood flood-color="#ffda46" flood-opacity=".88" result="gold"/>
+          <feComposite in="gold" in2="soft-gaps" operator="in" result="bridge"/>
+          <feMerge>
+            <feMergeNode in="bridge"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
           <div class="section-heading">
             <div><h2 id="fastingTimerTitle">斷食計時</h2><p>揀選計劃，記錄斷食同進食時段。</p></div>
           </div>
