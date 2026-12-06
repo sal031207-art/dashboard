@@ -113,8 +113,6 @@ export function initFastingTimer(root, signal) {
     const motion = reached || (!active && finishedProgress !== null)
       ? "tired" : active ? "firing" : "charging";
     if (track.dataset.motion !== motion) track.dataset.motion = motion;
-    // Only a completed goal triggers the finisher; manually ending a partial fast does not.
-    track.toggleAttribute("data-goal-reached", reached || (!active && finishedProgress === 1));
     $("window").hidden = !active;
     $("idle-window").hidden = !!active;
     if (active) {
