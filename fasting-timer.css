@@ -86,10 +86,13 @@ html[data-d2-theme="dark"] #fasting-timer {
   animation: ft-goku-updraft .68s steps(6, end) infinite;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-zone { z-index: 2; }
-/* One continuous sprite starts just inside the hands. Its extra width
-   extends back into the palms, never forward into unfilled progress. */
+/* The active source is registered to the cupped palm of the stance sprite.
+   Keep the independent beam behind the fingers, not over the forearm. */
+#fasting-timer .ft-progress-track[data-character="goku"][data-motion="firing"] {
+  --ft-palm-y: 58%;
+}
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-energy-beam {
-  --ft-beam-root: calc(var(--ft-goku-height) * .115);
+  --ft-beam-root: calc(var(--ft-goku-height) * .066);
   inset-block: 50% auto;
   left: calc(0px - var(--ft-beam-root));
   width: calc(var(--ft-progress-width) + var(--ft-beam-root));
@@ -98,6 +101,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   transition: width .25s linear, height .25s linear;
 }
 #fasting-timer .ft-progress-track[data-motion="firing"] .ft-goku {
+  z-index: 3;
   background: url("./fasting-goku-stance.webp") 0 0 / 100% 100% no-repeat;
   animation: none;
 }
