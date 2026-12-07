@@ -111,7 +111,7 @@ html[data-d2-theme="dark"] #fasting-timer {
   animation: none;
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam {
-  background: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
+  background: url("./fasting-goku-narrow-waist-wave.webp") 0 0 / 100% 100% no-repeat;
   /* A single soft leading cap, resolved against the beam's live height. */
   border-top-right-radius: 999px 570px;
   border-bottom-right-radius: 999px 570px;
@@ -119,8 +119,8 @@ html[data-d2-theme="dark"] #fasting-timer {
 }
 #fasting-timer .ft-progress-track:is([data-motion="firing"],[data-motion="tired"]) .ft-energy-beam::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
-  mask: url("./fasting-goku-waist-wave.webp") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("./fasting-goku-narrow-waist-wave.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("./fasting-goku-narrow-waist-wave.webp") 0 0 / 100% 100% no-repeat;
   background-image:
     radial-gradient(ellipse 47% 18% at 43% 40%, #fff9, transparent 98%),
     radial-gradient(ellipse 46% 12% at 57% 64%, #00bcff86, transparent 98%),
