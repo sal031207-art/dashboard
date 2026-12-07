@@ -170,11 +170,24 @@ html[data-d2-theme="dark"] #fasting-timer {
   width: calc(var(--ft-goku-height) * .65);
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] {
-  --ft-palm-x: calc(var(--ft-goku-height) * .531);
+  --ft-palm-x: calc(var(--ft-goku-height) * .56);
   --ft-palm-y: 51.7%;
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="firing"] .ft-energy-beam {
   --ft-beam-root: calc(var(--ft-goku-height) * .02);
+  /* Let the core touch the open palm, while the wider glow clears the fingers.
+     Lengths use the sprite height so the cutout tracks the hand on every phone. */
+  clip-path: polygon(
+    min(100%, calc(var(--ft-goku-height) * .044)) 0,
+    100% 0, 100% 100%,
+    min(100%, calc(var(--ft-goku-height) * .044)) 100%,
+    min(100%, calc(var(--ft-goku-height) * .044)) calc(50% + var(--ft-goku-height) * .034),
+    min(100%, calc(var(--ft-goku-height) * .03)) calc(50% + var(--ft-goku-height) * .013),
+    0 calc(50% + var(--ft-goku-height) * .006),
+    0 calc(50% - var(--ft-goku-height) * .006),
+    min(100%, calc(var(--ft-goku-height) * .01)) calc(50% - var(--ft-goku-height) * .017),
+    min(100%, calc(var(--ft-goku-height) * .044)) calc(50% - var(--ft-goku-height) * .035)
+  );
 }
 #fasting-timer .ft-progress-track[data-character="gohan"][data-motion="charging"] .ft-goku {
   background: url("./fasting-gohan-q-charge.webp") 0 0 / 200% 100% no-repeat;
