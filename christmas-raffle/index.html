@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>聖誕幸運大抽獎</title>
+<link rel="stylesheet" href="raffle.css">
+<div class="snow" aria-hidden="true"></div>
+<div class="scene">
+<header><div class="brand"><span aria-hidden="true">✦</span> CHRISTMAS <b>LUCKY DRAW</b></div><button type="button" id="full" class="ghost">全螢幕</button></header>
+<main>
+<p id="loading" role="status">準備抽獎網頁…</p>
+<section id="app" hidden>
+<nav id="steps" aria-label="抽獎次序"></nav>
+<div class="stage">
+<div class="ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="eyebrow" id="stepLabel"></p>
+<h1 id="roundTitle" tabindex="-1"></h1>
+<p id="roundText"></p>
+<div id="roundPanel">
+<form id="controls">
+<label for="qty">獎品份數</label>
+<div class="inputs"><input id="qty" type="number" inputmode="numeric" min="1" step="1" autocomplete="off" required><button class="gold" id="draw" type="submit">✦ 開始抽獎</button></div>
+<small id="eligible"></small>
+</form>
+<div id="already" hidden><strong id="alreadyText"></strong><button type="button" class="ghost" id="show">重看本輪結果</button></div>
+<p id="error" role="alert"></p>
+<div class="actions"><button type="button" class="plain" id="skip">本輪不抽</button><button type="button" class="gold" id="next" hidden>下一輪 →</button></div>
+</div>
+<section id="summary" hidden></section>
+</div>
+<footer><span id="total"></span><button class="plain" type="button" id="reset">重置整場</button></footer>
+</section>
+</main></div>
+<dialog id="results" aria-labelledby="modalTitle">
+<div class="modal">
+<p class="eyebrow">✦ &nbsp; CHRISTMAS WINNERS &nbsp; ✦</p><h2 id="modalTitle"></h2>
+<div id="winnerList"></div>
+<div class="actions"><button type="button" class="ghost" id="closeResults">關閉結果</button><button type="button" id="modalNext" class="gold">下一輪 →</button></div>
+</div>
+</dialog>
+<script type="module" src="raffle.js"></script>
+</html>
