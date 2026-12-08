@@ -2,9 +2,10 @@ const KEY = "dashboard:fasting-timer:v1";
 const ANIMATION_KEY = "dashboard:fasting-animation:v1";
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
-const PLANS = [12, 14, 16, 18, 20, 21, 23, 36, 48, 72, 96, 120];
+const PLANS = [16, 18, 20, 21, 23, 36, 48, 72, 96, 120];
+const STORED_PLANS = [12, 14, ...PLANS];
 const planLabel = hours => hours < 24 ? hours + ":" + (24 - hours) : hours + " 小時";
-const DEFAULT_PLAN = 14;
+const DEFAULT_PLAN = 16;
 const empty = () => ({ plan: DEFAULT_PLAN, active: null, records: [] });
 const formatDate = new Intl.DateTimeFormat("zh-HK", {
   month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
@@ -39,7 +40,7 @@ export function initFastingTimer(root, signal) {
   let draftPlan = null;
   // Only a timer session can set the plan used for the next one.
   const selectedPlan = current => current.active?.plan ?? draftPlan ??
-    current.records.find(record => !record.manual)?.plan ?? DEFAULT_PLAN;
+    current.records.find(record => !record.manual && PLANS.includes(record.plan))?.plan ?? DEFAULT_PLAN;
   let calendarMonth;
   let selectedDate = null;
   let renderedDay;
@@ -51,10 +52,10 @@ export function initFastingTimer(root, signal) {
         state = empty();
       } else {
         const parsed = JSON.parse(raw);
-        if (!parsed || !PLANS.includes(parsed.plan) || !Array.isArray(parsed.records) ||
-            !(parsed.active === null || (Number.isFinite(parsed.active?.start) && PLANS.includes(parsed.active?.plan))) ||
+        if (!parsed || !STORED_PLANS.includes(parsed.plan) || !Array.isArray(parsed.records) ||
+            !(parsed.active === null || (Number.isFinite(parsed.active?.start) && STORED_PLANS.includes(parsed.active?.plan))) ||
             parsed.records.some(r => !Number.isFinite(r?.start) || !Number.isFinite(r?.end) ||
-              r.end < r.start || !PLANS.includes(r.plan))) throw new Error("invalid store");
+              r.end < r.start || !STORED_PLANS.includes(r.plan))) throw new Error("invalid store");
         state = parsed;
       }
       storageError = "";
@@ -125,7 +126,19 @@ export function initFastingTimer(root, signal) {
     }
   }
   function render() {
-    $("plan").value = selectedPlan(state);
+    const picker = $("plan");
+    const plan = selectedPlan(state);
+    // A retired plan can still finish an existing session, but cannot be selected again.
+    picker.querySelector("[data-ft-retired-plan]")?.remove();
+    if (!PLANS.includes(plan)) {
+      const current = document.createElement("option");
+      current.dataset.ftRetiredPlan = "";
+      current.value = String(plan);
+      current.textContent = planLabel(plan) + "（進行中）";
+      current.disabled = true;
+      picker.prepend(current);
+    }
+    picker.value = String(plan);
     $("start").disabled = false;
     $("start").hidden = !!state.active;
     $("start-time-label").hidden = !!state.active;
