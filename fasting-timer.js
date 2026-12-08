@@ -2,7 +2,7 @@ const KEY = "dashboard:fasting-timer:v1";
 const ANIMATION_KEY = "dashboard:fasting-animation:v1";
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
-const PLANS = [12, 14, 16, 18, 20, 21, 23, 48, 72, 96, 120];
+const PLANS = [12, 14, 16, 18, 20, 21, 23, 36, 48, 72, 96, 120];
 const planLabel = hours => hours < 24 ? hours + ":" + (24 - hours) : hours + " 小時";
 const DEFAULT_PLAN = 14;
 const empty = () => ({ plan: DEFAULT_PLAN, active: null, records: [] });
