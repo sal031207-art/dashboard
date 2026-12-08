@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>聖誕幸運大抽獎</title>
-<link rel="stylesheet" href="raffle.css">
+<link rel="stylesheet" href="raffle.css?v=2">
 <div class="snow" aria-hidden="true"></div>
 <div class="scene">
 <header><div class="brand"><span aria-hidden="true">✦</span> CHRISTMAS <b>LUCKY DRAW</b></div><button type="button" id="full" class="ghost">全螢幕</button></header>
@@ -36,8 +36,9 @@
 <div class="modal">
 <p class="eyebrow">✦ &nbsp; CHRISTMAS WINNERS &nbsp; ✦</p><h2 id="modalTitle"></h2>
 <div id="winnerList"></div>
+<p id="redrawStatus" role="status"></p>
 <div class="actions"><button type="button" class="ghost" id="closeResults">關閉結果</button><button type="button" id="modalNext" class="gold">下一輪 →</button></div>
 </div>
 </dialog>
-<script type="module" src="raffle.js"></script>
+<script type="module" src="raffle.js?v=2"></script>
 </html>
