@@ -33,7 +33,7 @@ export function initFastingTimer(root, signal) {
   let state = empty();
   let storageError = "";
   let shownPhase = "";
-  let finishedProgress = null;
+  let sessionFinished = false;
   let editing = null;
   let pendingRemoval = null;
   let pendingSession = null;
@@ -103,16 +103,15 @@ export function initFastingTimer(root, signal) {
     const reached = Boolean(active && now >= goal);
     const elapsed = active ? Math.max(0, Math.floor((now - active.start) / 1000)) : 0;
     const remaining = active ? Math.max(0, Math.ceil((goal - now) / 1000)) : goalHours * 3600;
-    const phase = reached ? "已達目標，計時仍在繼續" : active ? "" : finishedProgress !== null ? "今次計時已結束" : "尚未開始";
+    const phase = reached ? "已達目標，計時仍在繼續" : active ? "" : sessionFinished ? "今次計時已結束" : "尚未開始";
     if (phase !== shownPhase) { $("phase").textContent = phase; shownPhase = phase; }
     $("elapsed").textContent = hms(elapsed);
     $("time").textContent = hms(remaining);
-    const progress = active ? Math.max(0, Math.min(1, (now - active.start) / (goalHours * HOUR))) : (finishedProgress ?? 0);
+    const progress = active ? Math.max(0, Math.min(1, (now - active.start) / (goalHours * HOUR))) : 0;
     $("progress").value = progress * 100;
     const track = $("progress-track");
     track.style.setProperty("--ft-progress-fraction", String(progress));
-    const motion = reached || (!active && finishedProgress !== null)
-      ? "tired" : active ? "firing" : "charging";
+    const motion = reached ? "tired" : active ? "firing" : "charging";
     if (track.dataset.motion !== motion) track.dataset.motion = motion;
     $("window").hidden = !active;
     $("idle-window").hidden = !!active;
@@ -301,7 +300,7 @@ export function initFastingTimer(root, signal) {
     if (!PLANS.includes(plan)) return;
     if (!state.active && !storageError) {
       draftPlan = plan;
-      finishedProgress = null;
+      sessionFinished = false;
       render();
       status("");
       return;
@@ -321,7 +320,7 @@ export function initFastingTimer(root, signal) {
       return { ...current, plan, active: { start, plan } };
     }, "已開始計時。")) {
       draftPlan = null;
-      finishedProgress = null;
+      sessionFinished = false;
       $("start-time").value = "";
       $("end").focus();
     }
@@ -380,7 +379,7 @@ export function initFastingTimer(root, signal) {
       showError($("feedback").textContent);
       return;
     }
-    finishedProgress = save ? Math.max(0, Math.min(1, (end - active.start) / (active.plan * HOUR))) : null;
+    sessionFinished = save;
     tick();
     pendingSession = null;
     $("session-dialog").close();
@@ -469,6 +468,7 @@ export function initFastingTimer(root, signal) {
     try {
       localStorage.removeItem(KEY);
       state = empty();
+      sessionFinished = false;
       draftPlan = null;
       showDate(new Date());
       storageError = "";
